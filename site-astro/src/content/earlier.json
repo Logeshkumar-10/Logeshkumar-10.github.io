@@ -1,0 +1,118 @@
+[
+ {
+  "name": "Automation",
+  "items": [
+   {
+    "date": "",
+    "title": "Webinar Marketing Campaign Automation",
+    "text": "End-to-end pre-webinar campaigns: segmented HTML email broadcasts, personal email sequences, LinkedIn and Reddit posts, webinar polls and post-event workflows. Used across 3 Lumel product webinars.",
+    "href": ""
+   }
+  ]
+ },
+ {
+  "name": "Power BI dashboards",
+  "items": [
+   {
+    "date": "Mar 2023",
+    "title": "IPL Player and Team Stats",
+    "text": "Player and team performance across IPL seasons, modelled from several sources.",
+    "href": "https://app.powerbi.com/view?r=eyJrIjoiMzg2MTMwNjYtOTdhOC00YjBkLWI5OTMtNGVkYzI2MjIxMDVlIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9"
+   },
+   {
+    "date": "Feb 2023",
+    "title": "Bangladesh Property Finder",
+    "text": "Property exploration with pricing trends, location filters and listing analytics.",
+    "href": "https://app.powerbi.com/view?r=eyJrIjoiMmRjMmRhMDMtMDQ4YS00MjVjLWE0M2MtYjY3OThlNDRmN2ViIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9"
+   },
+   {
+    "date": "Oct 2022",
+    "title": "FIFA World Cup Stats",
+    "text": "World Cup history: group stage to finals, top scorers, hosts and match outcomes.",
+    "href": "https://app.powerbi.com/view?r=eyJrIjoiOTI0YWNmNWMtMmM1ZS00YjE2LWFiNDQtZmJmYWJhODRkNTUyIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9"
+   },
+   {
+    "date": "Sep 2022",
+    "title": "PwC Customer Churn Analysis",
+    "text": "Churn risk and retention insights, from the PwC Power BI job simulation on Forage.",
+    "href": "https://app.powerbi.com/view?r=eyJrIjoiOTFhOTQwYjQtZWY2Ni00MzAxLWI1NDItYjI5ZTUyMzQyYzNjIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9"
+   },
+   {
+    "date": "Aug 2022",
+    "title": "PwC Call Centre Analysis",
+    "text": "Customer service performance, from the PwC Power BI job simulation on Forage.",
+    "href": "https://app.powerbi.com/view?r=eyJrIjoiMGRmNjBlMTMtYzE2Zi00NmM5LWE2YTAtNTBiMTMyMTVkYWYxIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9"
+   },
+   {
+    "date": "Aug 2022",
+    "title": "Maven Space Mission Dashboard",
+    "text": "Global space missions: launch success rates and agencies. Maven Analytics challenge.",
+    "href": "https://app.powerbi.com/view?r=eyJrIjoiMWE4YmY2ZDItNDZiNS00NzlhLWJjZjYtYTgxZjE4YWM3YTE0IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9"
+   },
+   {
+    "date": "Jul 2022",
+    "title": "World Billionaires 2022",
+    "text": "Wealth distribution by industry and geography. Onyx Data challenge.",
+    "href": "https://app.powerbi.com/view?r=eyJrIjoiNGI3NmZkMjYtYjdiYS00MWFhLWJiM2EtMDRiZWZlNmY4NWRjIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9"
+   },
+   {
+    "date": "Apr 2022",
+    "title": "US E-Commerce Dashboard",
+    "text": "Sales trends, category performance and regional breakdown.",
+    "href": "https://app.powerbi.com/view?r=eyJrIjoiNzAxNGM1Y2MtMGRiNC00NWU3LWI4YTYtOGQ1NGI2NDQ5YzcyIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9"
+   }
+  ]
+ },
+ {
+  "name": "Full collections",
+  "items": [
+   {
+    "date": "13 reports",
+    "title": "Power BI Dashboards",
+    "text": "Every report with its PBIX file, PDF and source data.",
+    "href": "https://github.com/Logeshkumar-10/Power-BI-Dashboards"
+   },
+   {
+    "date": "7 workbooks, 2021 to 2022",
+    "title": "Tableau Dashboards",
+    "text": "Tableau workbooks with a PDF walkthrough of each.",
+    "href": "https://github.com/Logeshkumar-10/Tableau-Dashboards"
+   },
+   {
+    "date": "9 workbooks, 2021 to 2022",
+    "title": "Excel Projects",
+    "text": "Where my data career started: CGPA calculators, result analysis and an attendance tracker.",
+    "href": "https://github.com/Logeshkumar-10/excel-projects"
+   },
+   {
+    "date": "Public profile",
+    "title": "Maven Showcase",
+    "text": "My dashboards on Maven Analytics.",
+    "href": "https://mavenshowcase.com/profile/68412380-5091-70e5-c195-c8a36727fc9a"
+   }
+  ]
+ },
+ {
+  "name": "Where it started: B.E. Mechanical Engineering",
+  "items": [
+   {
+    "date": "May 2023, Final-year project",
+    "title": "LiDAR point cloud classification for autonomous driving",
+    "text": "A PointNet-style deep learning network in MATLAB that classifies 3D LiDAR scans of cars, pedestrians, signs and trees. It reached 82.8% accuracy on the test set. Finalist at TECHgium 6th Edition, L&T Technology Services.",
+    "href": ""
+   },
+   {
+    "date": "Nov 2022, Pre-final-year project",
+    "title": "Crude oil price forecasting with machine learning",
+    "text": "Nine regression models compared on 745 days of market data, scored on RMSE, MAE and R². Finalist at TechThon, VisionTech Fest 2022 (Visionet Systems), with the Spirit of Innovation Certificate.",
+    "href": ""
+   },
+   {
+    "date": "Nov 2022, Pre-final-year project",
+    "title": "Predicting the strength of recycled aggregate concrete",
+    "text": "Machine learning models that predict the compressive and flexural strength of concrete made from demolition waste, so fewer mixes need to be cast and broken in the lab. Data was cleaned with Excel Power Query.",
+    "href": ""
+   }
+  ]
+ }
+]

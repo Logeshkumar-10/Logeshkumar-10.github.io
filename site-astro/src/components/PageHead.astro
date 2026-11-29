@@ -1,0 +1,8 @@
+---
+const { title, answer } = Astro.props;
+---
+<section class="panel pagehead">
+  <slot />
+  <h1>{title}</h1>
+  <p class="lead">{answer}</p>
+</section>

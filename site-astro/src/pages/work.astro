@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Onward from '../components/Onward.astro';
+import earlier from '../content/earlier.json';
+
+const builds = [
+  {
+    id: 'dataset', title: 'Demo Dataset Creator', img: 'cover-dataset.jpg',
+    does: 'A Claude skill that turns a one line brief into a realistic star schema dataset.',
+    part: 'I built the skill and the checks it runs.',
+    result: 'One Python script with data files and two dataset guides, with automated reconciliation checks.',
+    link: ['/writing/enterprise-power-bi-demo-automation-with-claude-dataset/', 'Read the article'],
+  },
+  {
+    id: 'model', title: 'Semantic Model Builder', img: 'cover-model.jpg',
+    does: 'A Claude skill that turns a dataset or an existing Power BI file into a semantic model.',
+    part: 'I built the skill and its model rules.',
+    result: 'Relationships, hierarchies, DAX measures and a description on every object.',
+    link: ['/writing/enterprise-power-bi-demo-automation-with-claude-dataset/', 'Read the article'],
+  },
+  {
+    id: 'leads', title: 'Lead enrichment automation', img: 'cover-n8n.jpg',
+    does: 'An n8n workflow that takes a list of company domains and returns business account data.',
+    part: 'I designed and deployed the workflow.',
+    result: 'Enriched account data that is ready to use.',
+    link: ['/writing/turning-company-domains-into-ready-to-use-b2b-data-using-n8n/', 'Read the article'],
+  },
+  {
+    id: 'webinar', title: 'Webinar campaign automation', img: '',
+    does: 'Campaign material before a webinar: email, social posts, polls and follow up steps.',
+    part: 'I led the campaign design with Claude.',
+    result: 'Used across 3 product webinars.',
+    link: null,
+  },
+];
+---
+
+<Base title="Work: AI builds by Logeshkumar Sivakumar" description="An AI-built Power BI report suite, Claude skills, an n8n workflow and earlier dashboards by Logeshkumar Sivakumar.">
+  <PageHead title="Work" answer="What I built, what my part was and what came out of it." />
+
+  <section class="wrap" id="suite">
+    <article class="lead-box">
+      <div>
+        <h2>AI-built Power BI report suite</h2>
+        <p>My main work. 39 reports and 141 pages on one shared semantic model, for a fictional Dubai property group.</p>
+        <dl>
+          <dt>My part</dt><dd>The questions, the design rules, the review and the final sign off.</dd>
+          <dt>Result</dt><dd>Pages, visuals and themes are generated from code, and a rulebook checks every build.</dd>
+        </dl>
+        <a class="more" href="/writing/an-al-assisted-workflow-for-real-business-reporting-beyond/">Read how it was built</a>
+      </div>
+      <div>
+        <video controls preload="none" playsinline poster="/assets/cover-report-suite.jpg" aria-label="98 second developer view of the report suite">
+          <source src="/assets/video/dubai-developer-view.mp4" type="video/mp4" />
+          <a href="/assets/video/dubai-developer-view.mp4">Download the video</a>
+        </video>
+        <p class="meta">A 98 second developer view. It has music and no narration.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap section">
+    <h2>More builds</h2>
+    <p class="lead">The code for the two Claude skills is private. I can walk you through it.</p>
+    <div class="stack">
+      {builds.map((b) => (
+        <article class:list={['box', 'build', { solo: !b.img }]} id={b.id}>
+          {b.img && <img src={`/assets/${b.img}`} width="1200" height="675" alt={`${b.title} overview.`} loading="lazy" />}
+          <div>
+            <h3>{b.title}</h3>
+            <p>{b.does}</p>
+            <dl><dt>My part</dt><dd>{b.part}</dd><dt>Result</dt><dd>{b.result}</dd></dl>
+            {b.link && <a class="more" href={b.link[0]}>{b.link[1]}</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Earlier work</h2>
+    <p class="lead">Dashboards and college projects from before the AI era, learned and built by hand.</p>
+    {earlier.filter((g) => g.name !== 'Automation').map((g) => (
+      <Fragment>
+        <h3 class="group">{g.name}</h3>
+        <ul class="cards">
+          {g.items.map((i) => (
+            <li class:list={{ still: !i.href }}>
+              {i.date && <p class="date">{i.date}</p>}
+              <h4>{i.title}</h4>
+              <p>{i.text}</p>
+              {i.href && <a class="more" href={i.href}>Open</a>}
+            </li>
+          ))}
+        </ul>
+      </Fragment>
+    ))}
+  </section>
+
+  <Onward href="/contact/" label="Contact me" pills={[['/about/', 'About'], ['/writing/', 'Articles']]} />
+</Base>

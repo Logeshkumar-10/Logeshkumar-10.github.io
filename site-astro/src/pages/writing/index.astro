@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Onward from '../../components/Onward.astro';
+import articles from '../../content/articles.json';
+
+const groups = [
+  ['Fabric Foundations series', articles.filter((a) => a.slug.startsWith('fabric-foundations'))],
+  ['More articles', articles.filter((a) => !a.slug.startsWith('fabric-foundations'))],
+] as const;
+---
+
+<Base title="Articles by Logeshkumar Sivakumar" description="Articles on Microsoft Fabric, Power BI, AI assisted reporting and automation.">
+  <PageHead title="Articles" answer="Notes on Microsoft Fabric, Power BI and putting AI to work." />
+  {groups.map(([name, list], n) => (
+    <section class:list={['wrap', { section: n > 0 }]}>
+      <h2>{name}</h2>
+      <ul class="cards">
+        {list.map((a) => (
+          <li>
+            {a.cover && <img src={a.cover} width="1200" height="675" alt="" loading="lazy" />}
+            <p class="date">{a.label}, {a.minutes} min read</p>
+            <h3>{a.title}</h3>
+            <p>{a.summary}</p>
+            <a class="more" href={`/writing/${a.slug}/`}>Read the article</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <Onward href="/contact/" label="Contact me" pills={[['/work/', 'Work'], ['/about/', 'About']]} />
+</Base>

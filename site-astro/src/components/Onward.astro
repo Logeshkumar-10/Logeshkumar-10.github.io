@@ -1,0 +1,7 @@
+---
+const { href, label, pills } = Astro.props;
+---
+<nav class="wrap onward" aria-label="Where to go next">
+  <a class="btn" href={href}>{label}</a>
+  <ul>{pills.map(([to, text]) => <li><a class="btn line" href={to}>{text}</a></li>)}</ul>
+</nav>

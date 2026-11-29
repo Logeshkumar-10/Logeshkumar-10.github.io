@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Onward from '../../components/Onward.astro';
+import articles from '../../content/articles.json';
+
+export function getStaticPaths() {
+  return articles.map((a, i) => ({ params: { slug: a.slug }, props: { a, next: articles[(i + 1) % articles.length] } }));
+}
+const { a, next } = Astro.props;
+---
+
+<Base title={`${a.title} | Logeshkumar Sivakumar`} description={a.summary}>
+  <PageHead title={a.title} answer={`${a.series}. ${a.label}. ${a.minutes} min read.`}>
+    <a class="btn ghost back" href="/writing/">Back</a>
+  </PageHead>
+  <article class="sheet">
+    {a.cover && <img class="cover" src={a.cover} width="1200" height="675" alt="" />}
+    <Fragment set:html={a.body} />
+  </article>
+  <Onward href="/writing/" label="All articles" pills={[[`/writing/${next.slug}/`, 'Next article'], ['/work/', 'Work'], ['/contact/', 'Contact']]} />
+  <script>
+    // One step back when the visitor came from this site; otherwise the link goes to all articles.
+    document.querySelector('.back')!.addEventListener('click', (e) => {
+      if (!document.referrer.startsWith(location.origin + '/') || history.length < 2) return;
+      e.preventDefault();
+      history.back();
+    });
+  </script>
+</Base>

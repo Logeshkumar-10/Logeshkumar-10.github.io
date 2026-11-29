@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://logeshkumar-10.github.io/sitemap.xml

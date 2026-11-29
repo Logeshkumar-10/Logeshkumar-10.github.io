@@ -6,5 +6,7 @@
 !/css/
 !/blogs/
 !/assets/
+!/site-astro/
+!/.github/
 blogs/build_articles.py
 blogs/__pycache__/
