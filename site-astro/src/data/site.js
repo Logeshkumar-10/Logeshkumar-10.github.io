@@ -8,7 +8,7 @@ export const site = {
   cv: '/assets/Logeshkumar_Sivakumar_CV.pdf',
 };
 
-export const nav = [['/', 'Home'], ['/work/', 'Work'], ['/about/', 'About'], ['/writing/', 'Writing'], ['/contact/', 'Contact']];
+export const nav = [['/', 'Home'], ['/work/', 'Work'], ['/about/', 'About'], ['/writing/', 'Articles'], ['/contact/', 'Contact']];
 
 export const footer = [
   ['Site', nav],
