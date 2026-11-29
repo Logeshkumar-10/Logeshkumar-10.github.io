@@ -1,6 +1,7 @@
 # Publish only the site. Everything else in this folder is private working material.
 /*
 !/.gitignore
+!/README.md
 !/index.html
 !/css/
 !/blogs/
