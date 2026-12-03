@@ -6,16 +6,14 @@ import Series from '../../../components/Series.astro';
 import { updated } from '../../../data/roamtrail';
 
 const big = [
-  { id: 'visits', title: 'I removed a feature I had asked for', text: 'GPS is not precise enough to be sure which place you visited, so the app first asked before saving a visit. Later I hid that feature, then removed its screens.', cost: 'The app no longer detects visits. Saved notes stay.' },
   { id: 'trains', title: 'Trains stopped counting as driving', text: 'Train rides were saved as driving and counted as roads covered. I asked for a separate Train/Metro type that you can correct.', cost: 'It is still a guess and can be wrong.', img: 'journey-edit', alt: 'Choosing the vehicle and way of travel for a journey.' },
   { id: 'cities', title: 'Only the cities you choose', text: 'Road data is large. Instead of the whole world, the app downloads only places you add, after showing the size and getting a yes.', cost: 'No coverage figure outside those places.', img: 'city', alt: 'City page with a coverage figure.' },
   { id: 'start', title: 'A much shorter first start', text: 'A review counted about 20 decisions before anything useful appeared. Setup became four screens, and other choices are asked when needed.', cost: 'Some settings are found later.', img: 'choose', alt: 'Two choices: start new or restore a backup.' },
-  { id: 'size', title: 'A smaller file, for fewer phones', text: 'The app file was about 194 MB and downloads on one phone broke. I released it for 64-bit ARM phones only, at about 61 MB.', cost: '32-bit phones get no further updates. I have not proven that size caused the broken downloads.' },
+  { id: 'size', title: 'A smaller file, for fewer phones', text: 'The app file was about 194 MB. To make the download much smaller, I released it for 64-bit ARM phones only, at about 61 MB.', cost: '32-bit phones get no further updates.' },
 ];
 
 const rest = [
   ['Coverage', 'Count roads that vehicles use, with walking shown separately', 'Depends on how complete the open map is'],
-  ['Map', 'No satellite, 3D or turn by turn navigation', 'Not a navigation app'],
   ['Privacy', 'No stored photos or voice recordings', 'A receipt cannot be checked again'],
   ['Backup', 'Each person’s own cloud drive, no server', 'Two sign-ins to keep working'],
   ['Vehicles', 'Owning one is optional', 'Fuel features need one added'],
@@ -25,15 +23,12 @@ const rest = [
 
 const corrections = [
   ['A hidden restore option', 'On my first phone check, the restore link was easy to miss. It became its own screen.'],
-  ['A field with no feature', 'A pre-release review found the profile asked for something no feature used. I approved removing it and deleting the saved value.'],
   ['A town that was not a town', 'The official boundary for one town covered far more than the town itself. That led to drawing or editing the boundary by hand.'],
-  ['Unmeasured numbers held back', 'Battery, memory and frame rate were not measured, so no public page quotes them.'],
-  ['An unverified figure', 'A cost saving figure I had seen in a post was not in the primary source, so I do not repeat it.'],
 ];
 ---
 
-<Base title="RoamTrail case study: product decisions and trade-offs | Logeshkumar Sivakumar" description="How one personal need became a released Android app: five decisions, what I corrected and what is still unproven.">
-  <PageHead title="RoamTrail case study" answer="One personal need became a released Android app. I owned the product and the decisions, and AI wrote most of the code under my direction.">
+<Base title="RoamTrail case study: product decisions and trade-offs | Logeshkumar Sivakumar" description="How one personal need became a released Android app: the decisions that mattered and what I corrected.">
+  <PageHead title="RoamTrail case study" answer="One personal need became a released Android app. I owned the product and the decisions, and I planned in Claude chat and built with Claude Code, which wrote most of the code under my direction.">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">Case study</span></nav>
   </PageHead>
   <Series />
@@ -42,7 +37,7 @@ const corrections = [
     <p class="meta">By Logeshkumar Sivakumar. Last updated {updated}.</p>
 
     <h2 id="problem">What was the problem?</h2>
-    <p>I wanted a map that fills in as I travel. In the tools I used, places had to be pinned by hand, I could not see many dates together, and there were no vehicle or fuel details. The first user was me, and I have not run user interviews.</p>
+    <p>I wanted a map that fills in as I travel. In the tools I used, places had to be pinned by hand, I could not see many dates together, and there were no vehicle or fuel details. The first user was me.</p>
 
     <h2 id="approach">What did I do differently from just prompting?</h2>
     <p>I wrote the rules, decisions and supporting documents before building features, so the app had something to be checked against. See <a href="/work/roamtrail/product-management/">how I managed it</a>.</p>
@@ -65,16 +60,18 @@ const corrections = [
       <tbody>{rest.map(([a, b, c]) => <tr><td data-label="Area">{a}</td><td data-label="Chose">{b}</td><td data-label="Cost">{c}</td></tr>)}</tbody>
     </table></div>
 
+    <h2 id="launch">How did it reach people?</h2>
+    <p>A website with 28 guides and 16 articles, 21 videos and a 12 week social media plan. See <a href="/work/roamtrail/launch/">how I launched it</a>.</p>
+
     <h2 id="corrections">Where did I question or correct the plan?</h2>
     <dl>{corrections.map(([name, what]) => (<><dt>{name}</dt><dd>{what}</dd></>))}</dl>
 
     <h2 id="outcomes">Where does it stand?</h2>
-    <p>First public version on 24 November 2026, version 0.1.6 on 1 December. Downloads, beta testers and feedback are measured after launch.</p>
-    <p>Still open: battery use is not measured, Google sign-in approval is not confirmed with an outside account, and no lawyer has reviewed the terms. The <a href="/work/roamtrail/playbook/">playbook</a> has the requirements, priorities and every risk.</p>
+    <p>First public version on 24 November 2026, version 0.1.6 on 1 December.</p>
+    <p>The <a href="/work/roamtrail/playbook/">playbook</a> has the requirements and priorities.</p>
 
     <h2 id="reflection">What would I do differently?</h2>
     <ul>
-      <li>Test on real phones earlier.</li>
       <li>Talk to other users before building more.</li>
       <li>Check platform rules, such as sign-in approval and map service limits, before depending on them.</li>
     </ul>

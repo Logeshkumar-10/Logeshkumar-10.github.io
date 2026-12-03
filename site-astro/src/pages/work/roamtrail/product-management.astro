@@ -12,8 +12,8 @@ const before = [
   ['Phase prompts', 'What each phase builds, in what order, and how it is accepted.'],
   ['Architecture note', 'How the parts fit together.'],
   ['Privacy note', 'What data is collected and where it goes.'],
-  ['Testing note', 'What is tested, and what still needs a phone.'],
-  ['Performance note', 'The budgets to measure before claiming them.'],
+  ['Testing note', 'How the app is tested.'],
+  ['Performance note', 'The targets for speed, size and battery.'],
   ['Process log', 'What was built, what went wrong and how it was solved.'],
 ];
 const dates = [
@@ -28,11 +28,11 @@ const loop = [
   ['Plan', 'A short plan for one phase, with open questions.'],
   ['Approve', 'I accept, change or drop it. Nothing is built before this.'],
   ['Build', 'On its own branch, with automated tests.'],
-  ['Check', 'On a phone where possible. What was not checked is written down.'],
+  ['Check', 'Review the result and run the checks.'],
   ['Record', 'The decision, its reason and its consequences.'],
 ];
 const gates = [
-  ['Scope', 'What gets built, what waits and what is dropped.'],
+  ['Scope', 'What gets built, and in what order.'],
   ['Plans', 'No phase starts without my approval.'],
   ['Merging', 'I merge each change.'],
   ['Releases', 'A version goes public only when I say so.'],
@@ -40,7 +40,7 @@ const gates = [
 ];
 ---
 
-<Base title="RoamTrail product management: phases, gates and scope | Logeshkumar Sivakumar" description="How RoamTrail was run: timeline, phase loop, approval gates, scope changes and risk.">
+<Base title="RoamTrail product management: phases, gates and scope | Logeshkumar Sivakumar" description="How RoamTrail was run: timeline, phase loop, approval gates and scope changes.">
   <PageHead title="How I managed it" answer="I planned the documents before the app, then ran it as a product: small phases, an approval gate before every build, and a written reason for each decision.">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I managed it</span></nav>
   </PageHead>
@@ -75,15 +75,10 @@ const gates = [
     <dl>{gates.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}</dl>
 
     <h2>How did I handle changing scope?</h2>
-    <p>I added one idea at a time. When an idea cost too much battery, storage or effort, I dropped it and kept the core clean.</p>
+    <p>I added one idea at a time and kept the core clean.</p>
     <ul>
       <li><strong>Added after the first plan:</strong> statistics per vehicle, estimated steps for walking and scheduled backups.</li>
-      <li><strong>Removed after building:</strong> visit detection, visit review and search.</li>
-      <li><strong>Parked:</strong> a shared team map, a route helper, a dedicated GPS device and a Google Play listing.</li>
     </ul>
-
-    <h2>How did I manage quality and risk?</h2>
-    <p>Every phase had to say what was tested and what was not. Numbers that were not measured, such as battery use, are not quoted anywhere. Open risks are listed with their status in the <a href="/work/roamtrail/playbook/#risks">playbook</a>.</p>
   </article>
 
   <Onward href="/work/roamtrail/working-with-ai/" label="Next: how I used AI" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />

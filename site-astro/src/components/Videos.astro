@@ -1,0 +1,23 @@
+---
+import { app } from '../data/roamtrail';
+const videos = [
+  ['roamtrail-full-walkthrough', 'Full walkthrough', 'wide'],
+  ['getting-started', 'Getting started', 'wide'],
+  ['key-features', 'Key features', 'wide'],
+  ['saved-trips', 'Timeline and saved trips', 'wide'],
+  ['short-city-coverage', 'City coverage', 'tall'],
+  ['short-trip-replay', 'Trip replay', 'tall'],
+  ['short-map-styles', 'Map styles', 'tall'],
+  ['short-fuel-log', 'Fuel costs', 'tall'],
+];
+---
+{['wide', 'tall'].map((shape) => (
+  <ul class:list={['thumbs', shape]}>
+    {videos.filter((v) => v[2] === shape).map(([slug, name]) => (
+      <li><a href={`${app}videos/${slug}/`}>
+        <img src={`/assets/roamtrail/${slug}.jpg`} width={shape === 'wide' ? 1280 : 1080} height={shape === 'wide' ? 720 : 1920} alt="" loading="lazy" />
+        <span>Watch: {name}</span>
+      </a></li>
+    ))}
+  </ul>
+))}

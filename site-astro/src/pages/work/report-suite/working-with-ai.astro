@@ -1,0 +1,155 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Onward from '../../../components/Onward.astro';
+import Series from '../../../components/Series.astro';
+const split = [
+  [
+    "Goals, rules and look",
+    "Set them",
+    "Offered options"
+  ],
+  [
+    "Data, model and measures",
+    "Checked the results",
+    "Wrote them with my own skills"
+  ],
+  [
+    "Reports",
+    "Reviewed and signed off",
+    "Generated and built them"
+  ],
+  [
+    "Checks",
+    "Asked for rules to be enforced",
+    "Wrote and ran them"
+  ],
+  [
+    "Documents and videos",
+    "Gave feedback",
+    "Wrote them"
+  ]
+];
+const inputs = [
+  [
+    "Feel like a website, not Power BI",
+    "Header, page links, clock, help and footer",
+    "On every page"
+  ],
+  [
+    "No page scrolling",
+    "A fixed layout, long tables scroll in their card",
+    "A checked rule"
+  ],
+  [
+    "Help on every visual and page",
+    "Help tips and a help panel",
+    "A checked rule"
+  ],
+  [
+    "Dubai time and AED only",
+    "A Dubai clock, amounts in K, M or bn",
+    "A checked rule"
+  ],
+  [
+    "A different look per area, no grey",
+    "Nine area looks, picked from options",
+    "Applied"
+  ],
+  [
+    "A click should filter",
+    "One interaction rule everywhere",
+    "A checked rule"
+  ],
+  [
+    "Different techniques in later reports",
+    "A library of cards and charts",
+    "28 visual types"
+  ],
+  [
+    "Add a map",
+    "Occupancy by community",
+    "One map page"
+  ]
+];
+const chain = [
+  [
+    "My input",
+    "Show money in AED only."
+  ],
+  [
+    "Rule",
+    "No other currency symbol or code anywhere."
+  ],
+  [
+    "Check",
+    "The build stops if one appears."
+  ],
+  [
+    "Proof",
+    "A test plants a dollar sign and confirms the build refuses."
+  ]
+];
+const habits = [
+  [
+    "Reused my own skills",
+    "Two skills I built earlier made the data and the model."
+  ],
+  [
+    "One rulebook",
+    "A single place for the truth, so standards were not repeated."
+  ],
+  [
+    "Feedback became rules",
+    "And a check wherever possible, so I did not correct the same thing twice."
+  ],
+  [
+    "Locks",
+    "Approved work could not be rebuilt by accident."
+  ],
+  [
+    "Side sessions",
+    "Guides and videos ran apart from report work."
+  ],
+  [
+    "Built to reuse",
+    "One shell and one visual library serve all 39 reports, and a prompt starts the method in a new industry."
+  ]
+];
+---
+
+<Base title="How Claude Code built a Power BI report suite from my rules | Logeshkumar Sivakumar" description="Who did what, how plain requests became checked rules, and the habits that saved effort.">
+  <PageHead title="How I used AI" answer="I gave plain requests and reviewed the results. Claude Code turned them into rules, checks and reports.">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/report-suite/">Report suite</a> / <span aria-current="page">How I used AI</span></nav>
+  </PageHead>
+  <Series />
+
+  <article class="wrap reading">
+    <p class="meta">By Logeshkumar Sivakumar. Last updated 3 December 2026. All data and the company shown are fictional.</p>
+
+    <h2>How did I work with Claude Code?</h2>
+    <p>Claude Code wrote the data and model scripts, the generator, the report specs, the measures, the checks, the guides and the video code. I set goals and rules, reviewed the screenshots and decided what stayed.</p>
+    <figure><img src="/assets/suite/pipeline.webp" width="1280" height="720" alt="Five stages: data, model, measures, reports and documents, with a rulebook gate." loading="lazy" /></figure>
+    <div class="scroll"><table>
+      <thead><tr><th>Work</th><th>Me</th><th>AI</th></tr></thead>
+      <tbody>{split.map((r) => <tr>{r.map((c, i) => <td data-label={["Work", "Me", "AI"][i]}>{c}</td>)}</tr>)}</tbody>
+    </table></div>
+
+    <h2>How did my inputs become the product?</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>What I asked for</th><th>What it became</th><th>Result</th></tr></thead>
+      <tbody>{inputs.map((r) => <tr>{r.map((c, i) => <td data-label={["What I asked for", "What it became", "Result"][i]}>{c}</td>)}</tr>)}</tbody>
+    </table></div>
+
+    <h2>What does one input look like end to end?</h2>
+    <ol class="flow">{chain.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
+    <figure><img src="/assets/suite/gate.webp" width="1280" height="720" alt="The rulebook checklist that stops a bad build." loading="lazy" /></figure>
+
+    <h2>How did I use AI efficiently?</h2>
+    <dl>{habits.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}</dl>
+    <p><a href="/work/skills/">How my two skills work</a>.</p>
+    <p>Tools alongside it: Power BI Desktop and its project file formats, Node.js, Python, Remotion for video, a text to speech voice and Obsidian.</p>
+  </article>
+
+  <Onward href="/work/report-suite/showcase/" label="Next: how I showed it" pills={[['/work/report-suite/', 'Report suite'], ['/contact/', 'Contact']]} />
+</Base>

@@ -1,8 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import PageHead from '../../../components/PageHead.astro';
+import Videos from '../../../components/Videos.astro';
 import Onward from '../../../components/Onward.astro';
-import { links, updated } from '../../../data/roamtrail';
+import { app, links, updated } from '../../../data/roamtrail';
 
 const screens = [
   ['home-light', 'Home', 'RoamTrail home screen with a tracking card, city coverage and totals.'],
@@ -10,35 +10,46 @@ const screens = [
   ['city-light', 'City coverage', 'City page with a coverage ring and road figures.'],
   ['fuel-light', 'Fuel log', 'Fuel page with fills and mileage.'],
 ];
-const sections = [
-  ['case-study/#problem', 'The problem'],
-  ['case-study/#decisions', 'Five decisions that mattered'],
-  ['case-study/#corrections', 'Where I corrected the plan'],
-  ['product-management/', 'How I managed the product'],
-  ['working-with-ai/', 'How I used AI and my inputs'],
-  ['case-study/#outcomes', 'Where it stands'],
-  ['playbook/#requirements', 'Requirements and user stories'],
-  ['playbook/#risks', 'Risks and their status'],
+const delivered = [
+  ['28', 'guides on its own website'],
+  ['16', 'articles'],
+  ['21', 'videos'],
+];
+const parts = [
+  ['case-study/', 'The story', 'The problem, the decisions that mattered and where I corrected the plan.'],
+  ['product-management/', 'How I managed it', 'Documents before code, a gate before every build.'],
+  ['working-with-ai/', 'How I used AI', 'Claude chat to decide, Claude Code to build and ship.'],
+  ['launch/', 'How I launched it', 'Website, guides, videos and the social plan.'],
+  ['playbook/', 'Playbook', 'Requirements, user stories and priorities.'],
 ];
 ---
 
 <Base title="RoamTrail: an Android travel tracker | Logeshkumar Sivakumar" description="RoamTrail is a free Android travel tracker I own and built with AI assistance. The problem, my role, key screens and the case study.">
-  <PageHead title="RoamTrail" answer="A free Android app that shows where you have travelled by clearing fog from your map. I am its product owner and builder, working with AI assistance.">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <span aria-current="page">RoamTrail</span></nav>
-  </PageHead>
+  <section class="panel apphero">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <span aria-current="page">RoamTrail</span></nav>
+      <h1>See everywhere you have been</h1>
+      <p class="lead">RoamTrail is a free Android app that clears fog from your map as you travel. I took it from one sentence to a public release, as its product owner and builder, working with AI assistance.</p>
+      <div class="actions">
+        <a class="btn sun" href="/work/roamtrail/case-study/">Read the case study</a>
+        <a class="btn ghost" href={app}>Visit the app website</a>
+      </div>
+    </div>
+    <video id="fog" controls muted loop playsinline preload="metadata" poster="/assets/roamtrail/fog-poster.webp" width="720" height="720" aria-label="Fog clearing from a map along a travelled path. No sound.">
+      <source src="/assets/roamtrail/fog-web.webm" type="video/webm" />
+      <source src="/assets/roamtrail/fog-web.mp4" type="video/mp4" />
+    </video>
+  </section>
 
   <section class="wrap">
-    <div class="actions">
-      {links.map(([href, text], i) => <a class={i ? 'btn line' : 'btn'} href={href}>{text}</a>)}
-    </div>
-    <p class="meta">Last updated {updated}.</p>
+    <ul class="delivered">{delivered.map(([n, what]) => <li><strong>{n}</strong> {what}</li>)}</ul>
     <div class="qa">
       <h2>What problem does it solve?</h2>
       <p>I wanted a map that fills in by itself as I travel. In the tools I used, I had to pin places by hand, I could not see many dates together, and I could not see which vehicle I had used or what it cost in fuel.</p>
       <h2>What was my role?</h2>
-      <p>I planned the supporting documents before building, set the problem, chose what to build and what to drop, approved the plan for each phase, tested on my phone and decided what to release. AI wrote most of the code under that direction.</p>
+      <p>I planned the supporting documents before building, chose what to build, approved the plan for each phase, tested on my phone and decided what to release. AI wrote most of the code under that direction.</p>
       <h2>What came out of it?</h2>
-      <p>A public release for Android phones, with its own website, guides and videos. It is not on Google Play. User numbers and beta feedback are measured after launch, so I do not quote any.</p>
+      <p>A public release for Android phones, with its own website, guides, articles and videos. It is not on Google Play.</p>
     </div>
   </section>
 
@@ -53,11 +64,22 @@ const sections = [
   </section>
 
   <section class="wrap section">
-    <h2>Read further</h2>
-    <ul class="index">
-      {sections.map(([to, name]) => <li><a class="more" href={`/work/roamtrail/${to}`}>{name}</a></li>)}
-    </ul>
+    <h2>How the work was done</h2>
+    <ul class="cards parts">{parts.map(([to, name, text]) => <li><h3>{name}</h3><p>{text}</p><a class="more" href={`/work/roamtrail/${to}`}>Read this part</a></li>)}</ul>
+  </section>
+
+  <section class="wrap section">
+    <h2>See it in use</h2>
+    <Videos />
+    <div class="actions">{links.map(([href, text]) => <a class="btn line" href={href}>{text}</a>)}</div>
+    <p class="meta">Last updated {updated}.</p>
   </section>
 
   <Onward href="/work/roamtrail/case-study/" label="Read the case study" pills={[['/work/', 'All work'], ['/contact/', 'Contact']]} />
 </Base>
+
+<script>
+  // Plays by itself only when the visitor has not asked for less motion.
+  const fog = document.querySelector<HTMLVideoElement>('#fog');
+  if (fog && !matchMedia('(prefers-reduced-motion: reduce)').matches) fog.play().catch(() => {});
+</script>
