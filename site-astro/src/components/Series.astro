@@ -1,0 +1,14 @@
+---
+const suite = Astro.url.pathname.startsWith('/work/report-suite/');
+const root = suite ? '/work/report-suite/' : '/work/roamtrail/';
+const pages = [
+  ['case-study/', 'The story'],
+  ['product-management/', 'How I managed it'],
+  ['working-with-ai/', 'How I used AI'],
+  suite ? ['showcase/', 'How I showed it'] : ['launch/', 'How I launched it'],
+  ['playbook/', 'Playbook'],
+].map(([to, name]) => [root + to, name]);
+---
+<nav class="wrap series" aria-label="Case study parts">
+  <ul>{pages.map(([href, name]) => <li><a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{name}</a></li>)}</ul>
+</nav>

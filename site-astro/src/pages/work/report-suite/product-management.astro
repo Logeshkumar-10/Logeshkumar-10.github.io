@@ -1,0 +1,162 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Onward from '../../../components/Onward.astro';
+import Series from '../../../components/Series.astro';
+const layers = [
+  ['Rights first', 'A rights notice and the repository settings.'],
+  ['Foundations', 'The data and its generator, then the model.'],
+  ['The factory', 'The report generator, the build checks and the locks.'],
+  ['The output', 'The 39 generated reports and their brand.'],
+  ['The knowledge', 'The rulebook, report list, screenshots, code map and read me.'],
+];
+const changes = [
+  ['15 October', 'A map report, the client guide, model lineage and an overview video.'],
+  ['16 to 17 October', 'The developer guide and developer videos.'],
+  ['20 October', 'The native Gantt charts, updated guides and a prompt to reuse the method.'],
+];
+const before = [
+  [
+    "Synthetic dataset and guides",
+    "What data exists, and how is it shaped?"
+  ],
+  [
+    "Base model and guides",
+    "How do the tables connect, and which measures exist?"
+  ],
+  [
+    "Report catalogue",
+    "Which 39 reports, for whom, and how often?"
+  ],
+  [
+    "Design brief",
+    "What does the suite look like, and what must the first report do?"
+  ],
+  [
+    "Pilot report",
+    "Do the rules work on a real page?"
+  ],
+  [
+    "Rulebook",
+    "What must every later report obey?"
+  ]
+];
+const dates = [
+  [
+    "3 October 2026",
+    "Data, base model and report catalogue."
+  ],
+  [
+    "4 October",
+    "Design brief, pilot report signed off, logo."
+  ],
+  [
+    "5 October",
+    "Strict number order, a new look, and the filter rule."
+  ],
+  [
+    "6 to 7 October",
+    "Reports 1 to 38 signed off, area by area."
+  ],
+  [
+    "8 October",
+    "Report 39 signed off. All locked."
+  ],
+  [
+    "15 to 17 October",
+    "Map added, videos and both guides."
+  ],
+  [
+    "20 October",
+    "Two schedule pages moved to the native Gantt visual."
+  ]
+];
+const loop = [
+  [
+    "Specify",
+    "A spec for one report and any new measures."
+  ],
+  [
+    "Verify",
+    "New measures queried against the data."
+  ],
+  [
+    "Build",
+    "Every rule checked. A failure writes no files."
+  ],
+  [
+    "Review",
+    "I look at screenshots and give feedback."
+  ],
+  [
+    "Lock",
+    "On sign off the report is fingerprinted."
+  ]
+];
+const gates = [
+  [
+    "Sign off",
+    "Every report, before the next one started."
+  ],
+  [
+    "Looks",
+    "I picked from two to four options for anything uncertain."
+  ],
+  [
+    "Commits",
+    "Saved to the repository only when I asked."
+  ],
+  [
+    "Accounts",
+    "I signed in to accounts myself."
+  ],
+  [
+    "Rights",
+    "The work stays private, with all rights reserved."
+  ]
+];
+---
+
+<Base title="Managing a 39 report Power BI build: gates, rules and locks | Logeshkumar Sivakumar" description="The planning documents, timeline, review loop and approval points behind the report suite.">
+  <PageHead title="How I managed it" answer="I ran it as a product: planned documents, a pilot, strict order, and no next report until I signed off the last one.">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/report-suite/">Report suite</a> / <span aria-current="page">How I managed it</span></nav>
+  </PageHead>
+  <Series />
+
+  <article class="wrap reading">
+    <p class="meta">By Logeshkumar Sivakumar. Last updated 3 December 2026. All data and the company shown are fictional.</p>
+
+    <h2>What did I set up before building?</h2>
+    <p>The data, the model and the list of reports came first. The design brief followed, and the rulebook grew out of the pilot report.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Document</th><th>The question it answers</th></tr></thead>
+      <tbody>{before.map((r) => <tr>{r.map((c, i) => <td data-label={["Document", "The question it answers"][i]}>{c}</td>)}</tr>)}</tbody>
+    </table></div>
+
+    <h2>What was the timeline?</h2>
+    <dl class="timeline">{dates.map(([when, what]) => (<><dt>{when}</dt><dd>{what}</dd></>))}</dl>
+
+    <h2>How did each report run?</h2>
+    <ol class="flow">{loop.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
+
+    <h2 id="git">How did I use Git?</h2>
+    <p>The whole suite lives in one private repository: data, model, generator, reports and documents. The model and reports are saved as text files, so a change can be read line by line, not only opened in Power BI.</p>
+    <p>I added Git on 8 October, after the 39 reports were built, and committed the work in layers so each part has its own entry.</p>
+    <ol class="flow">{layers.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
+    <h3>What happened after that?</h3>
+    <dl class="timeline">{changes.map(([when, what]) => (<><dt>{when}</dt><dd>{what}</dd></>))}</dl>
+    <h3>What rules did I follow?</h3>
+    <ul>
+      <li><strong>Commits only when I asked.</strong> Nothing was saved to the repository on the AI’s own decision.</li>
+      <li><strong>A clear message for each change.</strong> Each one says what changed and often which report.</li>
+      <li><strong>Local clutter left out.</strong> Power BI Desktop caches, report binaries and scratch files are ignored.</li>
+      <li><strong>Locks beside Git.</strong> Git records what changed. The lock check stops an approved report changing unnoticed.</li>
+    </ul>
+    <p>Next time I would start Git on day one, so the first days are recorded too.</p>
+
+    <h2>What did I keep in my own hands?</h2>
+    <dl>{gates.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}</dl>
+  </article>
+
+  <Onward href="/work/report-suite/working-with-ai/" label="Next: how I used AI" pills={[['/work/report-suite/', 'Report suite'], ['/contact/', 'Contact']]} />
+</Base>

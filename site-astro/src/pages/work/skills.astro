@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Onward from '../../components/Onward.astro';
+
+const article = '/writing/enterprise-power-bi-demo-automation-with-claude-dataset/';
+const skills = [
+  {
+    id: 'dataset', name: 'Demo Dataset Creator', img: 'cover-dataset.jpg',
+    does: 'A Claude skill that turns a one line request into a realistic demo dataset.',
+    why: 'Ordinary sample data falls apart when someone who knows the business looks at it: flat sales every month, made up places and totals that do not add up.',
+    steps: [['Ask', 'A few questions: use case, industry, size and audience.'], ['Design', 'Tables chosen for that use case, not a fixed template.'], ['Generate', 'One script that writes the data files.'], ['Document', 'Two guides delivered with the data.']],
+    gets: [['Realistic patterns', 'Seasons, holidays, local names and places, and real world disruptions.'], ['Figures that reconcile', 'Connected values, such as an order and its lines, agree.'], ['Repeatable', 'The same script produces the same data again.'], ['No real company names', 'A named business is modelled without using its name.']],
+  },
+  {
+    id: 'model', name: 'Semantic Model Builder', img: 'cover-model.jpg',
+    does: 'A Claude skill that turns a dataset or an existing Power BI file into a semantic model ready to deploy.',
+    why: 'Building a model by hand means renaming tables, hiding keys, wiring relationships, writing measures, fixing sort orders and then documenting all of it.',
+    steps: [['Read', 'The real columns and scenario names in the data.'], ['Choose', 'A planning and finance approach, or a general one.'], ['Build', 'Relationships, measures, hierarchies and sort orders.'], ['Document', 'Guides written from the finished model.']],
+    gets: [['A described model', 'Descriptions on tables, columns and measures.'], ['Measures in the language of the industry', 'Names and folders come from the data, not a fixed list.'], ['Safeguards', 'Checks that prevent common deployment failures.'], ['Guides that match', 'A public guide, an internal guide and a measure reference.']],
+  },
+];
+---
+
+<Base title="My two Claude skills for Power BI | Logeshkumar Sivakumar" description="Demo Dataset Creator and Semantic Model Builder: two Claude skills by Logeshkumar Sivakumar that make demo data and Power BI models.">
+  <PageHead title="Two skills I built" answer="One makes realistic demo data. The other turns it into a Power BI semantic model. I built both as Claude skills, then used them on my report suite.">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <span aria-current="page">My skills</span></nav>
+  </PageHead>
+
+  <article class="wrap reading">
+    <ol class="flow">
+      <li><strong>Make the data</strong><span>Demo Dataset Creator</span></li>
+      <li><strong>Build the model</strong><span>Semantic Model Builder</span></li>
+      <li><strong>Build the reports</strong><span><a href="/work/report-suite/">The 39 report suite</a> used both.</span></li>
+    </ol>
+    {skills.map((s) => (
+      <>
+        <h2 id={s.id}>{s.name}</h2>
+        <p>{s.does}</p>
+        <figure><img src={`/assets/${s.img}`} width="1200" height="675" alt={`${s.name} overview.`} loading="lazy" /></figure>
+        <h3>Why does it exist?</h3>
+        <p>{s.why}</p>
+        <h3>How does it work?</h3>
+        <ol class="flow">{s.steps.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
+        <h3>What do you get?</h3>
+        <dl>{s.gets.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}</dl>
+      </>
+    ))}
+    <p>The code is private. I can walk you through it, or you can <a href={article}>read how I used them for demo automation</a>.</p>
+  </article>
+
+  <Onward href="/work/report-suite/" label="See the report suite" pills={[['/work/', 'All work'], ['/contact/', 'Contact']]} />
+</Base>

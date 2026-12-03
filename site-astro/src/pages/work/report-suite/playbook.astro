@@ -1,0 +1,63 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Onward from '../../../components/Onward.astro';
+import Series from '../../../components/Series.astro';
+const stories = [
+  [
+    "As an owner, I see the whole business on one page.",
+    "Revenue, profit, deals and pipeline show against budget and last year."
+  ],
+  [
+    "As a reader, I understand any visual without help from the author.",
+    "Every visual has a help tip and alternative text, and every page has a help panel."
+  ],
+  [
+    "As a manager, I drill from a summary to detail.",
+    "A drill button opens a detail page with a back button and a label of what is selected."
+  ]
+];
+const priorities = [
+  [
+    "Must",
+    "The twelve mandatory rules in the rulebook."
+  ],
+  [
+    "Should",
+    "Different visual techniques per report, and a short story in a subtitle where it adds insight."
+  ]
+];
+const checks = [
+  "Fonts, currency and help tips",
+  "Alternative text and the number of data visuals",
+  "Captions on headline figures and filter sizes",
+  "How visuals interact, and back buttons",
+  "Every measure and column used exists in the model",
+  "Comparisons cover the same stretch of time",
+  "The checks themselves are tested by breaking each rule on purpose"
+];
+---
+
+<Base title="Report suite playbook: requirements and automated checks | Logeshkumar Sivakumar" description="Goals, user stories, priorities and the automatic checks behind the report suite.">
+  <PageHead title="Playbook" answer="The working rules: what each reader needs, what came first and what the build checks.">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/report-suite/">Report suite</a> / <span aria-current="page">Playbook</span></nav>
+  </PageHead>
+  <Series />
+
+  <article class="wrap reading">
+    <p class="meta">By Logeshkumar Sivakumar. Last updated 3 December 2026. All data and the company shown are fictional.</p>
+    <p>These requirements are rebuilt afterwards from the report list, the brief and the rulebook.</p>
+
+    <h2 id="requirements">What were the goals?</h2>
+    <p>Cover every use case in the report list, feel like a website, hold one consistent rule set and be a credible example for real estate owners.</p>
+    <ul class="stories">{stories.map(([story, accepted]) => <li><p>{story}</p><p class="accept"><strong>Accepted when:</strong> {accepted}</p></li>)}</ul>
+
+    <h2>What came first?</h2>
+    <dl>{priorities.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}</dl>
+
+    <h2>What is checked automatically?</h2>
+    <ul>{checks.map((c) => <li>{c}</li>)}</ul>
+  </article>
+
+  <Onward href="/work/report-suite/case-study/" label="Back to the story" pills={[['/work/report-suite/', 'Report suite'], ['/contact/', 'Contact']]} />
+</Base>

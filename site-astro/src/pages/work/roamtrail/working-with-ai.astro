@@ -1,0 +1,92 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Onward from '../../../components/Onward.astro';
+import Series from '../../../components/Series.astro';
+import { updated } from '../../../data/roamtrail';
+
+const journey = [
+  ['Claude chat: shape the idea', 'One idea per message. Each reply set out what was possible and its effect on battery, storage and privacy, then asked one question.'],
+  ['Claude chat: write the plan', 'The agreed choices became a rules file, a decision record and a prompt for each phase.'],
+  ['Claude Code: build', 'On my own computer it read the rules, planned a phase, waited for my approval, then wrote code and tests.'],
+  ['Claude Code: ship', 'Through GitHub it handled changes and checks, and when I asked, releases, then the website, guides and videos.'],
+];
+const tools = [
+  ['Where it fits', 'Thinking, comparing options and deciding', 'Working inside the project'],
+  ['What I gave it', 'Short ideas and questions', 'The rules, one phase at a time and approvals'],
+  ['What I got back', 'Options, trade-offs and the plan documents', 'Code, tests, documents and releases'],
+  ['How I controlled it', 'Confirmed, changed or dropped each idea', 'Approved plans and merged changes'],
+];
+const split = [
+  ['The problem and who it is for', 'My need, my priorities', 'Asked questions and laid out options'],
+  ['Design of each feature', 'Chose and changed', 'Explained effect on battery, storage and privacy'],
+  ['Code and tests', 'Approved the plan', 'Wrote most of it'],
+  ['Checking', 'Tried it on my phone', 'Ran the automated tests'],
+  ['Release and accounts', 'Decided when, and changed accounts myself', 'Prepared the steps and ran releases when I asked'],
+];
+const inputs = [
+  ['Clear the roads I travel', 'The fog map', 'Shipped'],
+  ['Keep my history in my own cloud', 'Optional backup to OneDrive or Google Drive', 'Shipped. Google Drive for added accounts'],
+  ['Show how much of a city I have covered', 'City coverage for places you add', 'Shipped'],
+  ['Read a receipt, never keep the photo', 'Fuel log with on-phone reading', 'Shipped'],
+  ['Use several vehicles', 'Vehicles on journeys and statistics', 'Shipped'],
+  ['Voice notes kept as text', 'Notes on a Timeline day', 'Shipped'],
+  ['Show roads I repeat differently', 'Heat layer', 'Shipped'],
+  ['Count walking too', 'Walking counts and explored area', 'Shipped'],
+];
+const chain = [
+  ['My input', 'Read details from a photo, but never keep the photo.'],
+  ['Rule', 'Written into the project rules, with a request for proof.'],
+  ['Decision', 'Read on the phone, then delete the temporary copy.'],
+  ['Proof', 'An automated test checks that no image file remains.'],
+];
+const habits = [
+  ['Matched the model to the job', 'I used a mid sized model at medium effort, not the larger ones, because they use far more tokens.'],
+  ['Wrote the rules once', 'One rules file is read at the start of every session, so I did not repeat standards.'],
+  ['Gave short inputs', 'One idea per message, sometimes mixing Tamil and English, then decided on the reply.'],
+  ['Planned before building', 'A wrong plan is cheaper to fix than wrong code.'],
+  ['Asked for checks, not confidence', 'Libraries and platform rules were to be verified in current documents before use.'],
+  ['Reused finished work', 'Screens, wording and diagrams made for one release step were used again in later ones.'],
+];
+---
+
+<Base title="RoamTrail: how I used Claude chat and Claude Code | Logeshkumar Sivakumar" description="Who did what, how short inputs became shipped features, and the habits that kept AI use efficient.">
+  <PageHead title="How I used AI" answer="I planned in Claude chat and built with Claude Code. I set the direction, gave the inputs one at a time and decided what stayed.">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I used AI</span></nav>
+  </PageHead>
+  <Series />
+
+  <article class="wrap reading">
+    <p class="meta">By Logeshkumar Sivakumar. Last updated {updated}.</p>
+
+    <h2>How did Claude chat and Claude Code ship the product?</h2>
+    <p>I used two tools for two jobs. Chat was where I decided what to build. Claude Code was where it got built. The move came early: chat could not produce an installable Android app in its own workspace, so the plan became a project built on my computer.</p>
+    <ol class="flow">{journey.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
+    <div class="scroll"><table>
+      <thead><tr><th></th><th>Claude chat</th><th>Claude Code</th></tr></thead>
+      <tbody>{tools.map((r) => <tr>{r.map((c, i) => <td data-label={['', 'Chat', 'Code'][i]}>{c}</td>)}</tr>)}</tbody>
+    </table></div>
+    <p>The link between them was written documents, not memory. What was decided in chat was in the project, so every later session started from it.</p>
+
+    <h2>Who did what?</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Work</th><th>Me</th><th>AI</th></tr></thead>
+      <tbody>{split.map((r) => <tr>{r.map((c, i) => <td data-label={['Work', 'Me', 'AI'][i]}>{c}</td>)}</tr>)}</tbody>
+    </table></div>
+
+    <h2>How did my inputs become features?</h2>
+    <p>A sample of what I asked for, in plain words, and what happened to it.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>What I asked for</th><th>What it became</th><th>Result</th></tr></thead>
+      <tbody>{inputs.map((r) => <tr>{r.map((c, i) => <td data-label={['Asked', 'Became', 'Result'][i]}>{c}</td>)}</tr>)}</tbody>
+    </table></div>
+
+    <h2>What does one input look like end to end?</h2>
+    <ol class="flow">{chain.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
+
+    <h2>How did I use AI efficiently?</h2>
+    <dl>{habits.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}</dl>
+  </article>
+
+  <Onward href="/work/roamtrail/launch/" label="Next: how I launched it" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
+</Base>
