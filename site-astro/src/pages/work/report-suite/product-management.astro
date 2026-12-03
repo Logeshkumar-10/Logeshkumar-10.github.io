@@ -3,6 +3,18 @@ import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Onward from '../../../components/Onward.astro';
 import Series from '../../../components/Series.astro';
+const layers = [
+  ['Rights first', 'A rights notice and the repository settings.'],
+  ['Foundations', 'The data and its generator, then the model.'],
+  ['The factory', 'The report generator, the build checks and the locks.'],
+  ['The output', 'The 39 generated reports and their brand.'],
+  ['The knowledge', 'The rulebook, report list, screenshots, code map and read me.'],
+];
+const changes = [
+  ['15 October', 'A map report, the client guide, model lineage and an overview video.'],
+  ['16 to 17 October', 'The developer guide and developer videos.'],
+  ['20 October', 'The native Gantt charts, updated guides and a prompt to reuse the method.'],
+];
 const before = [
   [
     "Synthetic dataset and guides",
@@ -126,6 +138,21 @@ const gates = [
 
     <h2>How did each report run?</h2>
     <ol class="flow">{loop.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
+
+    <h2 id="git">How did I use Git?</h2>
+    <p>The whole suite lives in one private repository: data, model, generator, reports and documents. The model and reports are saved as text files, so a change can be read line by line, not only opened in Power BI.</p>
+    <p>I added Git on 8 October, after the 39 reports were built, and committed the work in layers so each part has its own entry.</p>
+    <ol class="flow">{layers.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
+    <h3>What happened after that?</h3>
+    <dl class="timeline">{changes.map(([when, what]) => (<><dt>{when}</dt><dd>{what}</dd></>))}</dl>
+    <h3>What rules did I follow?</h3>
+    <ul>
+      <li><strong>Commits only when I asked.</strong> Nothing was saved to the repository on the AI’s own decision.</li>
+      <li><strong>A clear message for each change.</strong> Each one says what changed and often which report.</li>
+      <li><strong>Local clutter left out.</strong> Power BI Desktop caches, report binaries and scratch files are ignored.</li>
+      <li><strong>Locks beside Git.</strong> Git records what changed. The lock check stops an approved report changing unnoticed.</li>
+    </ul>
+    <p>Next time I would start Git on day one, so the first days are recorded too.</p>
 
     <h2>What did I keep in my own hands?</h2>
     <dl>{gates.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}</dl>
