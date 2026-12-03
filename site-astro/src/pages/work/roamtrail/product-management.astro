@@ -1,0 +1,90 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Onward from '../../../components/Onward.astro';
+import Series from '../../../components/Series.astro';
+import { updated } from '../../../data/roamtrail';
+
+// [document, the question it answers]
+const before = [
+  ['Rules file', 'What the product is, the standards, and what must never happen.'],
+  ['Decision record', 'What was chosen on day one, and why.'],
+  ['Phase prompts', 'What each phase builds, in what order, and how it is accepted.'],
+  ['Architecture note', 'How the parts fit together.'],
+  ['Privacy note', 'What data is collected and where it goes.'],
+  ['Testing note', 'What is tested, and what still needs a phone.'],
+  ['Performance note', 'The budgets to measure before claiming them.'],
+  ['Process log', 'What was built, what went wrong and how it was solved.'],
+];
+const dates = [
+  ['23 October 2026', 'Planning starts from one sentence: clear the fog where I travel.'],
+  ['October to November', 'The app is built in numbered phases, one at a time.'],
+  ['23 November', 'The build phases are complete and reviews are done.'],
+  ['24 November', 'First public release.'],
+  ['27 November onwards', 'Release phases: legal alignment, guides, website, videos and social plan.'],
+  ['1 December', 'Version 0.1.6, a much smaller download.'],
+];
+const loop = [
+  ['Plan', 'A short plan for one phase, with open questions.'],
+  ['Approve', 'I accept, change or drop it. Nothing is built before this.'],
+  ['Build', 'On its own branch, with automated tests.'],
+  ['Check', 'On a phone where possible. What was not checked is written down.'],
+  ['Record', 'The decision, its reason and its consequences.'],
+];
+const gates = [
+  ['Scope', 'What gets built, what waits and what is dropped.'],
+  ['Plans', 'No phase starts without my approval.'],
+  ['Merging', 'I merge each change.'],
+  ['Releases', 'A version goes public only when I say so.'],
+  ['Accounts', 'I make every sign-in, domain and console change myself.'],
+];
+---
+
+<Base title="RoamTrail product management: phases, gates and scope | Logeshkumar Sivakumar" description="How RoamTrail was run: timeline, phase loop, approval gates, scope changes and risk.">
+  <PageHead title="How I managed it" answer="I planned the documents before the app, then ran it as a product: small phases, an approval gate before every build, and a written reason for each decision.">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I managed it</span></nav>
+  </PageHead>
+  <Series />
+
+  <article class="wrap reading">
+    <p class="meta">By Logeshkumar Sivakumar. Last updated {updated}.</p>
+
+    <h2>What did I do before building?</h2>
+    <p>Prompting an app into existence is easy to start. Making it hold together, and ready to put in front of people, takes preparation. So I planned the supporting documents first.</p>
+    <p>On 23 October the rules file and the first decision record were in the project before any app code. The rest arrived with the empty project, along with automated checks, before the first feature.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Document</th><th>The question it answers</th></tr></thead>
+      <tbody>{before.map(([d, q]) => <tr><td data-label="Document">{d}</td><td data-label="Answers">{q}</td></tr>)}</tbody>
+    </table></div>
+    <h3>What did that give me?</h3>
+    <ul>
+      <li><strong>A shared memory.</strong> Each session started from the same rules instead of from my last message.</li>
+      <li><strong>A way to say no.</strong> A request could be checked against what the product must never do.</li>
+      <li><strong>A trail.</strong> Reasons were written down while they were fresh, so changes could be traced.</li>
+      <li><strong>Release readiness.</strong> Privacy, testing and publishing were thought about from the start, not added at the end.</li>
+    </ul>
+
+    <h2>What was the timeline?</h2>
+    <dl class="timeline">{dates.map(([when, what]) => (<><dt>{when}</dt><dd>{what}</dd></>))}</dl>
+
+    <h2>How did each phase run?</h2>
+    <ol class="flow">{loop.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
+    <p>By 3 December 2026 the record held 82 merged changes and more than 50 written decision records.</p>
+
+    <h2>What did I keep in my own hands?</h2>
+    <dl>{gates.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}</dl>
+
+    <h2>How did I handle changing scope?</h2>
+    <p>I added one idea at a time. When an idea cost too much battery, storage or effort, I dropped it and kept the core clean.</p>
+    <ul>
+      <li><strong>Added after the first plan:</strong> statistics per vehicle, estimated steps for walking and scheduled backups.</li>
+      <li><strong>Removed after building:</strong> visit detection, visit review and search.</li>
+      <li><strong>Parked:</strong> a shared team map, a route helper, a dedicated GPS device and a Google Play listing.</li>
+    </ul>
+
+    <h2>How did I manage quality and risk?</h2>
+    <p>Every phase had to say what was tested and what was not. Numbers that were not measured, such as battery use, are not quoted anywhere. Open risks are listed with their status in the <a href="/work/roamtrail/playbook/#risks">playbook</a>.</p>
+  </article>
+
+  <Onward href="/work/roamtrail/working-with-ai/" label="Next: how I used AI" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
+</Base>

@@ -1,0 +1,74 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Onward from '../../../components/Onward.astro';
+import Series from '../../../components/Series.astro';
+import { updated } from '../../../data/roamtrail';
+
+const split = [
+  ['The problem and who it is for', 'My need, my priorities', 'Asked questions and laid out options'],
+  ['Design of each feature', 'Chose, changed or dropped', 'Explained effect on battery, storage and privacy'],
+  ['Code and tests', 'Approved the plan', 'Wrote most of it'],
+  ['Checking', 'Tried it on my phone', 'Ran tests and stated what was not checked'],
+  ['Release and accounts', 'Decided when, and changed accounts myself', 'Prepared the steps and ran releases when I asked'],
+];
+const inputs = [
+  ['Clear the roads I travel', 'The fog map', 'Shipped'],
+  ['Keep my history in my own cloud', 'Optional backup to OneDrive or Google Drive', 'Shipped. Google limited to added accounts while approval was pending'],
+  ['Show how much of a city I have covered', 'City coverage for places you add', 'Shipped'],
+  ['Ask me before saving a place', 'Visit review', 'Built, then removed'],
+  ['Read a receipt, never keep the photo', 'Fuel log with on-phone reading', 'Shipped'],
+  ['Use several vehicles', 'Vehicles on journeys and statistics', 'Shipped'],
+  ['Voice notes kept as text', 'Notes on a Timeline day', 'Shipped'],
+  ['Show roads I repeat differently', 'Heat layer', 'Shipped'],
+  ['Count walking too', 'Walking counts and explored area', 'Shipped'],
+  ['Help me find shortcuts', 'Route helper', 'Not built'],
+];
+const chain = [
+  ['My input', 'Read details from a photo, but never keep the photo.'],
+  ['Rule', 'Written into the project rules, with a request for proof.'],
+  ['Decision', 'Read on the phone, then delete the temporary copy.'],
+  ['Proof', 'An automated test checks that no image file remains.'],
+];
+const habits = [
+  ['Matched the model to the job', 'I used a mid sized model at medium effort, not the larger ones, because they use far more tokens.'],
+  ['Wrote the rules once', 'One rules file is read at the start of every session, so I did not repeat standards.'],
+  ['Gave short inputs', 'One idea per message, sometimes mixing Tamil and English, then decided on the reply.'],
+  ['Planned before building', 'A wrong plan is cheaper to fix than wrong code.'],
+  ['Asked for checks, not confidence', 'Libraries and platform rules were to be verified in current documents, or marked unverified.'],
+  ['Reused finished work', 'Screens, wording and diagrams made for one release step were used again in later ones.'],
+];
+---
+
+<Base title="RoamTrail: how I used AI and turned inputs into features | Logeshkumar Sivakumar" description="Who did what, how short inputs became shipped features, and the habits that kept AI use efficient.">
+  <PageHead title="How I used AI" answer="AI wrote most of the code. I set the direction, gave the inputs one at a time and decided what stayed.">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I used AI</span></nav>
+  </PageHead>
+  <Series />
+
+  <article class="wrap reading">
+    <p class="meta">By Logeshkumar Sivakumar. Last updated {updated}.</p>
+
+    <h2>Who did what?</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Work</th><th>Me</th><th>AI</th></tr></thead>
+      <tbody>{split.map((r) => <tr>{r.map((c, i) => <td data-label={['Work', 'Me', 'AI'][i]}>{c}</td>)}</tr>)}</tbody>
+    </table></div>
+
+    <h2>How did my inputs become features?</h2>
+    <p>A sample of what I asked for, in plain words, and what happened to it.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>What I asked for</th><th>What it became</th><th>Result</th></tr></thead>
+      <tbody>{inputs.map((r) => <tr>{r.map((c, i) => <td data-label={['Asked', 'Became', 'Result'][i]}>{c}</td>)}</tr>)}</tbody>
+    </table></div>
+
+    <h2>What does one input look like end to end?</h2>
+    <ol class="flow">{chain.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
+
+    <h2>How did I use AI efficiently?</h2>
+    <dl>{habits.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}</dl>
+    <p>I have not measured time or cost saved, so I do not claim a figure.</p>
+  </article>
+
+  <Onward href="/work/roamtrail/playbook/" label="Next: the playbook" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
+</Base>

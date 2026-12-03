@@ -1,0 +1,11 @@
+---
+const pages = [
+  ['/work/roamtrail/case-study/', 'The story'],
+  ['/work/roamtrail/product-management/', 'How I managed it'],
+  ['/work/roamtrail/working-with-ai/', 'How I used AI'],
+  ['/work/roamtrail/playbook/', 'Playbook'],
+];
+---
+<nav class="wrap series" aria-label="Case study parts">
+  <ul>{pages.map(([href, name]) => <li><a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{name}</a></li>)}</ul>
+</nav>

@@ -1,0 +1,77 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Onward from '../../../components/Onward.astro';
+import Series from '../../../components/Series.astro';
+import { app, updated } from '../../../data/roamtrail';
+
+// Rebuilt after the fact from the order in which ideas were given.
+const priorities = [
+  ['Must', 'Clear the fog where I travel', 'The first idea and the reason the app exists.'],
+  ['Must', 'Keep my history safe in my own drive', 'A lost phone should not lose years of travel.'],
+  ['Should', 'Show how much of a city is covered', 'Turns a picture into progress.'],
+  ['Should', 'Timeline, vehicles and fuel log', 'The gaps I felt in the tools I had.'],
+  ['Later', 'A shortcut route helper', 'Planned, not in the released app.'],
+  ['Later', 'A shared team map', 'Designed in outline, then parked.'],
+  ['Dropped', 'Satellite view and 3D map', 'Storage and battery.'],
+  ['Dropped', 'Turn by turn navigation', 'Storage and battery, and other apps already do it.'],
+  ['Dropped', 'Fuel density', 'I did not need it.'],
+];
+
+const stories = [
+  ['As a traveller, I want my path to clear the map, so I can see where I have been.', 'After a recorded trip, the travelled path is visible through the fog.'],
+  ['As a phone user, I want recording to continue when the screen is locked.', 'A notification shows while recording, and the trip appears afterwards.'],
+  ['As a city explorer, I want to know how much of a town I have covered.', 'After I approve the download, the town shows a coverage figure and a note about map completeness.'],
+  ['As a driver, I want to log fuel without keeping the receipt photo.', 'I confirm the values read from the photo, and the app keeps no image.'],
+  ['As an owner of my data, I want to export or delete it.', 'Storage settings offer export and delete.'],
+];
+
+const risks = [
+  ['Google sign-in approval', 'Open until an account outside my test list is confirmed to work.'],
+  ['Large app file', 'Reduced to about 61 MB. Broken downloads can still happen, and the cause is not proven.'],
+  ['Battery use', 'Open. Not measured, so no claim is made.'],
+  ['Phone makers stopping background apps', 'Open. The app offers guidance, and it cannot control this.'],
+  ['Privacy and terms', 'Published. Not yet reviewed by a lawyer.'],
+  ['Public map search services', 'Open. Their usage rules do not suit a large audience, so another source is needed before wide promotion.'],
+];
+---
+
+<Base title="RoamTrail playbook: requirements, priorities and risks | Logeshkumar Sivakumar" description="The working papers behind RoamTrail: goals, user stories, priorities, the way each phase ran, risks and the release.">
+  <PageHead title="RoamTrail playbook" answer="The working papers behind the app: requirements, priorities, risks and the release.">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">Playbook</span></nav>
+  </PageHead>
+  <Series />
+
+  <article class="wrap reading">
+    <p class="meta">By Logeshkumar Sivakumar. Last updated {updated}.</p>
+
+    <h2 id="requirements">What were the requirements?</h2>
+    <p>I gave ideas one at a time in short messages, not as one long document. This version and its priority labels were rebuilt afterwards from that record.</p>
+    <p><strong>Goals:</strong> record travel automatically, show it on the map, and keep it safe and private. <strong>Not goals:</strong> navigation, satellite or 3D maps, storing media, and running a server.</p>
+    <ul class="stories">{stories.map(([story, accepted]) => <li><p>{story}</p><p class="accept"><strong>Accepted when:</strong> {accepted}</p></li>)}</ul>
+
+    <h2 id="priorities">What came first?</h2>
+    {['Must', 'Should', 'Later', 'Dropped'].map((level) => (
+      <>
+        <h3>{level}</h3>
+        <ul>{priorities.filter(([p]) => p === level).map(([, item, why]) => <li><strong>{item}.</strong> {why}</li>)}</ul>
+      </>
+    ))}
+
+    <h2 id="risks">What risks did I work with?</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Risk</th><th>Status on {updated}</th></tr></thead>
+      <tbody>{risks.map(([r, s]) => <tr><td data-label="Risk">{r}</td><td data-label="Status">{s}</td></tr>)}</tbody>
+    </table></div>
+
+    <h2 id="market">How is it reaching people?</h2>
+    <ul>
+      <li>A free download for ages 18 and over, outside Google Play.</li>
+      <li>An <a href={app}>app website</a> with guides, videos, the privacy policy and a way to delete data.</li>
+      <li>Credits for the open map data and libraries it depends on.</li>
+      <li>A social media plan is written. An outside beta and a launch checklist come next.</li>
+    </ul>
+  </article>
+
+  <Onward href="/work/roamtrail/case-study/" label="Read the case study" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
+</Base>
