@@ -16,8 +16,6 @@ const pages = [
 const changes = [
   ['One star schema', 'The ball by ball data is loaded in several overlapping tables. Today I would keep one delivery fact table with player, team, match and date dimensions.'],
   ['Fewer two way relationships', 'Many joins are many to many on names and filter both ways. I would join on keys, in one direction.'],
-  ['Innings economy', 'Match Summary divides by the over number a bowler last bowled, not the overs bowled. A spell of 35 runs in 4 overs shows 2.28 instead of 8.75.'],
-  ['Match counts', 'Season and All Time pages add up each team’s league games, so each is counted twice: 2010 shows 112 against 60 matches played.'],
   ['Housekeeping', 'Turn off auto date tables, group measures into folders and complete the missing player details.'],
 ];
 ---
@@ -65,10 +63,12 @@ const changes = [
     <h2 id="navigation">How does a reader find things?</h2>
     <p>A left rail stays in the same place on every page: five sections, then links to the official IPL site, social accounts, Wikipedia, ESPN Cricinfo and Cricbuzz. Filters sit at the top, headline figures below them and detail tables underneath.</p>
     <dl>{pages.map(([name, what]) => (<><dt>{name}</dt><dd>{what}</dd></>))}</dl>
-    <figure><img src="/assets/ipl/player-stats.jpg" width="1252" height="699" alt="Player Stats page for MS Dhoni with season records and run charts." loading="lazy" /><figcaption>Player Stats, batting view.</figcaption></figure>
-    <figure><img src="/assets/ipl/team-stats.jpg" width="1246" height="697" alt="Team Stats page for Chennai Super Kings with heat map, points table and win rate gauge." loading="lazy" /><figcaption>Team Stats: heat map, points table and win rate.</figcaption></figure>
-    <figure><img src="/assets/ipl/season-stats.jpg" width="1249" height="705" alt="Season Stats page for 2022 with season leaders and points table." loading="lazy" /><figcaption>Season Stats for 2022.</figcaption></figure>
-    <figure><img src="/assets/ipl/all-time.jpg" width="1241" height="695" alt="All Time Records page with batting and bowling leaders." loading="lazy" /><figcaption>All Time Records.</figcaption></figure>
+    <div class="quad">
+      <figure><img src="/assets/ipl/player-stats.jpg" width="1252" height="699" alt="Player Stats page for MS Dhoni with season records and run charts." loading="lazy" /><figcaption>Player Stats, batting view.</figcaption></figure>
+      <figure><img src="/assets/ipl/team-stats.jpg" width="1246" height="697" alt="Team Stats page for Chennai Super Kings with heat map, points table and win rate gauge." loading="lazy" /><figcaption>Team Stats: heat map, points table and win rate.</figcaption></figure>
+      <figure><img src="/assets/ipl/season-stats.jpg" width="1249" height="705" alt="Season Stats page for 2022 with season leaders and points table." loading="lazy" /><figcaption>Season Stats for 2022.</figcaption></figure>
+      <figure><img src="/assets/ipl/all-time.jpg" width="1241" height="695" alt="All Time Records page with batting and bowling leaders." loading="lazy" /><figcaption>All Time Records.</figcaption></figure>
+    </div>
 
     <h2 id="model">How did I model the data?</h2>
     <p>I had only ordinary web access, and the data did not arrive as one clean file. I worked from five:</p>
