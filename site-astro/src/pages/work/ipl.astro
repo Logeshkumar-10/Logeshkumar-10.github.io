@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Onward from '../../components/Onward.astro';
+
+const live = 'https://app.powerbi.com/view?r=eyJrIjoiMzg2MTMwNjYtOTdhOC00YjBkLWI5OTMtNGVkYzI2MjIxMDVlIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9';
+
+const pages = [
+  ['Match Summary', 'Pick home team, away team and date. Switch innings or reset. The toss and result are written out as sentences by DAX.'],
+  ['Player Stats', 'A bat or bowl toggle, a profile strip, season records, the last three fixtures and charts by season, over and opponent.'],
+  ['Team Stats', 'Titles, a win rate gauge, a points table, a heat map by season and opponent and the leading players.'],
+  ['Season Stats', 'Champion, season leaders, the points table and every batter’s season line.'],
+  ['All Time Records', 'Batting and bowling leaders for the whole league.'],
+];
+
+const changes = [
+  ['One star schema', 'The ball by ball data is loaded in several overlapping tables. Today I would keep one delivery fact table with player, team, match and date dimensions.'],
+  ['Fewer two way relationships', 'Many joins are many to many on names and filter both ways. I would join on keys, in one direction.'],
+  ['Innings economy', 'Match Summary divides by the over number a bowler last bowled, not the overs bowled. A spell of 35 runs in 4 overs shows 2.28 instead of 8.75.'],
+  ['Match counts', 'Season and All Time pages add up each team’s league games, so each is counted twice: 2010 shows 112 against 60 matches played.'],
+  ['Housekeeping', 'Turn off auto date tables, group measures into folders and complete the missing player details.'],
+];
+---
+
+<Base title="IPL stats case study: a Power BI report built by hand | Logeshkumar Sivakumar" description="A 2023 Power BI report on 15 IPL seasons, built by hand: how it is organised, how the data is modelled and what I would change today.">
+  <PageHead title="IPL player and team stats" answer="15 seasons in one Power BI report, built in 2023 without AI and without a reference design. I hunted for the data, typed some of it in myself, and the work helped me get my job at Lumel.">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <span aria-current="page">IPL case study</span></nav>
+  </PageHead>
+
+  <article class="wrap reading">
+    <p class="meta">By Logeshkumar Sivakumar. Report built March 2023. Page updated 5 December 2026. A personal fan project, not affiliated with the IPL or the BCCI.</p>
+    <h2 id="live">Try the report</h2>
+    <iframe class="report" src={live} title="IPL player and team stats, live Power BI report" loading="lazy" allowfullscreen></iframe>
+    <p><a class="more" href={live}>Open it full screen</a></p>
+    <p><a class="more" href="https://www.kaggle.com/datasets/logeshkumar04/ipl-analysis">Get the dataset on Kaggle</a></p>
+
+    <h2 id="without-ai">What was it like without AI?</h2>
+    <p>There was no AI to ask. Nobody suggested a layout, wrote a measure or explained an error for me. I learned by searching, trying, breaking things and trying again.</p>
+    <p>Finding the data was one of the hardest parts. No single public dataset had everything the pages needed, so I collected pieces from different places and made them agree. Where I could not get a table in the shape I needed, such as the points table, I created it myself by entering the values.</p>
+
+    <h2 id="process">How did I build it?</h2>
+    <p>Every step was done by hand, in Excel files, Power Query and Power BI.</p>
+    <ol class="flow">
+      <li><strong>Ask</strong><span>Decide what a fan wants to know about a match, a player, a team, a season and the league's history.</span></li>
+      <li><strong>Collect</strong><span>Search for public data and gather five files: deliveries, matches, batting innings, player details and a points table. I typed the points table in myself.</span></li>
+      <li><strong>Clean</strong><span>In Power Query, turn season labels such as 2007/08 into one year, unify a team’s spelling, treat “did not bat” and “absent” as blank, replace dashes with zero and remove unused columns.</span></li>
+      <li><strong>Model</strong><span>Shape the files into tables for each page and join them on match, player, team and season.</span></li>
+      <li><strong>Calculate</strong><span>Write 60 DAX measures for scores, overs, strike rates, averages and result sentences.</span></li>
+      <li><strong>Design</strong><span>Lay out the pages with one shared left rail, filters, toggles and custom tooltips.</span></li>
+      <li><strong>Publish</strong><span>Publish the report to the web and share the dataset on Kaggle.</span></li>
+    </ol>
+
+    <h2 id="question">What did I want to answer?</h2>
+    <p>Cricket sites answer one thing at a time: a scorecard here, a player profile there, a points table somewhere else. I wanted a fan to start from a match, then move to a player, a team, a season and the all time records in one place.</p>
+    <figure><img src="/assets/ipl/match-summary.jpg" width="1250" height="691" alt="Match Summary page with team and date filters, score cards, batting and bowling tables and runs by over." /><figcaption>Match Summary: one match, ball by ball.</figcaption></figure>
+
+    <h2 id="scale">How extensive is it?</h2>
+    <ul>
+      <li>950 matches from 2008 to 2022, with 225,954 deliveries.</li>
+      <li>656 batters across 20,922 innings records.</li>
+      <li>17 report pages: 9 full pages and 8 custom tooltip pages.</li>
+      <li>10 data tables and 60 DAX measures.</li>
+    </ul>
+
+    <h2 id="navigation">How does a reader find things?</h2>
+    <p>A left rail stays in the same place on every page: five sections, then links to the official IPL site, social accounts, Wikipedia, ESPN Cricinfo and Cricbuzz. Filters sit at the top, headline figures below them and detail tables underneath.</p>
+    <dl>{pages.map(([name, what]) => (<><dt>{name}</dt><dd>{what}</dd></>))}</dl>
+    <figure><img src="/assets/ipl/player-stats.jpg" width="1252" height="699" alt="Player Stats page for MS Dhoni with season records and run charts." loading="lazy" /><figcaption>Player Stats, batting view.</figcaption></figure>
+    <figure><img src="/assets/ipl/team-stats.jpg" width="1246" height="697" alt="Team Stats page for Chennai Super Kings with heat map, points table and win rate gauge." loading="lazy" /><figcaption>Team Stats: heat map, points table and win rate.</figcaption></figure>
+    <figure><img src="/assets/ipl/season-stats.jpg" width="1249" height="705" alt="Season Stats page for 2022 with season leaders and points table." loading="lazy" /><figcaption>Season Stats for 2022.</figcaption></figure>
+    <figure><img src="/assets/ipl/all-time.jpg" width="1241" height="695" alt="All Time Records page with batting and bowling leaders." loading="lazy" /><figcaption>All Time Records.</figcaption></figure>
+
+    <h2 id="model">How did I model the data?</h2>
+    <p>I had only ordinary web access, and the data did not arrive as one clean file. I worked from five:</p>
+    <ul>
+      <li>Ball by ball records: striker, bowler, runs, extras and wicket for each delivery.</li>
+      <li>Match information: season, venue, toss, result and player of the match.</li>
+      <li>Batting lines for each innings: runs, balls, fours, sixes and opposition.</li>
+      <li>Player details: date of birth, batting hand, bowling style and country.</li>
+      <li>A points table spreadsheet I created by entering the values: position, net run rate and titles.</li>
+    </ul>
+    <p>From these I made tables for what each page asks: separate tables for first and second innings, bowler tables for the player and season views, and two points tables, joined on match, player, team and season. Overs are grouped from the delivery number with calculated columns, and bowling overs, economy and average are built in DAX.</p>
+
+    <h2 id="reflection">What would I change today?</h2>
+    <dl>{changes.map(([name, what]) => (<><dt>{name}</dt><dd>{what}</dd></>))}</dl>
+
+    <h2 id="outcome">What did it give me?</h2>
+    <p>I found the data, modelled it and turned it into a report a reader can move around without instructions. Starting from the questions, keeping one layout and checking the numbers are habits I still work from.</p>
+  </article>
+
+  <Onward href="/work/" label="Back to all work" pills={[['/about/', 'About'], ['/contact/', 'Contact']]} />
+</Base>

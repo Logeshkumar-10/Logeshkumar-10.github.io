@@ -17,7 +17,7 @@ const company = [
   ['Enablement and content', 'Trained internal teams, co-ran 6 product webinars and produced more than 10 product videos.'],
 ];
 const dashboards = [
-  { date: 'Mar 2023', title: 'IPL player and team stats', text: 'Player and team performance across IPL seasons, modelled from several sources.', href: 'https://app.powerbi.com/view?r=eyJrIjoiMzg2MTMwNjYtOTdhOC00YjBkLWI5OTMtNGVkYzI2MjIxMDVlIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9' },
+  { date: 'Mar 2023', title: 'IPL player and team stats', text: 'Player and team performance across IPL seasons, modelled from several sources.', href: '/work/ipl/' },
   { date: 'Feb 2023', title: 'Bangladesh property finder', text: 'Property search with price trends, location filters and listing figures.', href: 'https://app.powerbi.com/view?r=eyJrIjoiMmRjMmRhMDMtMDQ4YS00MjVjLWE0M2MtYjY3OThlNDRmN2ViIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9' },
   { date: 'Oct 2022', title: 'FIFA World Cup stats', text: 'World Cup history, from group stage to final, with top scorers and hosts.', href: 'https://app.powerbi.com/view?r=eyJrIjoiOTI0YWNmNWMtMmM1ZS00YjE2LWFiNDQtZmJmYWJhODRkNTUyIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9' },
 ];
@@ -113,7 +113,7 @@ const posts = [
           <p class="date">{d.date}</p>
           <h3>{d.title}</h3>
           <p>{d.text}</p>
-          <a class="more" href={d.href}>Open the live report</a>
+          <a class="more" href={d.href}>{d.href.startsWith('/') ? 'Read the case study' : 'Open the live report'}</a>
         </li>
       ))}
     </ul>
