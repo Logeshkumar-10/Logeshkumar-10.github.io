@@ -82,7 +82,7 @@ export const dashboards = [
   },
   {
     slug: 'airline-satisfaction', title: 'Airline customer satisfaction', date: 'June 2022', file: 'Airlines-Customer-Satisfaction', pdf: 'Airlines-Customer-Satisfaction-Maven-Analytics-Data-Challeng-PPTX',
-    live: '',
+    live: '', shots: [['airlines', 1400, 1994, 'Airline satisfaction infographic with delays, ratings, bubble chart and recommendations.']],
     summary: 'A one page infographic that ends in recommendations, built on Maven Analytics data.',
     question: 'Why are passengers dissatisfied, and what should the airline fix first?',
     source: ['Maven Analytics data playground', 'https://www.mavenanalytics.io/data-playground'],
