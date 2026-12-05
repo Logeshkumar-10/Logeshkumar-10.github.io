@@ -111,5 +111,5 @@ const awards = [
     <h2>Awards and education</h2>
     <ul class="info">{awards.map(([name, list]) => <li><h3>{name}</h3><ul>{(list as string[]).map((x) => <li class="plain">{x}</li>)}</ul></li>)}</ul>
   </section>
-  <Onward href="/contact/" label="Contact me" pills={[['/work/', 'Work'], ['/writing/', 'Articles']]} />
+  <Onward href="/contact/" label="Contact me" pills={[['/work/', 'Projects'], ['/writing/', 'Articles']]} />
 </Base>

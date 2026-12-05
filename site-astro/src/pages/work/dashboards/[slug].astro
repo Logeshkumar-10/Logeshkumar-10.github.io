@@ -13,7 +13,7 @@ const repo = 'https://github.com/Logeshkumar-10/Power-BI-Dashboards/blob/main';
 
 <Base title={`${d.title}: Power BI report | Logeshkumar Sivakumar`} description={d.summary}>
   <PageHead meta={`Power BI, ${d.date}. Designed by Logeshkumar Sivakumar without AI.`} title={d.title} answer={d.summary}>
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <span aria-current="page">{d.title}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <span aria-current="page">{d.title}</span></nav>
   </PageHead>
 
   <article class="wrap reading">
@@ -69,5 +69,5 @@ const repo = 'https://github.com/Logeshkumar-10/Power-BI-Dashboards/blob/main';
     </div>
   </article>
 
-  <Onward href={`/work/dashboards/${next.slug}/`} label={`Next: ${next.title}`} pills={[['/work/', 'All work'], ['/contact/', 'Contact']]} />
+  <Onward href={`/work/dashboards/${next.slug}/`} label={`Next: ${next.title}`} pills={[['/work/', 'All projects'], ['/contact/', 'Contact']]} />
 </Base>
