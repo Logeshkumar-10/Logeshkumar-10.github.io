@@ -8,9 +8,9 @@ import { updated } from '../../../data/roamtrail';
 // Each case reads the same way: what showed up, what was weighed, what was decided, how it was built.
 const cases = [
   { id: 'trains', title: 'A train ride is not a road covered', img: 'journey-edit', alt: 'Choosing the vehicle and way of travel for a journey.', chain: [
-    ['What showed up', 'Train rides were saved as driving. That one mistake spread: roads counted as covered under an elevated line, vehicle statistics grew, and underground gaps added distance to walks.'],
-    ['What was weighed', 'A manual fix only, or a guess the app makes. Railway lines are known only inside downloaded cities, so elsewhere there are fewer clues.'],
-    ['What I decided', 'A separate Train/Metro type. When a ride is unclear it stays driving, and you can correct it.'],
+    ['What showed up', 'Train rides were treated as driving, and the figures people trust became wrong.'],
+    ['What was weighed', 'Leaving it to a manual fix, or helping automatically and risking a wrong guess.'],
+    ['What I decided', 'Give rail travel its own type, and always let the person correct it.'],
   ], cost: 'It is still a guess and can be wrong.' },
   { id: 'start', title: 'The first minute should not feel like a form', img: 'choose', alt: 'Two choices: start new or restore a backup.', chain: [
     ['What showed up', 'A review counted about 20 decisions over about 13 screens before the app showed anything.'],
@@ -18,14 +18,14 @@ const cases = [
     ['What I decided', 'Ask only what is needed, and ask the rest where it becomes useful.'],
   ], cost: 'Some settings are found later.' },
   { id: 'cities', title: 'A city is not always its official border', img: 'city', alt: 'City page with a coverage figure.', chain: [
-    ['What showed up', 'Road data for the whole world is far too large. And one town’s official boundary covered far more than the town itself.'],
-    ['What was weighed', 'Trusting the official border would make the coverage figure meaningless for that town.'],
-    ['What I decided', 'Download only the places you add, after a size check and a yes, and let you draw or edit the boundary.'],
+    ['What showed up', 'An official boundary did not always match what people think of as their town.'],
+    ['What was weighed', 'A figure that is easy to calculate, against one that means something to the person.'],
+    ['What I decided', 'Let people choose their places and adjust them.'],
   ], cost: 'No coverage figure outside the places you add.' },
   { id: 'history', title: 'Lifetime history without an endless backup', chain: [
-    ['What showed up', 'Keeping every recorded point forever makes the backup grow without end.'],
-    ['What was weighed', 'A smaller backup, against losing the cleared map or the ability to recalculate city coverage later.'],
-    ['What I decided', 'Simplify older journeys, never those in a saved trip, and let people keep everything if they prefer.'],
+    ['What showed up', 'Keeping everything forever would make the backup grow without end.'],
+    ['What was weighed', 'A smaller backup, against losing detail people care about.'],
+    ['What I decided', 'Protect what people choose to keep, and let them decide about the rest.'],
   ], cost: 'Fine detail of old journeys is lost.' },
   { id: 'vehicle', title: 'Not everyone owns a vehicle', chain: [
     ['What showed up', 'Setup forced people who travel by bus or train to invent a vehicle.'],
@@ -42,7 +42,6 @@ const habits = [
 ];
 
 const rest = [
-  ['Coverage', 'Count roads that vehicles use, with walking shown separately', 'Depends on how complete the open map is'],
   ['Privacy', 'No stored photos or voice recordings', 'A receipt cannot be checked again'],
   ['Backup', 'Each person’s own cloud drive, no server', 'Two sign-ins to keep working'],
   ['Release', 'Direct download before Google Play', 'Updates are manual'],

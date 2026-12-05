@@ -45,17 +45,8 @@ const channels = [
     <h2 id="reuse">How did one piece of work serve many places?</h2>
     <ol class="flow">{reuse.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
 
-    <h2 id="social">What is the social media plan?</h2>
-    <p>A 12 week calendar of 68 posts on two separate tracks, planned and ready to start. One track is about the product. The other is about how I manage a project.</p>
-    <div class="scroll"><table>
-      <thead><tr><th>Channel</th><th>Priority</th><th>Why</th></tr></thead>
-      <tbody>{channels.map((r) => <tr>{r.map((c, i) => <td data-label={['Channel', 'Priority', 'Why'][i]}>{c}</td>)}</tr>)}</tbody>
-    </table></div>
-    <ul>
-      <li><strong>One person, so few channels.</strong> I start with LinkedIn and YouTube, not every platform.</li>
-      <li><strong>Honest growth only.</strong> No bought followers, paid reach or giveaways.</li>
-      <li><strong>Comments lead to action.</strong> A repeated question goes into the guides.</li>
-    </ul>
+    <h2>What is the social media plan?</h2>
+    <p>A 12 week calendar of 68 posts, planned and ready to start, with a few channels chosen to suit one person. No bought followers, paid reach or giveaways.</p>
   </article>
 
   <Onward href="/work/roamtrail/" label="Back to RoamTrail" pills={[['/contact/', 'Contact']]} />
