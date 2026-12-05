@@ -695,3 +695,10 @@ main p, main li, main dd { text-wrap: pretty; }
 .copy:hover { background: var(--veil); }
 .panel.pagehead:has(.address) { padding-bottom: 1rem; }
 .panel.pagehead:has(.address) .copied { margin: 0.5rem 0 0; }
+
+/* Short pages: footer stays at the bottom; on Contact the panel takes the spare height */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+main { flex: 1 0 auto; }
+main:has(.pagehead .address) { display: flex; flex-direction: column; }
+.panel.pagehead:has(.address) { margin-bottom: 0; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+main:has(.pagehead .address) .onward { margin-block: 2rem 1.5rem; }
