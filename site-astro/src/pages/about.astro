@@ -11,9 +11,9 @@ const roles = [
     titles: [['Business Intelligence Engineer', 'January 2025 to present'], ['Business Intelligence Developer', 'August 2023 to December 2024']],
     intro: 'Products: Inforiver, which adds visuals to Power BI, and Fabric Plan, Lumel\u2019s planning product on Microsoft Fabric.',
     groups: [
-      ['Analytics and Fabric', ['Technical contact for a large US customer moving from Cognos to Power BI: root causes, then fixes with development and QA.', 'Built sales reporting from several systems with Microsoft Fabric pipelines and data cleaning, used for business and revenue.']],
-      ['Product and customers', ['Product feedback, user story testing and sanity testing of new products and initiatives, shown first to customers.', 'Demos and proofs of concept from requirements to delivery, and a demo library across 10+ industries, including rebuilt older demos.']],
-      ['AI and automation', ['Two Claude skills, a demo data creator and a Power BI model builder, for modelling work that took about a week per report, plus skills for blogs, social posts and internal updates in the company style.', 'n8n lead lookup with free models for the SMB team, and an Obsidian network view the product team reused to find gaps.']],
+      ['Analytics and Fabric', ['Led technical coordination for a large US customer moving from Cognos to Power BI, keeping parity: root causes, then fixes with development and QA. The migration supported multi-year retention.', 'Built sales reporting from several systems with Microsoft Fabric pipelines and data cleaning, used for business and revenue.']],
+      ['Product and customers', ['Product feedback for the Inforiver Suite (Matrix, Analytics+, Super Filter, Premium Table, Scheduler) and Fabric Plan (PowerTable, EPM).', 'User story testing and sanity testing of new products and initiatives, shown first to customers.', 'Demos and proofs of concept from requirements to delivery, and a demo library across 10+ industries, including rebuilt older demos.']],
+      ['AI and automation', ['Two Claude skills, a demo data creator and a Power BI model builder, for modelling work that took about a week per report, plus skills for blogs, social posts and internal updates in the company style.', 'n8n lead and prospect tracking with Fabric and Power BI reporting, so leadership gets fresher data.', 'n8n lead lookup with free models for the SMB team, and an Obsidian network view the product team reused to find gaps.']],
       ['Enablement', ['Weekly training for support and other teams, knowledge transfer to colleagues and point of contact for product questions.', '6 webinars organised and panelist on all, plus 5 more; 10 videos made (script, recording, editing) and 15 edited, of 35 from the team; marketing campaigns and posts.']],
     ],
   },
@@ -21,30 +21,31 @@ const roles = [
     org: 'Alpha Ori Technologies, Chennai',
     titles: [['Project Engineer', 'June to July 2023'], ['Internship trainee', 'March to May 2023']],
     intro: '',
-    groups: [['IoT data from ships', ['Organised ship sensor data and created alerts with formulas and rules for vessel owners and trackers.', 'Improved processes and cleared a backlog of pending work.']]],
+    groups: [['IoT data from ships', ['Brought ship IoT sensor data into Excel and Looker Studio for real-time monitoring, with rule-based alerts for vessel owners and trackers.', 'Improved processes and cleared a backlog of pending work.']]],
   },
 ];
 const results = [
   ['~70%', 'less manual reporting, and my reporting is still the source of truth for Sales Operations and Marketing.'],
-  ['50+', 'customer demos and proofs of concept as technical presenter.'],
+  ['50+', 'customer demos and proofs of concept as sole technical presenter.'],
   ['300+', 'documented product inputs, from user story testing to gaps found.'],
   ['2', 'Microsoft Fabric certifications: DP-600 and DP-700.'],
 ];
 const skills = [
-  ['AI and automation', 'Claude skills, Claude Code, n8n workflows'],
+  ['AI and automation', 'Claude skills, Claude Code, prompt engineering, n8n workflows'],
   ['BI and planning', 'Power BI, Microsoft Fabric, Fabric Plan, Inforiver Suite, Tableau, Looker Studio'],
-  ['Data and languages', 'DAX, SQL, M (Power Query), MDX, Python, data modelling, ETL pipelines, dataflows, SQL Server, Tabular Editor, GitHub'],
+  ['Data and languages', 'DAX, SQL, M (Power Query), MDX, Python, data modelling, ETL pipelines, dataflows, SQL Server, Tabular Editor, advanced Excel, GitHub'],
   ['Pre-sales and consulting', 'Customer demos, proofs of concept, solution design, requirements, migration'],
 ];
 const certs = [
   ['DP-600', 'Fabric Analytics Engineer Associate. Issued May 2024, expires May 2027.', 'https://learn.microsoft.com/api/credentials/share/en-us/LogeshkumarSivakumar-1615/AF15AA7B1FAFA8C3?sharingId=A4EDB148F9409CAA'],
   ['DP-700', 'Fabric Data Engineer Associate. Issued August 2025, expires August 2027.', 'https://learn.microsoft.com/api/credentials/share/en-us/LogeshkumarSivakumar-1615/11744A8FF7A57819?sharingId=A4EDB148F9409CAA'],
+  ['SQL (Basic)', 'HackerRank, November 2021.', 'https://www.hackerrank.com/elogu2001'],
 ];
 const awards = [
-  ['Being Awesome', 'August 2025'], ['Above and Beyond', 'December 2024'], ['High Five', 'May 2024'],
+  ['Star Performer', '2024'], ['Being Awesome', 'August 2025'], ['Above and Beyond', 'December 2024'], ['High Five', 'May 2024'],
 ];
 const contests = [
-  ['Runner-up', 'FP20 Analytics Challenge, for Lumel', 'February 2024'],
+  ['Runner-up', 'FP20 Analytics Challenge on education data, for Lumel', 'February 2024'],
   ['Finalist', 'L&T Techgium, 6th Edition', '2023'],
   ['Finalist', 'VisionTech Fest TechThon', '2022'],
 ];
@@ -93,7 +94,7 @@ const chapters = [
     <h2>Certifications</h2>
     <ul class="cards">
       {certs.map(([code, text, href]) => (
-        <li><h3>{code}</h3><p>{text}</p><a class="more" href={href}>Verify credential</a></li>
+        <li><h3>{code}</h3><p>{text}</p><a class="more" href={href}>{code.startsWith('SQL') ? 'View profile' : 'Verify credential'}</a></li>
       ))}
     </ul>
   </section>

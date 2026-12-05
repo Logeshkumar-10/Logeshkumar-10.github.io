@@ -111,7 +111,7 @@
    {
     "date": "9 workbooks, 2021 to 2022",
     "title": "Excel Projects",
-    "text": "Where my data career started: CGPA calculators, result analysis and an attendance tracker.",
+    "text": "Where my data career started: CGPA calculators, result analysis and an attendance tracker, with personal data masked.",
     "href": "https://github.com/Logeshkumar-10/excel-projects"
    },
    {
@@ -128,7 +128,7 @@
    {
     "date": "May 2023, Final-year project",
     "title": "LiDAR point cloud classification for autonomous driving",
-    "text": "Teaches a network to tell cars, pedestrians, signs and trees apart in 3D laser scans.",
+    "text": "Teaches a PointNet network to tell cars, pedestrians, signs and trees apart in 3D laser scans.",
     "href": "",
     "thumb": "lidar",
     "result": "82.8% test accuracy. TECHgium finalist."
