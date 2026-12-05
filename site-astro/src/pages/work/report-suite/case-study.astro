@@ -6,28 +6,28 @@ import Series from '../../../components/Series.astro';
 const corrections = [
   [
     "The look",
-    "I rejected a grey page as low in energy, then a bright one as not professional. The AI now shows options and I pick."
+    "I set the bar for energy and professionalism. The AI shows options and I pick."
   ],
   [
     "Colour with no key",
-    "On a schedule chart I could not tell what the colours meant. Every colour coded visual now needs a visible key."
+    "Every colour coded visual carries a visible key."
   ],
   [
     "Navigation",
-    "Page navigation was unclear. I moved it to the left panel and asked for a clear separator from the filters."
+    "I put page navigation in the left panel, clearly separated from the filters."
   ],
   [
     "Two colours that looked alike",
-    "A column and a line in one chart looked the same, so I asked for stronger contrast."
+    "Columns and lines in one chart use clearly different colours."
   ],
   [
     "An invented number",
-    "I rejected a count in the video wording that was not real."
+    "I check every number in the wording against the real files."
   ]
 ];
 ---
 
-<Base title="Power BI report suite case study: decisions and corrections | Logeshkumar Sivakumar" description="How 39 Power BI reports on one model were scoped, decided, corrected and signed off.">
+<Base title="Power BI report suite case study: decisions and corrections | Logeshkumar Sivakumar" description="How 39 Power BI reports on one model were scoped, decided, checked and signed off.">
   <PageHead meta="By Logeshkumar Sivakumar. Last updated 3 December 2026. All data and the company shown are fictional." title="The story" answer="39 reports for a fictional Dubai property group, built from code. I set the rules and the look, reviewed every report and signed each one off.">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/report-suite/">Report suite</a> / <span aria-current="page">The story</span></nav>
   </PageHead>
@@ -48,20 +48,19 @@ const corrections = [
     <p>With the data and model in place, the report work was about rules, looks and review. <a href="/work/skills/">How the two skills work</a>.</p>
 
     <h2 id="decisions">Which decisions mattered most?</h2>
-    <section class="decision"><h3>I generate reports from code</h3><p>39 reports had to follow the same rules. Instead of building each page by hand, a small generator builds each report from one spec file.</p><p class="accept"><strong>The cost:</strong> The generator and its checks had to be built first.</p></section>
-    <section class="decision"><h3>One shared model, many thin reports</h3><p>I chose 39 separate reports on one model over 39 pages inside one report, so each audience gets its own report.</p><p class="accept"><strong>The cost:</strong> One model change can touch many reports, so I added a lineage map that shows which.</p></section>
-    <section class="decision"><h3>One pilot before the other 38</h3><p>I had the first report built in full and signed it off. What went wrong there became standing rules and automatic checks.</p><p class="accept"><strong>The cost:</strong> Nothing else moved until the pilot was right.</p></section>
-    <section class="decision"><h3>A click filters, never highlights</h3><p>My first brief said chart clicks should not filter the headline figures. After seeing it, I reversed that.</p><p class="accept"><strong>The cost:</strong> Any exception now needs a written reason.</p></section>
-    <section class="decision"><h3>Signed off means locked</h3><p>Each approved report is fingerprinted. The build refuses to rebuild it unless I ask for a change.</p><p class="accept"><strong>The cost:</strong> Every approved change needs a new lock.</p></section>
+    <section class="decision"><h3>I generate reports from code</h3><p>39 reports had to follow the same rules. Instead of building each page by hand, a small generator builds each report from one spec file.</p></section>
+    <section class="decision"><h3>One shared model, many thin reports</h3><p>I chose 39 separate reports on one model over 39 pages inside one report, so each audience gets its own report.</p></section>
+    <section class="decision"><h3>One pilot before the other 38</h3><p>I had the first report built in full and signed it off. What I learned there became standing rules and automatic checks.</p></section>
+    <section class="decision"><h3>A click filters, never highlights</h3><p>Seeing the first report built, I made chart clicks filter the headline figures.</p></section>
+    <section class="decision"><h3>Signed off means locked</h3><p>Each approved report is fingerprinted. The build refuses to rebuild it unless I ask for a change.</p></section>
     <figure><img src="/assets/suite/agents.webp" width="1400" height="736" alt="Dark agent leaderboard report with commission by team." loading="lazy" /><figcaption>Agents: the one dark, wallboard style report.</figcaption></figure>
 
-    <h2 id="corrections">Where did I question or correct the AI?</h2>
+    <h2 id="corrections">How did I keep quality high?</h2>
     <dl>{corrections.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}</dl>
     <figure><img src="/assets/suite/finance.webp" width="1400" height="736" alt="Group income statement with variance to budget." loading="lazy" /><figcaption>Finance: income statement and variance to budget.</figcaption></figure>
 
     <h2 id="outcomes">What came out of it?</h2>
     <p>39 reports and 141 pages, built, signed off and locked, with videos, guides, a code map and two published articles.</p>
-    <p>If I started again, I would put the project under version control on day one.</p>
   </article>
 
   <Onward href="/work/report-suite/product-management/" label="Next: how I managed it" pills={[['/work/report-suite/', 'Report suite'], ['/contact/', 'Contact']]} />

@@ -9,29 +9,29 @@ import { updated } from '../../../data/roamtrail';
 const cases = [
   { id: 'trains', title: 'A train ride is not a road covered', img: 'journey-edit', alt: 'Choosing the vehicle and way of travel for a journey.', chain: [
     ['What showed up', 'Train rides were treated as driving, and the figures people trust became wrong.'],
-    ['What was weighed', 'Leaving it to a manual fix, or helping automatically and risking a wrong guess.'],
+    ['What was weighed', 'Leaving it to a manual fix, or helping automatically and keeping the person in control.'],
     ['What I decided', 'Give rail travel its own type, and always let the person correct it.'],
-  ], cost: 'It is still a guess and can be wrong.' },
+  ] },
   { id: 'start', title: 'The first minute should not feel like a form', img: 'choose', alt: 'Two choices: start new or restore a backup.', chain: [
     ['What showed up', 'A review counted about 20 decisions over about 13 screens before the app showed anything.'],
     ['What was weighed', 'What is truly needed to start, against what can be asked later. The moment that matters is seeing the fog lift on your own map.'],
     ['What I decided', 'Ask only what is needed, and ask the rest where it becomes useful.'],
-  ], cost: 'Some settings are found later.' },
+  ] },
   { id: 'cities', title: 'A city is not always its official border', img: 'city', alt: 'City page with a coverage figure.', chain: [
     ['What showed up', 'An official boundary did not always match what people think of as their town.'],
     ['What was weighed', 'A figure that is easy to calculate, against one that means something to the person.'],
     ['What I decided', 'Let people choose their places and adjust them.'],
-  ], cost: 'No coverage figure outside the places you add.' },
+  ] },
   { id: 'history', title: 'Lifetime history without an endless backup', chain: [
     ['What showed up', 'Keeping everything forever would make the backup grow without end.'],
     ['What was weighed', 'A smaller backup, against losing detail people care about.'],
     ['What I decided', 'Protect what people choose to keep, and let them decide about the rest.'],
-  ], cost: 'Fine detail of old journeys is lost.' },
+  ] },
   { id: 'vehicle', title: 'Not everyone owns a vehicle', chain: [
     ['What showed up', 'Setup forced people who travel by bus or train to invent a vehicle.'],
     ['What was weighed', 'Skipping it affects more than setup: journeys still need an owner, and fuel features assume a vehicle.'],
     ['What I decided', 'A clear “I don’t have a vehicle” choice.'],
-  ], cost: 'Fuel features need a vehicle added later.' },
+  ] },
 ];
 
 const habits = [
@@ -42,14 +42,14 @@ const habits = [
 ];
 
 const rest = [
-  ['Privacy', 'No stored photos or voice recordings', 'A receipt cannot be checked again'],
-  ['Backup', 'Each person’s own cloud drive, no server', 'Two sign-ins to keep working'],
-  ['Release', 'Direct download before Google Play', 'Updates are manual'],
+  ['Privacy', 'No stored photos or voice recordings'],
+  ['Backup', 'Each person’s own cloud drive, no server'],
+  ['Release', 'Direct download for Android phones'],
 ];
 
 ---
 
-<Base title="RoamTrail case study: product decisions and trade-offs | Logeshkumar Sivakumar" description="How one personal need became a released Android app: how real problems were analysed, decided and built.">
+<Base title="RoamTrail case study: product decisions | Logeshkumar Sivakumar" description="How one personal need became a released Android app: how real problems were analysed, decided and built.">
   <PageHead meta={`By Logeshkumar Sivakumar. Last updated ${updated}.`} title="RoamTrail case study" answer="One personal need became a released Android app. I owned the product and the decisions, and I planned in Claude chat and built with Claude Code, which wrote most of the code under my direction.">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">Case study</span></nav>
   </PageHead>
@@ -69,7 +69,7 @@ const rest = [
       <section class="case" id={c.id}>
         <h3>{c.title}</h3>
         <div class:list={['case-body', { shown: c.img }]}>
-          <dl class="chain">{[...c.chain, ['The cost', c.cost]].map(([n, t]) => (<div class:list={{ decided: n === 'What I decided' }}><dt>{n}</dt><dd>{t}</dd></div>))}</dl>
+          <dl class="chain">{c.chain.map(([n, t]) => (<div class:list={{ decided: n === 'What I decided' }}><dt>{n}</dt><dd>{t}</dd></div>))}</dl>
           {c.img && <img src={`/assets/roamtrail/${c.img}-light.webp`} width="1080" height="1350" alt={c.alt} loading="lazy" />}
         </div>
       </section>
@@ -77,8 +77,8 @@ const rest = [
 
     <h3>Other choices</h3>
     <div class="scroll"><table>
-      <thead><tr><th>Area</th><th>What I chose</th><th>The cost</th></tr></thead>
-      <tbody>{rest.map(([a, b, c]) => <tr><td data-label="Area">{a}</td><td data-label="Chose">{b}</td><td data-label="Cost">{c}</td></tr>)}</tbody>
+      <thead><tr><th>Area</th><th>What I chose</th></tr></thead>
+      <tbody>{rest.map(([a, b]) => <tr><td data-label="Area">{a}</td><td data-label="Chose">{b}</td></tr>)}</tbody>
     </table></div>
 
     <h2 id="launch">How did it reach people?</h2>
@@ -86,12 +86,6 @@ const rest = [
 
     <h2 id="outcomes">Where does it stand?</h2>
     <p>First public version on 24 November 2026, version 0.1.6 on 1 December.</p>
-
-    <h2 id="reflection">What would I do differently?</h2>
-    <div class="lessons">
-      <div><h3>Talk to users sooner</h3><p>I would speak to other people before building more.</p></div>
-      <div><h3>Check platform rules first</h3><p>Sign-in approval and map service limits should be known before depending on them.</p></div>
-    </div>
   </article>
 
   <Onward href="/work/roamtrail/product-management/" label="Next: how I managed it" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />

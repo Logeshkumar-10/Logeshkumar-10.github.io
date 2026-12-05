@@ -28,7 +28,7 @@ const repo = 'https://github.com/Logeshkumar-10/Power-BI-Dashboards/blob/main';
     {!d.live && (
       <>
         <h2 id="view">The report</h2>
-        <p>{d.shots ? 'This report has no public live link, so here is how it looks.' : 'This report has no public live link. You can download the file below.'}</p>
+        <p>{d.shots ? 'Here is how the report looks.' : 'Download the report file below to explore it.'}</p>
         {d.shots?.map(([img, w, h, alt]) => <figure><img src={`/assets/dashboards/${img}.jpg`} width={w} height={h} alt={alt} loading="lazy" /></figure>)}
       </>
     )}

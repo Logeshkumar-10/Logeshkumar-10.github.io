@@ -14,14 +14,9 @@ const pages = [
   ['All Time Records', 'Batting and bowling leaders for the whole league.'],
 ];
 
-const changes = [
-  ['One star schema', 'The ball by ball data is loaded in several overlapping tables. Today I would keep one delivery fact table with player, team, match and date dimensions.'],
-  ['Fewer two way relationships', 'Many joins are many to many on names and filter both ways. I would join on keys, in one direction.'],
-  ['Housekeeping', 'Turn off auto date tables, group measures into folders and complete the missing player details.'],
-];
 ---
 
-<Base title="IPL stats case study: a Power BI report built by hand | Logeshkumar Sivakumar" description="A 2023 Power BI report on 15 IPL seasons, built by hand: how it is organised, how the data is modelled and what I would change today.">
+<Base title="IPL stats case study: a Power BI report built by hand | Logeshkumar Sivakumar" description="A 2023 Power BI report on 15 IPL seasons, built by hand: how it is organised, how the data is modelled and what it gave me.">
   <PageHead meta="By Logeshkumar Sivakumar. Report built March 2023. Page updated 5 December 2026. A personal fan project, not affiliated with the IPL or the BCCI." title="IPL player and team stats" answer="15 seasons in one Power BI report, built in 2023 without AI and without a reference design. I hunted for the data, typed some of it in myself, and the work helped me get my job at Lumel.">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <span aria-current="page">IPL case study</span></nav>
   </PageHead>
@@ -29,7 +24,6 @@ const changes = [
   <Calls title="Problems I had to think through" calls={[
     ['No single dataset had it all', 'No public dataset had everything the pages needed.', 'Collect pieces from different places, make them agree, and type the points table in myself.'],
     ['A fan’s questions come first', 'Cricket sites answer one thing at a time: a scorecard here, a profile there.', 'Start from a match, then move to player, team, season and all time records in one report.'],
-    ['I can say what is wrong with it now', 'Overlapping tables and many to many joins that filter both ways.', 'Today I would use one delivery fact table, joined on keys in one direction.'],
   ]} />
 
   <article class="wrap reading">
@@ -86,9 +80,6 @@ const changes = [
       <li>A points table spreadsheet I created by entering the values: position, net run rate and titles.</li>
     </ul>
     <p>From these I made tables for what each page asks: separate tables for first and second innings, bowler tables for the player and season views, and two points tables, joined on match, player, team and season. Overs are grouped from the delivery number with calculated columns, and bowling overs, economy and average are built in DAX.</p>
-
-    <h2 id="reflection">What would I change today?</h2>
-    <dl>{changes.map(([name, what]) => (<><dt>{name}</dt><dd>{what}</dd></>))}</dl>
 
     <h2 id="outcome">What did it give me?</h2>
     <p>I found the data, modelled it and turned it into a report a reader can move around without instructions. Starting from the questions, keeping one layout and checking the numbers are habits I still work from.</p>

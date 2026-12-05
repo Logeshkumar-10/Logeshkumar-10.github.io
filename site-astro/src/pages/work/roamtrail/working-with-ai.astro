@@ -23,7 +23,7 @@ const habits = [
   ['Matched the model to the job', 'Mostly Sonnet 5.5 at medium effort, with Opus 5.5 kept for harder, higher risk steps.'],
   ['Wrote the rules once', 'One rules file is read at the start of every session, so I did not repeat standards.'],
   ['Gave short inputs', 'One idea per message, sometimes mixing Tamil and English, then decided on the reply.'],
-  ['Planned before building', 'A wrong plan is cheaper to fix than wrong code.'],
+  ['Planned before building', 'Agreeing the plan first kept the code on track.'],
   ['Asked for checks, not confidence', 'Libraries and platform rules were to be verified in current documents before use.'],
   ['Reused finished work', 'Screens, wording and diagrams made for one release step were used again in later ones.'],
 ];
@@ -37,7 +37,7 @@ const habits = [
 
   <article class="wrap reading">
     <h2>How did Claude chat and Claude Code ship the product?</h2>
-    <p>I used two tools for two jobs. Chat was where I decided what to build. Claude Code was where it got built. The move came early: chat could not produce an installable Android app in its own workspace, so the plan became a project built on my computer.</p>
+    <p>I used two tools for two jobs. Chat was where I decided what to build. Claude Code was where it got built. The plan then became a project built on my computer.</p>
     <ol class="flow">{journey.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
     <p>The link between them was written documents, not memory. What was decided in chat was in the project, so every later session started from it.</p>
 
