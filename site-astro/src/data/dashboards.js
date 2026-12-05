@@ -114,17 +114,6 @@ export const dashboards = [
     craft: ['A dimensional model with facts for transactions and returns.', 'KPI visuals with month on month goals.'],
   },
   {
-    slug: 'adventure-works', title: 'Adventure Works cycles sales dashboard', date: 'March 2022', file: 'Adventure-Work-Cycles-Sales-Dashboard', pdf: 'Adventure-Work-Cycles-Sales-Dashboard-PPTX',
-    live: '',
-    summary: 'A three page sales report for a bicycle maker, from company summary down to one product and its customers.',
-    question: 'How are sales, returns and targets doing, and what happens to profit if a price changes?',
-    source: ['Adventure Works data files, in my repository', 'https://github.com/Logeshkumar-10/Power-BI-Dashboards/tree/main/data/adventure-works'],
-    data: 'About 56,000 sales lines from 2015 to 2017, with 1,809 return records, 18,148 customers, 293 products, territories and a calendar.',
-    pages: [['Summary', 'Revenue, orders and returns against goals, category and subcategory orders, top products and a map.'], ['Product details', 'Target gauges, weekly profit and return rate, and a price adjustment slider.'], ['Customers', 'Orders and revenue by month, top customers and customer attributes.']],
-    findings: ['The summary shows $1.83M monthly revenue, 2,146 orders and 166 returns.', 'Water Bottle 30 oz. leads by orders and Mountain-200 Black, 46 by profit.'],
-    craft: ['A what if parameter to test price changes.', 'Drill from summary to product and customer detail.', 'Lookup tables around sales and returns facts.'],
-  },
-  {
     slug: 'nibrs', title: 'NIBRS crime incident analysis', date: 'August 2024', file: 'NIBRS-Analysis', pdf: '',
     live: '',
     summary: 'A multi page analysis of incident based crime reporting data from United States agencies.',
