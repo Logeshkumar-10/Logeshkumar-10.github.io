@@ -1,16 +1,16 @@
 ---
-import Calls from '../../../components/Calls.astro';
 import Series from '../../../components/Series.astro';
 import Base from '../../../layouts/Base.astro';
-import Models from '../../../components/Models.astro';
 import Onward from '../../../components/Onward.astro';
 import { app, updated } from '../../../data/roamtrail';
 
-const screens = [
-  ['home-light', 'Home', 'RoamTrail home screen with a tracking card, city coverage and totals.'],
-  ['map-mint-breeze-light', 'Map', 'RoamTrail map with cleared paths through a mint coloured fog.'],
-  ['city-light', 'City coverage', 'City page with a coverage ring and road figures.'],
-  ['fuel-light', 'Fuel log', 'Fuel page with fills and mileage.'],
+const features = [
+  ['map-mint-breeze-light', 'Fog map', 'Your map clears along the paths you really travel, in 11 styles or your own.'],
+  ['city-light', 'City coverage', 'Add a city and see how much of its roads and railway you have covered.'],
+  ['journey-edit-light', 'Journeys and replay', 'Driving, walking and train journeys, with replay and saved trips.'],
+  ['fuel-light', 'Fuel log', 'Mileage and cost per kilometre for each vehicle. Receipt photos are never stored.'],
+  ['choose-light', 'Your data stays yours', 'No RoamTrail server. Back up to your own OneDrive or Google Drive if you wish.'],
+  ['home-light', 'Made for daily use', 'English, Tamil and Hindi, with light and dark themes.'],
 ];
 const delivered = [
   ['28', 'guides on its own website'],
@@ -48,10 +48,20 @@ const delivered = [
       <h2>What problem does it solve?</h2>
       <p>I wanted a map that fills in by itself as I travel. In the tools I used, I had to pin places by hand, I could not see many dates together, and I could not see which vehicle I had used or what it cost in fuel.</p>
       <h2>What was my role?</h2>
-      <p>I planned the supporting documents before building, chose what to build, approved the plan for each phase, tested on my phone and decided what to release. AI wrote most of the code under that direction.</p>
-      <h2>What came out of it?</h2>
-      <p>A public release for Android phones, with its own website, guides, articles and videos. It is not on Google Play.</p>
+      <p>Product owner and builder: I chose what to build, tested it on my phone and decided what to release. AI wrote most of the code under my direction.</p>
+      <h2>Where is it now?</h2>
+      <p>A free public release for Android phones, with its own website. It is not on Google Play.</p>
     </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>What the app does</h2>
+    <p class="lead">All screens show sample data.</p>
+    <ul class="features">
+      {features.map(([file, name, text]) => (
+        <li><img src={`/assets/roamtrail/${file}.webp`} width="1080" height="1350" alt={`RoamTrail screen: ${name}`} loading="lazy" /><h3>{name}</h3><p>{text}</p></li>
+      ))}
+    </ul>
   </section>
 
   <section class="wrap section">
@@ -59,24 +69,6 @@ const delivered = [
     <video class="promo" controls preload="none" playsinline poster="/assets/roamtrail/promo-poster.jpg" width="1280" height="720" aria-label="RoamTrail product video, 30 seconds"><source src="/assets/roamtrail/promo.mp4" type="video/mp4" /></video>
     <p class="after"><a class="more" href={`${app}videos/`}>Watch all videos</a></p>
   </section>
-
-  <section class="wrap section">
-    <h2>Key screens</h2>
-    <p class="lead">All screens show sample data.</p>
-    <ul class="shots">
-      {screens.map(([file, name, alt]) => (
-        <li><figure><img src={`/assets/roamtrail/${file}.webp`} width="1080" height="1350" alt={alt} loading="lazy" /><figcaption>{name}</figcaption></figure></li>
-      ))}
-    </ul>
-  </section>
-
-  <Models />
-
-  <Calls title="Product decisions and trade-offs" more={['/work/roamtrail/case-study/', 'See all the decisions']} calls={[
-    ['A train ride is not a road covered', 'Train rides were saved as driving, which inflated road coverage and vehicle statistics.', 'A separate Train/Metro type. An unclear ride stays driving and can be corrected.', 'The guess can still be wrong.'],
-    ['The first minute should not feel like a form', 'A review counted about 20 decisions over about 13 screens before the app showed anything.', 'Ask only what is needed to start, and ask the rest where it becomes useful.', 'Some settings are found later.'],
-    ['A city is not always its official border', 'World road data is too large, and one town’s official boundary covered far more than the town.', 'Download only the places you add, and let people draw or edit the boundary.', 'No coverage figure outside those places.'],
-  ]} />
 
   <Onward href="/work/roamtrail/case-study/" label="Read the case study" pills={[['/work/', 'All work'], ['/contact/', 'Contact']]} />
 </Base>

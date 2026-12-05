@@ -530,3 +530,11 @@ video.promo { width: 100%; max-width: 56rem; height: auto; aspect-ratio: 16 / 9;
 }
 .series.tabs + .section { margin-top: 2.5rem; }
 .series.tabs + .section .qa { margin-top: 0; }
+/* Product features: screen, name, one line. */
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; list-style: none; padding: 0; margin: 2rem 0 0; }
+.features li { padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
+.features img { width: 100%; height: auto; border-radius: var(--radius-s); border: 1px solid var(--line); margin-bottom: 1rem; }
+.features h3 { margin: 0 0 0.35rem; }
+.features p { margin: 0; line-height: 1.55; }
+@media (max-width: 800px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 500px) { .features { grid-template-columns: minmax(0, 1fr); } .features img { max-width: 16rem; margin-inline: auto; display: block; margin-bottom: 1rem; } }
