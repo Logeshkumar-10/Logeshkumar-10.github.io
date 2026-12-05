@@ -41,17 +41,16 @@ const habits = [
     <ol class="flow">{journey.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
     <p>The link between them was written documents, not memory. What was decided in chat was in the project, so every later session started from it.</p>
 
-    <h2>Did I use other people's skills?</h2>
-    <p>Yes. I used published skills for design critique, code review, store compliance and testing, and decided myself what to act on.</p>
-
     <h2>Who did what?</h2>
-    <div class="scroll"><table>
-      <thead><tr><th>Work</th><th>Me</th><th>AI</th></tr></thead>
-      <tbody>{split.map((r) => <tr>{r.map((c, i) => <td data-label={['Work', 'Me', 'AI'][i]}>{c}</td>)}</tr>)}</tbody>
-    </table></div>
+    {split.map(([work, me, ai]) => (
+      <section class="case">
+        <h3>{work}</h3>
+        <dl class="chain"><div class="decided"><dt>My part</dt><dd>{me}</dd></div><div><dt>What AI did</dt><dd>{ai}</dd></div></dl>
+      </section>
+    ))}
 
     <h2>How did I use AI efficiently?</h2>
-    <dl>{habits.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}</dl>
+    <div class="lessons">{habits.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
   </article>
 
   <Models />

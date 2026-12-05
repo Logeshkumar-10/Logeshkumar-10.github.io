@@ -17,12 +17,6 @@ const reuse = [
   ['Videos', 'Each video has a page, captions, a transcript and a matching guide.'],
   ['Posts', 'Each article, guide and clip becomes a post suited to its platform.'],
 ];
-const channels = [
-  ['LinkedIn page for RoamTrail', 'Primary, light', 'Shows the product is real, using the same assets.'],
-  ['YouTube', 'Primary', 'A library of how it works that needs little upkeep.'],
-  ['Instagram', 'Later', 'Short videos fit it with no new editing.'],
-  ['X', 'Releases only', 'Its limits mean extra editing for little return.'],
-];
 ---
 
 <Base title="RoamTrail launch: website, content, videos and social plan | Logeshkumar Sivakumar" description="How RoamTrail was presented to people: its website, guides, articles, videos and a 12 week social media plan.">
@@ -35,7 +29,7 @@ const channels = [
     <h2 id="website">What is on the website?</h2>
     <p>A product site on its own domain, with its own navigation, light and dark themes and a download page that shows the file’s checksum.</p>
     <a class="frame" href={app}><img src="/assets/roamtrail/website.webp" width="1200" height="750" alt="The RoamTrail home page, headed See everywhere you have been." /><span class="more">Visit roamtrail.in</span></a>
-    <dl>{content.map(([name, count, text, path]) => (<><dt><a href={app + path}>{name}</a>: {count}</dt><dd>{text}</dd></>))}</dl>
+    <div class="lessons">{content.map(([name, count, text, path]) => (<div><h3><a href={app + path}>{name}</a>: {count}</h3><p>{text}</p></div>))}</div>
 
     <h2 id="videos">What videos did I make?</h2>
     <p>21 videos: 12 widescreen ones, including a five minute walkthrough with a computer generated voice, and 9 vertical shorts. Seven short animations explain single ideas.</p>
@@ -46,7 +40,7 @@ const channels = [
     <ol class="flow">{reuse.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
 
     <h2>What is the social media plan?</h2>
-    <p>A 12 week calendar of 68 posts, planned and ready to start, with a few channels chosen to suit one person. No bought followers, paid reach or giveaways.</p>
+    <p class="statement">A 12 week calendar of 68 posts, planned and ready to start, with a few channels chosen to suit one person. No bought followers, paid reach or giveaways.</p>
   </article>
 
   <Onward href="/work/roamtrail/" label="Back to RoamTrail" pills={[['/contact/', 'Contact']]} />
