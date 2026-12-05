@@ -6,25 +6,18 @@ import articles from '../content/articles.json';
 import { site } from '../data/site';
 
 const strengths = [
-  ['Analytics and planning', 'Power BI, DAX, SQL, data modelling, Microsoft Fabric pipelines and enterprise planning on Fabric Plan.', '/about/#experience', 'See my experience'],
-  ['AI and automation', 'Claude skills, code generation and n8n workflows, and getting a team to actually use them.', '/work/#ai', 'See the AI builds'],
-  ['Product thinking', 'Requirements, testing, root cause, 300+ product inputs and a released app of my own.', '/work/roamtrail/case-study/', 'See how I run a product'],
-  ['Customers and enablement', 'Demos, proofs of concept, migration support, training, webinars, videos and campaigns.', '/about/#experience', 'See what I delivered'],
+  ['Analytics and planning', 'Power BI, DAX, SQL, Microsoft Fabric and Fabric Plan.', '/about/#experience', 'See my experience'],
+  ['AI and automation', 'Claude skills and n8n workflows that teams actually use.', '/work/#ai', 'See the AI builds'],
+  ['Product thinking', 'Requirements, testing, root cause and 300+ product inputs.', '/work/roamtrail/case-study/', 'See how I run a product'],
+  ['Customers and enablement', 'Demos, proofs of concept, migration, training and webinars.', '/about/#experience', 'See what I delivered'],
 ];
 const journey = [
-  ['2026', 'AI builds and my own app', ['39-report Power BI suite built with AI, and Claude skills for data and modelling', 'RoamTrail, from a midnight idea to a public release', 'Fabric Foundations, an eight part article series'], '/work/', 'See the work'],
-  ['2025', 'Business Intelligence Engineer, Lumel', ['Moved up from BI Developer in January', 'Second Fabric certification, DP-700', 'Being Awesome award'], '/about/#experience', 'See my experience'],
-  ['2024', 'Growing at Lumel', ['Runner-up, FP20 Analytics Challenge', 'First Fabric certification, DP-600', 'High Five and Above and Beyond awards']],
-  ['2023', 'From campus to industry', ['IPL report built by hand, without AI', 'IoT sensor data and alerts for ships at Alpha Ori', 'Joined Lumel as BI Developer in August and learned Microsoft Fabric from its preview', 'Techgium finalist with LiDAR classification'], '/work/ipl/', 'Read the IPL story'],
-  ['2021 to 2022', 'Teaching myself data', ['Excel tools for my department, then SQL, Tableau and Power BI', 'Dashboards learned from blogs, videos and forums', 'TechThon finalist with crude oil price forecasting'], '/work/#college', 'See college projects'],
-  ['2019', 'Mechanical engineering', ['Started B.E. at Sona College of Technology, Salem (GPA 9.08 out of 10)', 'When COVID kept us off campus, I began learning IT on my own']],
-];
-const steps = [
-  ['Ask', 'Who will use it, and what do they need to decide or do?'],
-  ['Learn', 'Understand the new technology properly before relying on it.'],
-  ['Build', 'Make it, with AI where it helps and by hand where it matters.'],
-  ['Test', 'Use it the way a real user would.'],
-  ['Hand over', 'Turn it into a process others can follow.'],
+  ['2026', 'Claude skills, a Fabric article series and RoamTrail, my own app'],
+  ['2025', 'Business Intelligence Engineer at Lumel, and DP-700'],
+  ['2024', 'DP-600, and runner-up in the FP20 Analytics Challenge'],
+  ['2023', 'IPL report by hand, ship sensor data at Alpha Ori, then Lumel'],
+  ['2021 to 2022', 'Taught myself Excel, SQL, Tableau and Power BI'],
+  ['2019', 'Started mechanical engineering'],
 ];
 const fabric = articles.find((a) => a.slug.startsWith('fabric-foundations'))!;
 const posts = [
@@ -40,6 +33,7 @@ const posts = [
       <div>
         <p class="role">Logeshkumar Sivakumar</p>
         <h1>I take new technology and turn it into things people use.</h1>
+        <p class="now">BI Engineer at Lumel. Working in data since 2023.</p>
         <p class="lead">Mechanical engineer turned BI and AI engineer. Power BI, Microsoft Fabric, enterprise planning, AI-assisted building and customer delivery.</p>
         <div class="actions">
           <a class="btn sun" href="#projects">See my work</a>
@@ -49,7 +43,7 @@ const posts = [
         <ul class="proof">
           <li><strong>50+</strong> customer demos</li>
           <li><strong>39</strong> reports built with AI</li>
-          <li><strong>11</strong> webinars as panelist</li>
+          <li><strong>~70%</strong> less manual reporting</li>
           <li><strong>2</strong> Microsoft Fabric certifications</li>
         </ul>
       </div>
@@ -72,25 +66,9 @@ const posts = [
   <section class="wrap section">
     <h2>How I got here</h2>
     <ol class="timeline">
-      {journey.map(([year, title, points, href, link]) => (
-        <li>
-          <p class="year">{year}</p>
-          <div>
-            <h3>{title}</h3>
-            <ul>{(points as string[]).map((x) => <li>{x}</li>)}</ul>
-            {href && <a class="more" href={href as string}>{link}</a>}
-          </div>
-        </li>
-      ))}
+      {journey.map(([year, what]) => (<li><p class="year">{year}</p><div><p>{what}</p></div></li>))}
     </ol>
     <p><a class="btn open" href="/about/">Read the full story</a></p>
-  </section>
-
-  <section class="wrap section">
-    <h2>How I work</h2>
-    <ol class="flow">
-      {steps.map(([name, text]) => (<li><strong>{name}</strong><span>{text}</span></li>))}
-    </ol>
   </section>
 
   <section class="wrap section">
