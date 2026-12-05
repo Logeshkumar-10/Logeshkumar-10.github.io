@@ -660,3 +660,10 @@ main p, main li, main dd { text-wrap: pretty; }
 .pagehead:has(.about-head) + .section { padding-top: clamp(3.5rem, 6vw, 4.5rem); }
 .stack > .box, .school { padding: 1.5rem; }
 @media (max-width: 600px) { .stack > .box, .school, .results li, .honours > div, .chapters li { padding: 1.25rem; } }
+/* Company name: plain text, larger, bold and in the link colour. */
+.stack h3.company { margin: 0 0 0.5rem; font-size: clamp(1.375rem, 2.4vw, 1.625rem); font-weight: 700; color: var(--link); }
+.company span { font: 400 0.9375rem/1.4 var(--body); color: var(--text-2); }
+/* Roles line up with the name; experience groups read top to bottom. */
+.stack .titles, .stack .titles li { padding-left: 0; margin-left: 0; list-style: none; }
+.stack .themes { display: block; }
+.stack .themes > div + div { margin-top: 1.5rem; }
