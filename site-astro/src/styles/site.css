@@ -627,3 +627,11 @@ main section.wrap > h2 + p, main section.wrap > h2 + p.lead { margin-top: 0; }
 .story-text p { margin: 0 0 1rem; }
 @media (max-width: 900px) { .results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 500px) { .results { grid-template-columns: minmax(0, 1fr); } }
+/* About header: small portrait beside the next steps; results follow closely. */
+.about-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.5rem; }
+.about-head img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 1px solid var(--veil-edge); }
+.pagehead:has(.about-head) + .section { padding-top: 2.5rem; }
+/* No single word left alone on a line. */
+main p, main li, main dd { text-wrap: pretty; }
+.panel.pagehead:has(.about-head) { margin-bottom: 0; }
+.about-head .btn { min-height: 44px; }

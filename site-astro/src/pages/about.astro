@@ -1,4 +1,5 @@
 ---
+import { site } from '../data/site';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Onward from '../components/Onward.astro';
@@ -10,16 +11,16 @@ const roles = [
     titles: [['Business Intelligence Engineer', 'January 2025 to present'], ['Business Intelligence Developer', 'August 2023 to December 2024']],
     intro: 'Products: Inforiver, which adds visuals to Power BI, and Fabric Plan, Lumel\u2019s planning product on Microsoft Fabric.',
     groups: [
-      ['Analytics and Fabric', ['Built sales reporting from several systems with Microsoft Fabric pipelines and data cleaning.', 'Technical contact for a large US customer moving from Cognos to Power BI: root causes, then fixes with development and QA.']],
-      ['Product and customers', ['300+ documented product inputs, user story testing and sanity testing of new products.', '50+ demos and proofs of concept, with requirements, testing and delivery.', 'Built the demo library across 10+ industries.']],
-      ['AI and automation', ['Two Claude skills, a demo data creator and a Power BI model builder, for modelling work that took about a week per report.', 'n8n flows that find lead details from a company domain, used with the SMB team.', 'A network view from an Obsidian project map, reused by the product team to find gaps.']],
-      ['Enablement', ['Weekly training for support and other teams, and point of contact for product questions.', '6 webinars organised, and panelist on 11.', '10 product videos made and 15 edited, plus marketing campaigns.']],
+      ['Analytics and Fabric', ['Technical contact for a large US customer moving from Cognos to Power BI: root causes, then fixes with development and QA.', 'Built sales reporting from several systems with Microsoft Fabric pipelines and data cleaning.']],
+      ['Product and customers', ['Product feedback, user story testing and sanity testing of new products.', 'Demos and proofs of concept from requirements to delivery, and a demo library across 10+ industries.']],
+      ['AI and automation', ['Two Claude skills, a demo data creator and a Power BI model builder, for modelling work that took about a week per report.', 'n8n lead lookup for the SMB team, and an Obsidian network view the product team reused to find gaps.']],
+      ['Enablement', ['Weekly training for support and other teams, and point of contact for product questions.', '6 webinars organised, panelist on 11, 10 videos made, 15 edited and marketing campaigns.']],
     ],
   },
   {
     org: 'Alpha Ori Technologies, Chennai',
     titles: [['Project Engineer and internship trainee', 'March 2023 to July 2023']],
-    intro: 'Where marine and mechanical engineering meet.',
+    intro: '',
     groups: [['IoT data from ships', ['Created alerts from ship sensor data for vessel owners and trackers.', 'Improved processes and cleared a backlog of pending work.']]],
   },
 ];
@@ -30,10 +31,9 @@ const results = [
   ['2', 'Microsoft Fabric certifications: DP-600 and DP-700.'],
 ];
 const skills = [
-  ['AI and automation', 'Claude skills, Claude Code, prompt engineering, code generation, n8n workflows'],
+  ['AI and automation', 'Claude skills, Claude Code, n8n workflows'],
   ['BI and planning', 'Power BI, Microsoft Fabric, Fabric Plan, Inforiver Suite, Tableau, Looker Studio'],
-  ['Languages and query', 'DAX, SQL, M (Power Query), MDX, Python'],
-  ['Data engineering', 'Data modelling, ETL pipelines, dataflows, SQL Server, Tabular Editor, GitHub'],
+  ['Data and languages', 'DAX, SQL, M (Power Query), MDX, Python, data modelling, ETL pipelines, dataflows, SQL Server, Tabular Editor, GitHub'],
   ['Pre-sales and consulting', 'Customer demos, proofs of concept, solution design, requirements, migration'],
 ];
 const certs = [
@@ -49,6 +49,11 @@ const awards = [
 
 <Base title="About Logeshkumar Sivakumar: experience and skills" description="Experience, skills, Microsoft Fabric certifications, awards and education of Logeshkumar Sivakumar.">
   <PageHead title="About" answer="Business Intelligence Engineer at Lumel, with more than three years in data. I build Power BI and Microsoft Fabric solutions, support enterprise customers and use AI to speed up delivery.">
+    <div class="about-head" slot="after">
+      <img src="/assets/profile.jpg" width="864" height="1047" alt="Portrait of Logeshkumar Sivakumar." />
+      <a class="btn sun" href={site.cv} download>Download CV</a>
+      <a class="btn ghost" href="/contact/">Contact me</a>
+    </div>
     <nav class="jump" slot="after" aria-label="On this page">
       {[['experience', 'Experience'], ['skills', 'Skills'], ['certifications', 'Certifications'], ['awards', 'Awards and education'], ['story', 'My story']].map(([id, name]) => <a class="btn ghost" href={`#${id}`}>{name}</a>)}
     </nav>
@@ -64,7 +69,7 @@ const awards = [
         <article class="box">
           <h3>{r.org}</h3>
           <ul class="titles">{r.titles.map(([title, when]) => <li><strong>{title}</strong><span>{when}</span></li>)}</ul>
-          <p>{r.intro}</p>
+          {r.intro && <p>{r.intro}</p>}
           <div class="themes">
             {r.groups.map(([name, points]) => (<div><h4>{name}</h4><ul>{(points as string[]).map((p) => <li>{p}</li>)}</ul></div>))}
           </div>
