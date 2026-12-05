@@ -351,3 +351,18 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
 .reading .case dt:first-child { margin-top: 0; }
 .reading .case dd { margin: 0.15rem 0 0; }
 @media (max-width: 700px) { .case-body.shown { grid-template-columns: minmax(0, 1fr); } .case-body img { max-width: 16rem; justify-self: center; } }
+
+/* career revamp: claim lines, journey strip, grouped experience, pre-AI badge */
+.claim { margin: 0 0 0.5rem; font: 600 1rem/1.4 var(--head); color: var(--link); }
+.lead-card .claim { color: var(--sun); }
+.flow li:nth-child(5) { background: var(--mint); }
+.path { display: flex; flex-wrap: wrap; gap: 0.75rem 0.5rem; list-style: none; padding: 0; margin: 2rem 0 1.25rem; }
+.path li { padding: 0.5rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.path li:not(:last-child)::after { content: ' \2192'; color: var(--link); }
+.themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 0.5rem 2.5rem; }
+.themes h4 { margin: 1.25rem 0 0.25rem; font: 600 1.0625rem/1.35 var(--head); color: var(--text); }
+.badge { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; background: var(--apricot); color: var(--text); font-weight: 600; font-size: 0.9375rem; }
+.reading .badge + h2 { margin-top: 1.5rem; padding-top: 0; border-top: 0; }
+@media (min-width: 961px) { .cards.featured li:first-child { grid-column: span 2; } }
+
+.panel.hero h1 { font-size: clamp(2rem, 3.4vw, 2.875rem); line-height: 1.15; max-width: 22ch; }

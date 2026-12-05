@@ -33,6 +33,19 @@ const builds = [
     result: 'Used across 3 product webinars.',
     link: null,
   },
+  {
+    id: 'obsidian', title: 'Report impact map in Obsidian', img: '',
+    does: 'A network map of which measures drive which visuals and reports.',
+    part: 'I built it for my report suite, then as a dataset for my product team.',
+    result: 'The product team reused it to find gaps.',
+    link: ['/writing/a-ten-minute-measure-change-a-day-of-checking-see-every/', 'Read the article'],
+  },
+];
+const pick = (name: string) => earlier.find((g) => g.name === name)!.items;
+const preAi = pick('Power BI dashboards').filter((i) => i.href !== '/work/ipl/');
+const college = [
+  ...pick('Where it started: B.E. Mechanical Engineering'),
+  { date: 'College', title: 'Department tools in Excel', text: 'A CGPA calculator, an attendance tracker and result analysis dashboards, learned from blogs and videos.', href: 'https://github.com/Logeshkumar-10/excel-projects' },
 ];
 ---
 
@@ -79,8 +92,20 @@ const builds = [
     </article>
   </section>
 
-  <section class="wrap section">
-    <h2>More builds</h2>
+  <section class="wrap section" id="ipl">
+    <article class="box build">
+      <div>
+        <h2>IPL player and team stats</h2>
+        <p>15 seasons in one Power BI report, built in 2023 without AI.</p>
+        <dl><dt>My part</dt><dd>Everything: finding data, typing missing tables, modelling and design.</dd><dt>Result</dt><dd>It helped me get my first full-time BI role.</dd></dl>
+        <a class="more" href="/work/ipl/">Read the case study</a>
+      </div>
+      <img src="/assets/ipl/match-summary.jpg" width="1250" height="691" alt="IPL report Match Summary page." loading="lazy" />
+    </article>
+  </section>
+
+  <section class="wrap section" id="ai">
+    <h2>AI builds</h2>
     <p class="lead">The code for the two Claude skills is private. I can walk you through it.</p>
     <div class="stack">
       {builds.map((b) => (
@@ -97,24 +122,48 @@ const builds = [
     </div>
   </section>
 
+  <section class="wrap section" id="before-ai">
+    <h2>Power BI before the AI era</h2>
+    <p class="lead">Designed and built by hand, learned from blogs, videos, a Udemy course and community forums.</p>
+    <ul class="cards">
+      {preAi.map((i) => (
+        <li class:list={{ still: !i.href }}>
+          {i.date && <p class="date">{i.date}</p>}
+          <h3>{i.title}</h3>
+          <p>{i.text}</p>
+          {i.href && <a class="more" href={i.href}>Open</a>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap section" id="college">
+    <h2>College projects</h2>
+    <p class="lead">I studied mechanical engineering and built these during college, without AI tools.</p>
+    <ul class="cards">
+      {college.map((i) => (
+        <li class:list={{ still: !i.href }}>
+          {i.date && <p class="date">{i.date}</p>}
+          <h3>{i.title}</h3>
+          <p>{i.text}</p>
+          {i.href && <a class="more" href={i.href}>Open</a>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section class="wrap section">
-    <h2>Earlier work</h2>
-    <p class="lead">Dashboards and college projects from before the AI era, learned and built by hand.</p>
-    {earlier.filter((g) => g.name !== 'Automation').map((g) => (
-      <Fragment>
-        <h3 class="group">{g.name}</h3>
-        <ul class="cards">
-          {g.items.map((i) => (
-            <li class:list={{ still: !i.href }}>
-              {i.date && <p class="date">{i.date}</p>}
-              <h4>{i.title}</h4>
-              <p>{i.text}</p>
-              {i.href && <a class="more" href={i.href}>Open</a>}
-            </li>
-          ))}
-        </ul>
-      </Fragment>
-    ))}
+    <h2>Full collections</h2>
+    <ul class="cards">
+      {pick('Full collections').map((i) => (
+        <li class:list={{ still: !i.href }}>
+          {i.date && <p class="date">{i.date}</p>}
+          <h3>{i.title}</h3>
+          <p>{i.text}</p>
+          {i.href && <a class="more" href={i.href}>Open</a>}
+        </li>
+      ))}
+    </ul>
   </section>
 
   <Onward href="/contact/" label="Contact me" pills={[['/about/', 'About'], ['/writing/', 'Articles']]} />
