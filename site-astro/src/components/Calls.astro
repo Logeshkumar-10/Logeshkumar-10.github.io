@@ -1,0 +1,16 @@
+---
+// Judgement calls: what showed up, what was decided and what it cost. Facts come from each project's case study.
+const { calls, more, title = 'Three calls I made' } = Astro.props;
+---
+<section class="wrap section">
+  <h2>{title}</h2>
+  <ul class="info calls">
+    {calls.map(([head, saw, did, cost]) => (
+      <li>
+        <h3>{head}</h3>
+        <dl><dt>What I saw</dt><dd>{saw}</dd><dt>What I decided</dt><dd>{did}</dd>{cost && (<><dt>Trade-off I accepted</dt><dd>{cost}</dd></>)}</dl>
+      </li>
+    ))}
+  </ul>
+  {more && <p class="after"><a class="more" href={more[0]}>{more[1]}</a></p>}
+</section>

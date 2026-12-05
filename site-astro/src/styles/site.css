@@ -472,3 +472,10 @@ main .lead { font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); line-height: 1.6; ma
 .trio > li > h3 { margin-bottom: 0.25rem; }
 .trio > li > .claim { margin-bottom: 0.75rem; }
 .cards .count { margin-bottom: 0.5rem; font-size: 0.9375rem; }
+.calls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.calls dl { margin: 0; }
+.calls dt { margin-top: 0.75rem; font-size: 0.9375rem; font-weight: 600; color: var(--link); }
+.calls dd { margin: 0.15rem 0 0; line-height: 1.55; }
+@media (max-width: 900px) { .calls { grid-template-columns: minmax(0, 1fr); } }
+.calls + .after { margin-bottom: 0; }
+section:has(> .calls) + article { margin-top: 3.5rem; }

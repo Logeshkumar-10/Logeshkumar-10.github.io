@@ -1,4 +1,5 @@
 ---
+import Calls from '../../../components/Calls.astro';
 import Series from '../../../components/Series.astro';
 import Base from '../../../layouts/Base.astro';
 import Videos from '../../../components/Videos.astro';
@@ -47,6 +48,15 @@ const parts = [
 
   <section class="wrap">
     <ul class="delivered">{delivered.map(([n, what]) => <li><strong>{n}</strong> {what}</li>)}</ul>
+  </section>
+
+  <Calls more={['/work/roamtrail/case-study/', 'See all the decisions']} calls={[
+    ['A train ride is not a road covered', 'Train rides were saved as driving, which inflated road coverage and vehicle statistics.', 'A separate Train/Metro type. An unclear ride stays driving and can be corrected.', 'The guess can still be wrong.'],
+    ['The first minute should not feel like a form', 'A review counted about 20 decisions over about 13 screens before the app showed anything.', 'Ask only what is needed to start, and ask the rest where it becomes useful.', 'Some settings are found later.'],
+    ['A city is not always its official border', 'World road data is too large, and one town’s official boundary covered far more than the town.', 'Download only the places you add, and let people draw or edit the boundary.', 'No coverage figure outside those places.'],
+  ]} />
+
+  <section class="wrap section">
     <div class="qa">
       <h2>What problem does it solve?</h2>
       <p>I wanted a map that fills in by itself as I travel. In the tools I used, I had to pin places by hand, I could not see many dates together, and I could not see which vehicle I had used or what it cost in fuel.</p>

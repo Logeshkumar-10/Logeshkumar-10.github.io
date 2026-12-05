@@ -34,15 +34,17 @@ const repo = 'https://github.com/Logeshkumar-10/Power-BI-Dashboards/blob/main';
     )}
 
     <h2 id="about">About this report</h2>
-    <p>{d.summary} It answers one question: {d.question.charAt(0).toLowerCase() + d.question.slice(1)}</p>
+    <p>{d.summary}</p>
     <dl>
-      <dt>How I built it</dt>
-      <dd>By hand in Power BI Desktop and Power Query, learning from blogs, videos and community forums. {d.pages.map(([n, t]) => `${n}: ${t}`).join(' ')}</dd>
-      <dt>Features used</dt>
-      <dd>{d.craft.join(' ')}</dd>
-      <dt>Where the data came from</dt>
-      <dd>{d.source[1] ? <a href={d.source[1]}>{d.source[0]}</a> : d.source[0]}. {d.data}</dd>
-      {d.findings.length > 0 && (<><dt>What the data shows</dt><dd>{d.findings.join(' ')}</dd></>)}
+      <dt>The question</dt>
+      <dd>{d.question}</dd>
+      {d.findings.length > 0 && (<><dt>What the data answered</dt><dd>{d.findings.join(' ')}</dd></>)}
+      <dt>Design choices</dt>
+      <dd><ul>{d.craft.map((x) => <li>{x}</li>)}</ul></dd>
+      <dt>What each page does</dt>
+      <dd><ul>{d.pages.map(([n, t]) => <li><strong>{n}:</strong> {t}</li>)}</ul></dd>
+      <dt>Data and method</dt>
+      <dd>{d.source[1] ? <a href={d.source[1]}>{d.source[0]}</a> : d.source[0]}. {d.data} Built by hand in Power BI Desktop and Power Query, learning from blogs, videos and community forums.</dd>
     </dl>
     <p><a class="more" href={`${repo}/pbix/${d.file}.pbix`}>Download the PBIX from GitHub</a></p>
     {d.pdf && <p><a class="more" href={`${repo}/files/${d.pdf}.pdf`}>See the PDF walkthrough</a></p>}

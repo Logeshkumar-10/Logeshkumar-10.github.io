@@ -1,4 +1,5 @@
 ---
+import Calls from '../../../components/Calls.astro';
 import Series from '../../../components/Series.astro';
 import Base from '../../../layouts/Base.astro';
 import Onward from '../../../components/Onward.astro';
@@ -30,6 +31,15 @@ const parts = [
 
   <section class="wrap">
     <ul class="delivered">{delivered.map(([n, what]) => <li><strong>{n}</strong> {what}</li>)}</ul>
+  </section>
+
+  <Calls more={['/work/report-suite/case-study/', 'See all the decisions']} calls={[
+    ['Reports from code, not by hand', 'A rule fixed on one hand built page has to be fixed again on every other page, and quality drifts.', 'A small generator builds each report from one spec file, checked by machine.', 'The generator and checks had to be built first.'],
+    ['One pilot before the other 38', 'Mistakes in a first report would repeat across all of them.', 'Build and sign off one report fully, and turn what went wrong into rules and checks.', 'Nothing else moved until the pilot was right.'],
+    ['I reversed my own rule', 'My brief said chart clicks should not filter the headline figures. Seeing it built showed that was wrong.', 'A click now filters, and any exception needs a written reason.', 'Any exception now needs a written reason.'],
+  ]} />
+
+  <section class="wrap section">
     <div class="qa">
       <h2>What problem does it solve?</h2>
       <p>A property business usually keeps sales, leasing, finance and projects in separate files. This suite gives owners and managers one connected view.</p>
