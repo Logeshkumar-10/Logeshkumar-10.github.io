@@ -1,6 +1,6 @@
 export const site = {
   name: 'Logeshkumar Sivakumar',
-  url: 'https://logeshkumar-10.github.io',
+  url: 'https://logeshkumar.roamtrail.in',
   line: 'I build AI skills and automations, and show people how to use them.',
   email: 'elogu2001@outlook.com',
   linkedin: 'https://www.linkedin.com/in/logeshkumar-sivakumar/',

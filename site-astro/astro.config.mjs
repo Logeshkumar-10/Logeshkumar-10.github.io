@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://logeshkumar-10.github.io',
+  site: 'https://logeshkumar.roamtrail.in',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
 });

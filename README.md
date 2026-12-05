@@ -2,7 +2,7 @@
 
 My personal portfolio: Power BI and Microsoft Fabric work, experience, credentials and articles.
 
-**Live site:** https://logeshkumar-10.github.io/
+**Live site:** https://logeshkumar.roamtrail.in/
 
 It is a static site in plain HTML and CSS, with no framework and no build step needed to serve it.
 
