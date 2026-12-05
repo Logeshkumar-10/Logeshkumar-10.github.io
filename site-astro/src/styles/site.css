@@ -667,3 +667,9 @@ main p, main li, main dd { text-wrap: pretty; }
 .stack .titles, .stack .titles li { padding-left: 0; margin-left: 0; list-style: none; }
 .stack .themes { display: block; }
 .stack .themes > div + div { margin-top: 1.5rem; }
+/* Articles: equal cards, equal cover shape, buttons on one line. */
+.cards.posts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards.posts img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; margin-bottom: 1rem; border-radius: var(--radius-s); border: 1px solid var(--line); }
+.cards.posts li > p:not(.date):has(+ a.more) { margin-bottom: 1rem; }
+@media (max-width: 900px) { .cards.posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .cards.posts { grid-template-columns: minmax(0, 1fr); } }

@@ -23,7 +23,7 @@ const groups = [
     <section class:list={['wrap', { section: n > 0 }]} id={`group-${n + 1}`}>
       <h2>{name}</h2>
       <p class="lead">{about}</p>
-      <ul class="cards featured">
+      <ul class="cards posts">
         {list.map((a) => (
           <li>
             {a.cover && <img src={a.cover} width="1200" height="675" alt="" loading="lazy" />}
