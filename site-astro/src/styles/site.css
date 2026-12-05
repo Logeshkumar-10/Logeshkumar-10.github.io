@@ -673,3 +673,19 @@ main p, main li, main dd { text-wrap: pretty; }
 .cards.posts li > p:not(.date):has(+ a.more) { margin-bottom: 1rem; }
 @media (max-width: 900px) { .cards.posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .cards.posts { grid-template-columns: minmax(0, 1fr); } }
+/* Phones: one step smaller everywhere. Body stays 16px, nothing below 14px. */
+@media (max-width: 600px) {
+  html { font-size: 100%; }
+  main h1, .panel.pagehead h1, .panel.apphero h1, .workhead h1, .panel.hero h1 { font-size: 1.5rem; line-height: 1.2; }
+  main h2, .reading h2, .band h2, main .series.tabs ~ article h2, main article.story h2, .sheet h2 { font-size: 1.25rem; line-height: 1.25; }
+  main h3, main .trio h3, main .shots h3, main .cards h3, main .info h3 { font-size: 1.0625rem; line-height: 1.3; }
+  main .lead, main p, main li, main dd, main td, .reading, .sheet { font-size: 0.9375rem; }
+  main .meta, main .date, main figcaption, main .crumbs, main .when, main .rank { font-size: 0.875rem; }
+  main .series.tabs ~ article > h2:first-child + p, main article.story > h2:first-child + p, main p.statement, main .chain .decided dd { font-size: 1rem; line-height: 1.55; }
+  .hero .role { font-size: 1.0625rem; }
+  .hero .proof strong, .results strong, .delivered strong, .school .gpa strong { font-size: 1.375rem; }
+  .hero .proof li { font-size: 0.875rem; }
+  .btn, a.more { font-size: 0.875rem; }
+  .btn { min-height: 44px; }
+  main .stack h3.company { font-size: 1.25rem; }
+}
