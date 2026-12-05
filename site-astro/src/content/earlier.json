@@ -16,79 +16,79 @@
    {
     "date": "Aug 2024",
     "title": "NIBRS Crime Incident Analysis",
-    "text": "Incidents, arrests and agency comparisons across several pages.",
+    "text": "Compares agencies on incidents, arrests and officers, against the prior year.",
     "href": "/work/dashboards/nibrs/"
    },
    {
     "date": "Mar 2023",
     "title": "IPL Player and Team Stats",
-    "text": "Player and team performance across IPL seasons, modelled from several sources.",
+    "text": "Takes a fan from one match to player, team, season and all time records.",
     "href": "/work/ipl/"
    },
    {
     "date": "Feb 2023",
     "title": "Bangladesh Property Finder",
-    "text": "Property exploration with pricing trends, location filters and listing analytics.",
+    "text": "Narrows a long list of properties to a short one by city, budget and size.",
     "href": "/work/dashboards/bangladesh-property/"
    },
    {
     "date": "Oct 2022",
     "title": "FIFA World Cup Stats",
-    "text": "World Cup history: group stage to finals, top scorers, hosts and match outcomes.",
+    "text": "Every World Cup from 1930 to 2022, by tournament or by country.",
     "href": "/work/dashboards/fifa-world-cup/"
    },
    {
     "date": "Sep 2022",
     "title": "PwC Customer Churn Analysis",
-    "text": "Churn risk and retention insights, from the PwC Power BI job simulation on Forage.",
+    "text": "26.5% of customers left, but they carried only 17.8% of revenue.",
     "href": "/work/dashboards/customer-churn/"
    },
    {
     "date": "Aug 2022",
     "title": "PwC Call Centre Analysis",
-    "text": "Customer service performance, from the PwC Power BI job simulation on Forage.",
+    "text": "946 of 5,000 calls went unanswered, while satisfaction barely differs by topic.",
     "href": "/work/dashboards/call-centre/"
    },
    {
     "date": "Aug 2022",
     "title": "Maven Space Mission Dashboard",
-    "text": "Global space missions: launch success rates and agencies. Maven Analytics challenge.",
+    "text": "About 9 in 10 of 4,630 missions succeeded, with the USA and Russia almost level.",
     "href": "/work/dashboards/space-missions/"
    },
    {
     "date": "Aug 2022",
     "title": "Maven Space Mission Report",
-    "text": "The space mission story as a one page report.",
+    "text": "The same space story, redesigned to read top to bottom without a click.",
     "href": "/work/dashboards/space-missions-report/"
    },
    {
     "date": "Jul 2022",
     "title": "World Billionaires 2022",
-    "text": "Wealth distribution by industry and geography. Onyx Data challenge.",
+    "text": "71% of 2,668 billionaires are self made, and only about 12% are women.",
     "href": "/work/dashboards/billionaires/"
    },
    {
     "date": "Jun 2022",
     "title": "Airline Customer Satisfaction",
-    "text": "Why passengers are unhappy and what to fix first.",
+    "text": "Only 43% of passengers are satisfied, and online booking is rated lowest.",
     "href": "/work/dashboards/airline-satisfaction/"
    },
    {
     "date": "Apr 2022",
     "title": "US E-Commerce Dashboard",
-    "text": "Sales trends, category performance and regional breakdown.",
+    "text": "Mobiles and Tablets bring in more than half of $234M revenue.",
     "href": "/work/dashboards/us-ecommerce/"
    },
    {
     "date": "Apr 2022",
     "title": "Maven Market Sales Dashboard",
-    "text": "Retail performance against monthly goals.",
+    "text": "Transactions and profit beat goal by about 6%, but returns went the wrong way.",
     "href": "/work/dashboards/maven-market/"
    },
    {
     "date": "Mar 2022",
     "title": "Adventure Works Sales Dashboard",
-    "text": "From company summary to product and customer detail.",
+    "text": "Revenue beat goal by 3% even though orders fell just short.",
     "href": "/work/dashboards/adventure-works/"
    }
   ]
@@ -128,7 +128,7 @@
    {
     "date": "May 2023, Final-year project",
     "title": "LiDAR point cloud classification for autonomous driving",
-    "text": "A deep learning network in MATLAB that classifies 3D LiDAR scans of cars, pedestrians, signs and trees.",
+    "text": "Teaches a network to tell cars, pedestrians, signs and trees apart in 3D laser scans.",
     "href": "",
     "thumb": "lidar",
     "result": "82.8% test accuracy. TECHgium finalist."
@@ -136,7 +136,7 @@
    {
     "date": "Nov 2022, Pre-final-year project",
     "title": "Crude oil price forecasting with machine learning",
-    "text": "Nine regression models compared on 745 days of market data.",
+    "text": "Compared nine regression models on 745 days of data instead of trusting one.",
     "href": "",
     "thumb": "crude",
     "result": "TechThon finalist."
@@ -144,7 +144,7 @@
    {
     "date": "Nov 2022, Pre-final-year project",
     "title": "Predicting the strength of recycled aggregate concrete",
-    "text": "Models that predict the strength of concrete made from demolition waste.",
+    "text": "Predicts the strength of concrete made from demolition waste.",
     "href": "",
     "thumb": "concrete",
     "result": "Fewer test mixes to cast and break."

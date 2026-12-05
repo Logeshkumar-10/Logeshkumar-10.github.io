@@ -8,35 +8,35 @@ import earlier from '../content/earlier.json';
 const builds = [
   {
     id: 'dataset', title: 'Demo Dataset Creator', img: '/assets/cover-dataset.jpg',
-    does: 'A Claude skill that turns a one line brief into a realistic star schema dataset.',
+    does: 'Replaces flat sample data with demo data that holds up: seasons, local names and totals that reconcile.',
     part: 'I built the skill and the checks it runs.',
     result: 'With the model builder, it replaces modelling work that took about a week per report.',
     link: ['/work/skills/#dataset', 'How this skill works'],
   },
   {
     id: 'model', title: 'Semantic Model Builder', img: '/assets/cover-model.jpg',
-    does: 'A Claude skill that turns a dataset or an existing Power BI file into a semantic model.',
+    does: 'Takes raw tables to a documented model with measures and guides, and checks for common deployment failures.',
     part: 'I built the skill and its model rules.',
     result: 'Every object arrives documented, with relationships, hierarchies and DAX measures.',
     link: ['/work/skills/#model', 'How this skill works'],
   },
   {
     id: 'leads', title: 'Lead enrichment automation', img: '/assets/cover-n8n.jpg',
-    does: 'An n8n workflow that takes a list of company domains and returns business account data.',
+    does: 'Turns a list of company domains into account details, so nobody has to research them one by one.',
     part: 'I designed and deployed the workflow.',
     result: 'Used with the SMB team to find lead details.',
     link: ['/writing/turning-company-domains-into-ready-to-use-b2b-data-using-n8n/', 'Read the article'],
   },
   {
     id: 'webinar', title: 'Webinar campaign automation', img: '/assets/thumbs/webinar.jpg',
-    does: 'Campaign material before a webinar: email, social posts, polls and follow up steps.',
+    does: 'Plans a whole webinar campaign: segmented emails, social posts, polls and follow up.',
     part: 'I led the campaign design with Claude.',
     result: 'Used across 3 product webinars.',
     link: null,
   },
   {
     id: 'obsidian', title: 'Report impact map in Obsidian', img: '/assets/blog/a-ten-minute-measure-change-a-day-of-checking-see-every/cover.jpg',
-    does: 'A network map of which measures drive which visuals and reports.',
+    does: 'Answers “what does this measure affect?” before anyone changes it.',
     part: 'I built it for my report suite, then as a dataset for my product team.',
     result: 'The product team reused it to find gaps.',
     link: ['/writing/a-ten-minute-measure-change-a-day-of-checking-see-every/', 'Read the article'],
@@ -46,7 +46,7 @@ const pick = (name: string) => earlier.find((g) => g.name === name)!.items;
 const preAi = pick('Power BI dashboards')
 const college = [
   ...pick('Where it started: B.E. Mechanical Engineering'),
-  { date: 'College', title: 'Department tools in Excel', thumb: 'excel', result: 'Used for my department.', text: 'A CGPA calculator, attendance tracker and result analysis dashboards.', href: 'https://github.com/Logeshkumar-10/excel-projects' },
+  { date: 'College', title: 'Department tools in Excel', thumb: 'excel', result: 'Used for my department.', text: 'My first data work: CGPA, attendance and result analysis tools.', href: 'https://github.com/Logeshkumar-10/excel-projects' },
 ];
 // Thumbnails are named after the report page: /work/dashboards/<slug>/ or /work/ipl/.
 const thumb = (href: string) => `/assets/thumbs/${href.split('/').filter(Boolean).pop()}.jpg`;

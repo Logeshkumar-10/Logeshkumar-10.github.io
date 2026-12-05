@@ -488,3 +488,13 @@ section:has(> .calls) + article { margin-top: 3.5rem; }
 .facts ul { padding-left: 1.1rem; }
 .facts li + li { margin-top: 0.5rem; }
 @media (max-width: 600px) { .facts > section { grid-template-columns: minmax(0, 1fr); padding: 1.25rem 0; } }
+/* Same shape on every work page: label on the left, detail aligned on the right. */
+.reading dl:not(.timeline) { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 1.75rem; border-bottom: 1px solid var(--line); }
+.reading dl:not(.timeline) > :is(dt, dd) { margin: 0; padding: 0.9rem 0; border-top: 1px solid var(--line); font-size: 1.0625rem; line-height: 1.6; overflow-wrap: break-word; }
+.reading .case dl:not(.timeline) { grid-template-columns: 9rem minmax(0, 1fr); column-gap: 1.25rem; align-content: start; margin-top: 1rem; }
+.reading .case dt:first-child { margin-top: 0; }
+@media (max-width: 600px) {
+  .reading dl:not(.timeline), .reading .case dl:not(.timeline) { grid-template-columns: minmax(0, 1fr); }
+  .reading dl:not(.timeline) > dt { padding-bottom: 0; }
+  .reading dl:not(.timeline) > dd { padding-top: 0.25rem; border-top: 0; }
+}
