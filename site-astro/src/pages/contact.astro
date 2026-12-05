@@ -18,7 +18,7 @@ const places = [
     <Email slot="after" />
   </PageHead>
   <section class="wrap">
-    <h2>Elsewhere</h2>
+    <h2>Find my work online</h2>
     <ul class="cards">
       {places.map(([name, text, href, icon]) => (
         <li>
@@ -30,5 +30,5 @@ const places = [
       ))}
     </ul>
   </section>
-  <Onward href="/work/" label="View my work" pills={[['/about/', 'About'], ['/writing/', 'Articles']]} />
+  <Onward href="/work/" label="View my projects" pills={[['/about/', 'About'], ['/writing/', 'Articles']]} />
 </Base>

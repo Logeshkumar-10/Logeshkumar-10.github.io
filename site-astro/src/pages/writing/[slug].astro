@@ -24,7 +24,7 @@ const series = part ? ([['Previous', near(part - 1)], ['Next', near(part + 1)]] 
     <Fragment set:html={body} />
     {series.map(([way, x]) => <p>{way} in this series: <a href={`/writing/${x!.slug}/`}>{x!.title}</a></p>)}
   </article>
-  <Onward href="/writing/" label="All articles" pills={[[`/writing/${next.slug}/`, 'Next article'], ['/work/', 'Work'], ['/contact/', 'Contact']]} />
+  <Onward href="/writing/" label="All articles" pills={[[`/writing/${next.slug}/`, 'Next article'], ['/work/', 'Projects'], ['/contact/', 'Contact']]} />
   <script>
     // One step back when the visitor came from this site; otherwise the link goes to all articles.
     document.querySelector('.back')!.addEventListener('click', (e) => {

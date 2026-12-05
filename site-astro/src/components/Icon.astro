@@ -1,6 +1,6 @@
 ---
 // Tabler icons (MIT), inlined at build time. Decorative: the text beside them names the link.
-const files = import.meta.glob('/node_modules/@tabler/icons/icons/outline/{brand-linkedin,brand-github,mail,copy,download,chart-bar,database,map-pin,arrow-up}.svg', { query: '?raw', import: 'default', eager: true });
+const files = import.meta.glob('/node_modules/@tabler/icons/icons/outline/{brand-linkedin,brand-github,mail,copy,download,chart-bar,database,map-pin,arrow-up,chart-dots,table}.svg', { query: '?raw', import: 'default', eager: true });
 const { name, size = 20 } = Astro.props;
 const svg = (files[`/node_modules/@tabler/icons/icons/outline/${name}.svg`] as string)
   .replace(/width="24"/, `width="${size}"`)

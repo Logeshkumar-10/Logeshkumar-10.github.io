@@ -11,23 +11,11 @@ const content = [
   ['Articles', '16', 'One question each, linked to its guide and video, with its own cover.', 'blog/'],
   ['Trust pages', 'Public', 'Privacy policy, terms, how to delete your data, credits, support and feedback.', 'privacy-and-data/'],
 ];
-const reuse = [
-  ['Sample data', 'One safe set of made up travel, so no real route is ever shown.'],
-  ['Screens', 'The same framed screens in the guides, website, articles and social posts.'],
-  ['Videos', 'Each video has a page, captions, a transcript and a matching guide.'],
-  ['Posts', 'Each article, guide and clip becomes a post suited to its platform.'],
-];
-const channels = [
-  ['LinkedIn page for RoamTrail', 'Primary, light', 'Shows the product is real, using the same assets.'],
-  ['YouTube', 'Primary', 'A library of how it works that needs little upkeep.'],
-  ['Instagram', 'Later', 'Short videos fit it with no new editing.'],
-  ['X', 'Releases only', 'Its limits mean extra editing for little return.'],
-];
 ---
 
-<Base title="RoamTrail launch: website, content, videos and social plan | Logeshkumar Sivakumar" description="How RoamTrail was presented to people: its website, guides, articles, videos and a 12 week social media plan.">
-  <PageHead meta={`By Logeshkumar Sivakumar. Last updated ${updated}.`} title="How I launched it" answer="An app people cannot understand or trust does not get used. So I gave RoamTrail a website, guides, articles, videos and a social media plan.">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I launched it</span></nav>
+<Base title="RoamTrail launch: website, content and videos | Logeshkumar Sivakumar" description="How RoamTrail was presented to people: its website, guides, articles and videos.">
+  <PageHead meta={`By Logeshkumar Sivakumar. Last updated ${updated}.`} title="How I launched it" answer="An app people cannot understand or trust does not get used. So I gave RoamTrail a website, guides, articles and videos.">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I launched it</span></nav>
   </PageHead>
   <Series />
 
@@ -35,28 +23,13 @@ const channels = [
     <h2 id="website">What is on the website?</h2>
     <p>A product site on its own domain, with its own navigation, light and dark themes and a download page that shows the file’s checksum.</p>
     <a class="frame" href={app}><img src="/assets/roamtrail/website.webp" width="1200" height="750" alt="The RoamTrail home page, headed See everywhere you have been." /><span class="more">Visit roamtrail.in</span></a>
-    <dl>{content.map(([name, count, text, path]) => (<><dt><a href={app + path}>{name}</a>: {count}</dt><dd>{text}</dd></>))}</dl>
+    <div class="lessons">{content.map(([name, count, text, path]) => (<div><h3><a href={app + path}>{name}</a>: {count}</h3><p>{text}</p></div>))}</div>
 
     <h2 id="videos">What videos did I make?</h2>
     <p>21 videos: 12 widescreen ones, including a five minute walkthrough with a computer generated voice, and 9 vertical shorts. Seven short animations explain single ideas.</p>
     <Videos />
     <p><a class="more" href={`${app}videos/`}>See all videos</a></p>
-
-    <h2 id="reuse">How did one piece of work serve many places?</h2>
-    <ol class="flow">{reuse.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
-
-    <h2 id="social">What is the social media plan?</h2>
-    <p>A 12 week calendar of 68 posts on two separate tracks, planned and ready to start. One track is about the product. The other is about how I manage a project.</p>
-    <div class="scroll"><table>
-      <thead><tr><th>Channel</th><th>Priority</th><th>Why</th></tr></thead>
-      <tbody>{channels.map((r) => <tr>{r.map((c, i) => <td data-label={['Channel', 'Priority', 'Why'][i]}>{c}</td>)}</tr>)}</tbody>
-    </table></div>
-    <ul>
-      <li><strong>One person, so few channels.</strong> I start with LinkedIn and YouTube, not every platform.</li>
-      <li><strong>Honest growth only.</strong> No bought followers, paid reach or giveaways.</li>
-      <li><strong>Comments lead to action.</strong> A repeated question goes into the guides.</li>
-    </ul>
   </article>
 
-  <Onward href="/work/roamtrail/playbook/" label="Next: the playbook" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
+  <Onward href="/work/roamtrail/" label="Back to RoamTrail" pills={[['/contact/', 'Contact']]} />
 </Base>

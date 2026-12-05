@@ -1,60 +1,60 @@
 ---
+import Series from '../../../components/Series.astro';
 import Base from '../../../layouts/Base.astro';
 import Onward from '../../../components/Onward.astro';
 const delivered = [['39', 'reports'], ['141', 'pages'], ['917', 'measures'], ['1', 'shared model']];
-const screens = [
-  ['executive', 'Executive'], ['agents', 'Agents'], ['finance', 'Finance'], ['leasing', 'Leasing'], ['compliance', 'Compliance'],
-];
-const parts = [
-  ['case-study/', 'The story', 'The problem, the decisions that mattered and where I corrected the AI.'],
-  ['product-management/', 'How I managed it', 'Planning, a pilot, a review loop and locks.'],
-  ['working-with-ai/', 'How I used AI', 'Plain requests turned into rules and checks.'],
-  ['showcase/', 'How I showed it', 'Videos, articles, guides and a code map.'],
-  ['playbook/', 'Playbook', 'Requirements, priorities and automatic checks.'],
+const features = [
+  ['executive', 'Executive', 'One metric against last year and target.'],
+  ['agents', 'Agents', 'A wallboard style leaderboard with commission by team.'],
+  ['finance', 'Finance', 'Group income statement with variance to budget.'],
+  ['leasing', 'Leasing', 'A focused view for the leasing team.'],
+  ['compliance', 'Compliance', 'A focused view for compliance.'],
 ];
 ---
 
 <Base title="AI-built Power BI report suite | Logeshkumar Sivakumar" description="39 Power BI reports on one shared model for a fictional Dubai property group, built from code with AI under my rules and sign off.">
   <section class="panel apphero">
     <div>
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <span aria-current="page">Report suite</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <span aria-current="page">Report suite</span></nav>
       <h1>39 reports, built like software</h1>
       <p class="lead">A Power BI suite for a fictional Dubai property group, covering sales, leasing, finance, off plan projects, marketing and compliance. I set the rules and the look and signed off every report. Claude Code built it.</p>
       <div class="actions"><a class="btn sun" href="/work/report-suite/case-study/">Read the case study</a></div>
     </div>
-    <video controls preload="none" playsinline poster="/assets/cover-report-suite.jpg" width="1280" height="720" aria-label="98 second developer view of the report suite"><source src="/assets/video/dubai-developer-view.mp4" type="video/mp4" /></video>
+    <picture class="promo-gif">
+      <source srcset="/assets/suite/loop-still.jpg" media="(prefers-reduced-motion: reduce)" />
+      <img src="/assets/suite/loop.gif" width="420" height="420" alt="Report screens from the suite shown one after another." />
+    </picture>
   </section>
 
   <section class="wrap">
     <ul class="delivered">{delivered.map(([n, what]) => <li><strong>{n}</strong> {what}</li>)}</ul>
+  </section>
+
+  <Series />
+
+  <section class="wrap section">
     <div class="qa">
       <h2>What problem does it solve?</h2>
       <p>A property business usually keeps sales, leasing, finance and projects in separate files. This suite gives owners and managers one connected view.</p>
       <h2>What was my role?</h2>
-      <p>I set the goal, the rules and the look, answered the design questions, reviewed every report and signed each one off. AI wrote the data, model, generator and reports, and ran the checks.</p>
-      <h2>What came out of it?</h2>
+      <p>I set the goal, the rules and the look, reviewed every report and signed each one off. AI built the data, model and reports under that direction.</p>
+      <h2>Where is it now?</h2>
       <p>All 39 reports signed off and locked, with videos, guides, a code map and two articles.</p>
     </div>
   </section>
 
   <section class="wrap section">
-    <h2>The reports</h2>
+    <h2>What the suite covers</h2>
     <p class="lead">Each business area has its own look. All data is fictional.</p>
-    <ul class="gallery">{screens.map(([n, name]) => <li><a href={`/assets/suite/${n}.webp`}><img src={`/assets/suite/${n}.webp`} width="1400" height="736" alt={`${name} report screen.`} loading="lazy" /><span>{name}</span></a></li>)}</ul>
-  </section>
-
-  <section class="wrap section">
-    <h2>Built on two of my own skills</h2>
-    <ul class="cards">
-      <li><img src="/assets/cover-dataset.jpg" width="1200" height="675" alt="Demo Dataset Creator overview." loading="lazy" /><h3>Demo Dataset Creator</h3><p>Made the fictional data behind the suite.</p><a class="more" href="/work/skills/#dataset">How this skill works</a></li>
-      <li><img src="/assets/cover-model.jpg" width="1200" height="675" alt="Semantic Model Builder overview." loading="lazy" /><h3>Semantic Model Builder</h3><p>Turned that data into the shared model and its measures.</p><a class="more" href="/work/skills/#model">How this skill works</a></li>
+    <ul class="features wide">
+      {features.map(([file, name, text]) => (<li><img src={`/assets/suite/${file}.webp`} width="1400" height="736" alt={`${name} report screen.`} loading="lazy" /><h3>{name}</h3><p>{text}</p></li>))}
     </ul>
   </section>
 
   <section class="wrap section">
-    <h2>How the work was done</h2>
-    <ul class="cards parts">{parts.map(([to, name, text]) => <li><h3>{name}</h3><p>{text}</p><a class="more" href={`/work/report-suite/${to}`}>Read this part</a></li>)}</ul>
+    <h2>98 second product video</h2>
+    <video class="promo" controls preload="none" playsinline poster="/assets/cover-report-suite.jpg" width="1280" height="720" aria-label="98 second developer view of the report suite"><source src="/assets/video/dubai-developer-view.mp4" type="video/mp4" /></video>
   </section>
 
-  <Onward href="/work/report-suite/case-study/" label="Read the case study" pills={[['/work/', 'All work'], ['/contact/', 'Contact']]} />
+  <Onward href="/work/report-suite/case-study/" label="Read the case study" pills={[['/work/', 'All projects'], ['/contact/', 'Contact']]} />
 </Base>

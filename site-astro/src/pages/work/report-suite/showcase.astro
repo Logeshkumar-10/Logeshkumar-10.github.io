@@ -3,43 +3,32 @@ import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Onward from '../../../components/Onward.astro';
 import Series from '../../../components/Series.astro';
-const docs = [
-  [
-    "Client report guide",
-    "Every page and visual, 250 pages."
-  ],
-  [
-    "Developer guide",
-    "How the build works, 14 pages."
-  ],
-  [
-    "Code and lineage map",
-    "A clickable map of scripts, tables and the reports they feed."
-  ]
-];
 ---
 
 <Base title="Presenting a Power BI suite: videos, articles and guides | Logeshkumar Sivakumar" description="The videos, articles, guides and code map made around the report suite.">
   <PageHead meta="By Logeshkumar Sivakumar. Last updated 3 December 2026. All data and the company shown are fictional." title="How I showed it" answer="A report suite is only useful if people can understand it, so I made videos, articles, guides and a code map.">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/report-suite/">Report suite</a> / <span aria-current="page">How I showed it</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <a href="/work/report-suite/">Report suite</a> / <span aria-current="page">How I showed it</span></nav>
   </PageHead>
   <Series />
 
   <article class="wrap reading">
     <h2>What videos did I make?</h2>
+    <p>A 98 second developer view, a 90 second overview for owners and a narrated developer walkthrough of nearly seven minutes.</p>
     <video controls preload="none" playsinline poster="/assets/cover-report-suite.jpg" aria-label="98 second developer view of the report suite"><source src="/assets/video/dubai-developer-view.mp4" type="video/mp4" /></video>
-    <p>Above is the 98 second developer view. I also made a 90 second overview for owners and a narrated developer walkthrough of nearly seven minutes.</p>
 
     <h2>What did I write?</h2>
-    <ul>
-      <li><a href="/writing/an-al-assisted-workflow-for-real-business-reporting-beyond/">An AI assisted workflow for real business reporting</a></li>
-      <li><a href="/writing/a-ten-minute-measure-change-a-day-of-checking-see-every/">A ten minute measure change and a day of checking</a>: tracing which reports a change touches.</li>
-    </ul>
+    <div class="lessons">
+      <div><h3><a href="/writing/an-al-assisted-workflow-for-real-business-reporting-beyond/">An AI assisted workflow</a></h3><p>For real business reporting.</p></div>
+      <div><h3><a href="/writing/a-ten-minute-measure-change-a-day-of-checking-see-every/">A ten minute measure change</a></h3><p>Tracing which reports a change touches.</p></div>
+    </div>
 
     <h2>What documents came with it?</h2>
-    <dl>{docs.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}</dl>
-    <figure><img src="/assets/suite/lineage.webp" width="1280" height="720" alt="Lineage from the shared model to its tables." loading="lazy" /></figure>
+    <div class="lessons">
+      <div><h3>Client report guide</h3><p>Every page and visual, 250 pages.</p></div>
+      <div><h3>Developer guide</h3><p>How the build works, 14 pages.</p></div>
+      <div><h3>Code and lineage map</h3><p>A clickable map from the model to the reports.</p></div>
+    </div>
   </article>
 
-  <Onward href="/work/report-suite/playbook/" label="Next: the playbook" pills={[['/work/report-suite/', 'Report suite'], ['/contact/', 'Contact']]} />
+  <Onward href="/work/report-suite/" label="Back to the report suite" pills={[['/contact/', 'Contact']]} />
 </Base>

@@ -1,75 +1,86 @@
 ---
 import Base from '../layouts/Base.astro';
 import Projects from '../components/Projects.astro';
-import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
 import Onward from '../components/Onward.astro';
 import earlier from '../content/earlier.json';
 
 const builds = [
   {
-    id: 'dataset', title: 'Demo Dataset Creator', img: 'cover-dataset.jpg',
-    does: 'A Claude skill that turns a one line brief into a realistic star schema dataset.',
+    id: 'dataset', title: 'Demo Dataset Creator', img: '/assets/cover-dataset.jpg',
+    does: 'Replaces flat sample data with demo data that holds up: seasons, local names and totals that reconcile.',
     part: 'I built the skill and the checks it runs.',
-    result: 'One Python script with data files and two dataset guides, with automated reconciliation checks.',
+    result: 'With the model builder, it replaces modelling work that took about a week per report.',
     link: ['/work/skills/#dataset', 'How this skill works'],
   },
   {
-    id: 'model', title: 'Semantic Model Builder', img: 'cover-model.jpg',
-    does: 'A Claude skill that turns a dataset or an existing Power BI file into a semantic model.',
+    id: 'model', title: 'Semantic Model Builder', img: '/assets/cover-model.jpg',
+    does: 'Takes raw tables to a documented model with measures and guides, and checks for common deployment failures.',
     part: 'I built the skill and its model rules.',
-    result: 'Relationships, hierarchies, DAX measures and a description on every object.',
+    result: 'Every object arrives documented, with relationships, hierarchies and DAX measures.',
     link: ['/work/skills/#model', 'How this skill works'],
   },
   {
-    id: 'leads', title: 'Lead enrichment automation', img: 'cover-n8n.jpg',
-    does: 'An n8n workflow that takes a list of company domains and returns business account data.',
+    id: 'leads', title: 'Lead enrichment automation', img: '/assets/cover-n8n.jpg',
+    does: 'Turns a list of company domains into account details, so nobody has to research them one by one.',
     part: 'I designed and deployed the workflow.',
-    result: 'Enriched account data that is ready to use.',
+    result: 'Used with the SMB team to find lead details.',
     link: ['/writing/turning-company-domains-into-ready-to-use-b2b-data-using-n8n/', 'Read the article'],
   },
   {
-    id: 'webinar', title: 'Webinar campaign automation', img: '',
-    does: 'Campaign material before a webinar: email, social posts, polls and follow up steps.',
+    id: 'webinar', title: 'Webinar campaign automation', img: '/assets/thumbs/webinar.jpg',
+    does: 'Plans a whole webinar campaign: segmented emails, social posts, polls and follow up.',
     part: 'I led the campaign design with Claude.',
     result: 'Used across 3 product webinars.',
     link: null,
   },
   {
-    id: 'obsidian', title: 'Report impact map in Obsidian', img: '',
-    does: 'A network map of which measures drive which visuals and reports.',
+    id: 'obsidian', title: 'Report impact map in Obsidian', img: '/assets/blog/a-ten-minute-measure-change-a-day-of-checking-see-every/cover.jpg',
+    does: 'Answers “what does this measure affect?” before anyone changes it.',
     part: 'I built it for my report suite, then as a dataset for my product team.',
     result: 'The product team reused it to find gaps.',
     link: ['/writing/a-ten-minute-measure-change-a-day-of-checking-see-every/', 'Read the article'],
   },
 ];
 const pick = (name: string) => earlier.find((g) => g.name === name)!.items;
-const preAi = pick('Power BI dashboards');
+const preAi = pick('Power BI dashboards')
 const college = [
   ...pick('Where it started: B.E. Mechanical Engineering'),
-  { date: 'College', title: 'Department tools in Excel', text: 'A CGPA calculator, an attendance tracker and result analysis dashboards, learned from blogs and videos.', href: 'https://github.com/Logeshkumar-10/excel-projects' },
+  { date: 'College', title: 'Department tools in Excel', thumb: 'excel', result: 'Used for my department.', text: 'My first data work: CGPA, attendance and result analysis tools.', href: 'https://github.com/Logeshkumar-10/excel-projects' },
 ];
+// Thumbnails are named after the report page: /work/dashboards/<slug>/ or /work/ipl/.
+const thumb = (href: string) => `/assets/thumbs/${href.split('/').filter(Boolean).pop()}.jpg`;
 ---
 
-<Base title="Work: AI builds by Logeshkumar Sivakumar" description="RoamTrail, a free Android travel tracker, an AI-built Power BI report suite, Claude skills, an n8n workflow and earlier dashboards by Logeshkumar Sivakumar.">
-  <PageHead title="Work" answer="What I built, what my part was and what came out of it.">
-    <nav class="jump" slot="after" aria-label="On this page">
-      {[['projects', 'Lead projects'], ['ai', 'Other AI builds'], ['before-ai', 'Before AI'], ['college', 'College']].map(([id, name]) => <a class="btn ghost" href={`#${id}`}>{name}</a>)}
-    </nav>
-  </PageHead>
+<Base title="Projects by Logeshkumar Sivakumar" description="RoamTrail, a free Android travel tracker, an AI-built Power BI report suite, Claude skills, an n8n workflow and earlier dashboards by Logeshkumar Sivakumar.">
+  <section class="panel workhead">
+    <div>
+      <h1>Projects</h1>
+      <p class="lead">What I built, what my part was and what came out of it.</p>
+      <nav aria-label="On this page">
+        <ul>
+          {[['projects', 'Lead projects'], ['ai', 'Other AI builds'], ['before-ai', 'Hand-built Power BI'], ['college', 'College projects']].map(([id, name]) => <li><a class="btn ghost" href={`#${id}`}>{name}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+    <div class="stack-art" aria-hidden="true">
+      {['/assets/roamtrail/fog-poster.webp', '/assets/cover-report-suite.jpg', '/assets/thumbs/ipl.jpg'].map((src) => <img src={src} width="640" height="360" alt="" />)}
+    </div>
+  </section>
 
   <section class="wrap" id="projects">
-    <h2>Three lead projects</h2>
+    <h2>Lead projects</h2>
     <Projects />
   </section>
 
   <section class="wrap section" id="ai">
     <h2>Other AI builds</h2>
-    <ul class="info">
+    <ul class="shots">
       {builds.map((b) => (
         <li id={b.id}>
+          <img src={b.img} width="640" height="360" alt="" loading="lazy" />
           <h3>{b.title}</h3>
           <p>{b.does}</p>
-          <p><strong>Result:</strong> {b.result}</p>
           {b.link && <a class="more" href={b.link[0]}>{b.link[1]}</a>}
         </li>
       ))}
@@ -77,15 +88,16 @@ const college = [
   </section>
 
   <section class="wrap section" id="before-ai">
-    <h2>Power BI before the AI era</h2>
-    <p class="lead">Designed and built by hand, learned from blogs, videos, a Udemy course and community forums.</p>
-    <ul class="cards">
+    <h2>Hand-built Power BI reports</h2>
+    <p class="lead">Modelled and designed without AI assistance, from public and job simulation data.</p>
+    <ul class="shots">
       {preAi.map((i) => (
-        <li class:list={{ still: !i.href }}>
-          {i.date && <p class="date">{i.date}</p>}
+        <li>
+          <img src={thumb(i.href)} width="640" height="360" alt="" loading="lazy" />
+          <p class="date">{i.date}</p>
           <h3>{i.title}</h3>
           <p>{i.text}</p>
-          {i.href && <a class="more" href={i.href}>{i.href!.startsWith('http') ? 'Open on GitHub' : 'Open'}</a>}
+          <a class="more" href={i.href}>{i.href === '/work/ipl/' ? 'Read the case study' : 'View report'}</a>
         </li>
       ))}
     </ul>
@@ -93,31 +105,36 @@ const college = [
 
   <section class="wrap section" id="college">
     <h2>College projects</h2>
-    <p class="lead">I studied mechanical engineering and built these during college, without AI tools.</p>
-    <ul class="cards">
-      {college.map((i) => (
-        <li class:list={{ still: !i.href }}>
-          {i.date && <p class="date">{i.date}</p>}
+    <p class="lead">Built during mechanical engineering, without AI tools.</p>
+    <ul class="shots">
+      {college.map((i: any) => (
+        <li>
+          <img src={`/assets/thumbs/${i.thumb}.jpg`} width="640" height="360" alt="" loading="lazy" />
+          <p class="date">{i.date}</p>
           <h3>{i.title}</h3>
           <p>{i.text}</p>
-          {i.href && <a class="more" href={i.href}>{i.href!.startsWith('http') ? 'Open on GitHub' : 'Open'}</a>}
+          <p><strong>{i.result}</strong></p>
+          {i.href && <a class="more" href={i.href}>Open on GitHub</a>}
         </li>
       ))}
     </ul>
   </section>
 
   <section class="wrap section">
-    <h2>Full collections</h2>
-    <ul class="cards">
-      {pick('Full collections').map((i) => (
-        <li class:list={{ still: !i.href }}>
-          {i.date && <p class="date">{i.date}</p>}
+    <h2>Source files and profiles</h2>
+    <p class="lead">Report files, workbooks and public profiles for the work above.</p>
+    <ul class="cards four">
+      {pick('Full collections').map((i, n) => (
+        <li>
+          <span class="chip"><Icon name={['chart-bar', 'chart-dots', 'table', 'database'][n]} size={26} /></span>
           <h3>{i.title}</h3>
+          <p class="count">{i.date}</p>
           <p>{i.text}</p>
-          {i.href && <a class="more" href={i.href}>{i.href!.startsWith('http') ? 'Open on GitHub' : 'Open'}</a>}
+          <a class="btn" href={i.href}>Open collection<span class="sr"> of {i.title}</span></a>
         </li>
       ))}
     </ul>
+    <p class="after"><a class="more" href="#main">Back to top</a></p>
   </section>
 
   <Onward href="/contact/" label="Contact me" pills={[['/about/', 'About'], ['/writing/', 'Articles']]} />

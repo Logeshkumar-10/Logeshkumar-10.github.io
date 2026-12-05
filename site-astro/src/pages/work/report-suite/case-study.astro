@@ -3,65 +3,59 @@ import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Onward from '../../../components/Onward.astro';
 import Series from '../../../components/Series.astro';
-const corrections = [
-  [
-    "The look",
-    "I rejected a grey page as low in energy, then a bright one as not professional. The AI now shows options and I pick."
-  ],
-  [
-    "Colour with no key",
-    "On a schedule chart I could not tell what the colours meant. Every colour coded visual now needs a visible key."
-  ],
-  [
-    "Navigation",
-    "Page navigation was unclear. I moved it to the left panel and asked for a clear separator from the filters."
-  ],
-  [
-    "Two colours that looked alike",
-    "A column and a line in one chart looked the same, so I asked for stronger contrast."
-  ],
-  [
-    "An invented number",
-    "I rejected a count in the video wording that was not real."
-  ]
-];
 ---
 
-<Base title="Power BI report suite case study: decisions and corrections | Logeshkumar Sivakumar" description="How 39 Power BI reports on one model were scoped, decided, corrected and signed off.">
+<Base title="Power BI report suite case study: decisions and quality | Logeshkumar Sivakumar" description="How 39 Power BI reports on one model were scoped, decided, checked and signed off.">
   <PageHead meta="By Logeshkumar Sivakumar. Last updated 3 December 2026. All data and the company shown are fictional." title="The story" answer="39 reports for a fictional Dubai property group, built from code. I set the rules and the look, reviewed every report and signed each one off.">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/report-suite/">Report suite</a> / <span aria-current="page">The story</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <a href="/work/report-suite/">Report suite</a> / <span aria-current="page">The story</span></nav>
   </PageHead>
   <Series />
 
   <article class="wrap reading">
     <h2 id="problem">What was the problem?</h2>
-    <p>When dashboards are built by hand, one page at a time, problems repeat. A rule fixed on one page has to be fixed again on every other page, and look and quality drift. I wanted reports that feel like a website, follow one set of rules checked by a machine, and give each business area its own look.</p>
-    <figure><img src="/assets/suite/executive.webp" width="1400" height="736" alt="Metric explorer report with revenue against last year and target." loading="lazy" /><figcaption>Executive: one metric against last year and target.</figcaption></figure>
-
-    <h2 id="skills">How did my two skills start it?</h2>
-    <p>The report suite did not start from a blank model. I had already built two Claude skills, and used both here.</p>
-    <ol class="flow">
-      <li><strong>Demo Dataset Creator</strong><span>Made the fictional data: 68 tables covering sales, leasing, finance, projects, marketing and compliance.</span></li>
-      <li><strong>Semantic Model Builder</strong><span>Turned it into the shared model with its measures, relationships and descriptions. The plan started from a base of 250 measures and 70 tables.</span></li>
-      <li><strong>Then the reports</strong><span>New measures were added report by report. The model grew to 91 tables and 917 measures.</span></li>
-    </ol>
-    <p>With the data and model in place, the report work was about rules, looks and review. <a href="/work/skills/">How the two skills work</a>.</p>
+    <p>Dashboards built by hand, one page at a time, drift apart. I wanted reports that feel like a website, follow one set of rules checked by a machine, and give each business area its own look.</p>
 
     <h2 id="decisions">Which decisions mattered most?</h2>
-    <section class="decision"><h3>I generate reports from code</h3><p>39 reports had to follow the same rules. Instead of building each page by hand, a small generator builds each report from one spec file.</p><p class="accept"><strong>The cost:</strong> The generator and its checks had to be built first.</p></section>
-    <section class="decision"><h3>One shared model, many thin reports</h3><p>I chose 39 separate reports on one model over 39 pages inside one report, so each audience gets its own report.</p><p class="accept"><strong>The cost:</strong> One model change can touch many reports, so I added a lineage map that shows which.</p></section>
-    <section class="decision"><h3>One pilot before the other 38</h3><p>I had the first report built in full and signed it off. What went wrong there became standing rules and automatic checks.</p><p class="accept"><strong>The cost:</strong> Nothing else moved until the pilot was right.</p></section>
-    <section class="decision"><h3>A click filters, never highlights</h3><p>My first brief said chart clicks should not filter the headline figures. After seeing it, I reversed that.</p><p class="accept"><strong>The cost:</strong> Any exception now needs a written reason.</p></section>
-    <section class="decision"><h3>Signed off means locked</h3><p>Each approved report is fingerprinted. The build refuses to rebuild it unless I ask for a change.</p><p class="accept"><strong>The cost:</strong> Every approved change needs a new lock.</p></section>
-    <figure><img src="/assets/suite/agents.webp" width="1400" height="736" alt="Dark agent leaderboard report with commission by team." loading="lazy" /><figcaption>Agents: the one dark, wallboard style report.</figcaption></figure>
+    <section class="case">
+      <h3>Reports from code</h3>
+      <dl class="chain"><div><dt>What showed up</dt><dd>Hand built pages drift in look and quality.</dd></div><div class="decided"><dt>What I decided</dt><dd>Generate every report, so all 39 follow the same rules.</dd></div></dl>
+    </section>
+    <section class="case">
+      <h3>One model, many reports</h3>
+      <dl class="chain"><div><dt>What showed up</dt><dd>Each audience needs its own report, not one of many pages.</dd></div><div class="decided"><dt>What I decided</dt><dd>39 focused reports on one shared model.</dd></div></dl>
+    </section>
+    <section class="case">
+      <h3>One pilot first</h3>
+      <dl class="chain"><div><dt>What showed up</dt><dd>The first report sets the pattern for all the others.</dd></div><div class="decided"><dt>What I decided</dt><dd>Build and sign off one report fully, then turn what I learned into standing rules.</dd></div></dl>
+    </section>
+    <section class="case">
+      <h3>Clicks that answer</h3>
+      <dl class="chain"><div><dt>What showed up</dt><dd>A reader expects a chart click to change the headline figures.</dd></div><div class="decided"><dt>What I decided</dt><dd>A click filters across the page.</dd></div><div><dt>What I put first</dt><dd>What the reader expects to happen.</dd></div></dl>
+    </section>
+    <section class="case">
+      <h3>Signed off means locked</h3>
+      <dl class="chain"><div><dt>What showed up</dt><dd>Approved work needs protecting.</dd></div><div class="decided"><dt>What I decided</dt><dd>A signed off report changes only when I ask.</dd></div></dl>
+    </section>
 
-    <h2 id="corrections">Where did I question or correct the AI?</h2>
-    <dl>{corrections.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}</dl>
-    <figure><img src="/assets/suite/finance.webp" width="1400" height="736" alt="Group income statement with variance to budget." loading="lazy" /><figcaption>Finance: income statement and variance to budget.</figcaption></figure>
+    <h2 id="corrections">How did I keep quality high?</h2>
+    <div class="lessons">
+      <div><h3>The look</h3><p>I set the bar for energy and professionalism, then picked from options.</p></div>
+      <div><h3>A key for every colour</h3><p>Every colour coded visual carries a visible key.</p></div>
+      <div><h3>Navigation</h3><p>Page navigation sits in the left panel, clearly separated from filters.</p></div>
+      <div><h3>Strong contrast</h3><p>Columns and lines in one chart use clearly different colours.</p></div>
+      <div><h3>Real numbers only</h3><p>I check every number in the wording against the real files.</p></div>
+    </div>
+
+    <h2 id="skills">How did my two skills start it?</h2>
+    <ol class="flow">
+      <li><strong>Demo Dataset Creator</strong><span>Made the fictional data across sales, leasing, finance, projects, marketing and compliance.</span></li>
+      <li><strong>Semantic Model Builder</strong><span>Turned it into one shared model with measures and descriptions.</span></li>
+      <li><strong>Then the reports</strong><span>Built one at a time on that model, up to 917 measures.</span></li>
+    </ol>
+    <p><a href="/work/skills/">How the two skills work</a>.</p>
 
     <h2 id="outcomes">What came out of it?</h2>
-    <p>39 reports and 141 pages, built, signed off and locked, with videos, guides, a code map and two published articles.</p>
-    <p>If I started again, I would put the project under version control on day one.</p>
+    <p>39 reports and 141 pages, signed off and locked, with videos, guides, a code map and two published articles.</p>
   </article>
 
   <Onward href="/work/report-suite/product-management/" label="Next: how I managed it" pills={[['/work/report-suite/', 'Report suite'], ['/contact/', 'Contact']]} />
