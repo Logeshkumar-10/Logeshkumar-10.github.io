@@ -3,62 +3,42 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Onward from '../components/Onward.astro';
 
+// Titles are listed separately so the promotion is visible; the work below covers both.
 const roles = [
   {
-    title: 'Business Intelligence Engineer and Developer', org: 'Lumel Technologies, Chennai', when: 'August 2023 to present (Engineer from January 2025)',
+    org: 'Lumel Technologies, Chennai',
+    titles: [['Business Intelligence Engineer', 'January 2025 to present'], ['Business Intelligence Developer', 'August 2023 to December 2024']],
     intro: 'Products: Inforiver, which adds visuals to Power BI, and Fabric Plan, Lumel\u2019s planning product on Microsoft Fabric.',
     groups: [
-      ['Analytics and Fabric', [
-        'Built internal sales reporting from several systems with Fabric pipelines and data cleaning. It still runs, and Sales Operations and Marketing use it as their source of truth for business and revenue.',
-        'Cut manual reporting by about 70%.',
-      ]],
-      ['Product', [
-        'Gave 300+ documented product inputs, tested user stories and found gaps.',
-        'Sanity test new products and initiatives, and show them first to customers.',
-        'Rebuilt the older demo reports and built the demo library across 10+ industries.',
-      ]],
-      ['Customers', [
-        '50+ demos and proofs of concept as technical presenter.',
-        'Technical point of contact for a large US customer moving from Cognos to Power BI: reproduce issues, find root causes and work with development and QA until fixed.',
-        'Manage requirements, testing and delivery for proofs of concept.',
-      ]],
-      ['Enablement and content', [
-        'Point of contact for product questions, weekly training for support and other teams, and knowledge transfer to colleagues.',
-        'Organised 6 webinars and sat on the panel for all of them, and was a panelist on 5 more.',
-        'Made 10 product videos (script, recording, editing) and edited 15 for colleagues, out of 35 from the team.',
-        'Ran marketing campaigns and wrote posts. Runner-up in the FP20 Analytics Challenge for Lumel.',
-      ]],
-      ['AI and automation', [
-        'Built two Claude skills, a demo data creator and a Power BI model builder, for modelling work that took about a week per report.',
-        'Built skills for blogs, social posts and internal updates in the company style.',
-        'Built n8n flows with free models that find lead details from a company domain, used with the SMB team.',
-        'Used an Obsidian project map to build a network view that the product team reused to find gaps.',
-      ]],
+      ['Analytics and Fabric', ['Built sales reporting from several systems with Microsoft Fabric pipelines and data cleaning.', 'Technical contact for a large US customer moving from Cognos to Power BI: root causes, then fixes with development and QA.']],
+      ['Product and customers', ['300+ documented product inputs, user story testing and sanity testing of new products.', '50+ demos and proofs of concept, with requirements, testing and delivery.', 'Built the demo library across 10+ industries.']],
+      ['AI and automation', ['Two Claude skills, a demo data creator and a Power BI model builder, for modelling work that took about a week per report.', 'n8n flows that find lead details from a company domain, used with the SMB team.', 'A network view from an Obsidian project map, reused by the product team to find gaps.']],
+      ['Enablement', ['Weekly training for support and other teams, and point of contact for product questions.', '6 webinars organised, and panelist on 11.', '10 product videos made and 15 edited, plus marketing campaigns.']],
     ],
   },
   {
-    title: 'Project Engineer and internship trainee', org: 'Alpha Ori Technologies, Chennai', when: 'March 2023 to July 2023',
+    org: 'Alpha Ori Technologies, Chennai',
+    titles: [['Project Engineer and internship trainee', 'March 2023 to July 2023']],
     intro: 'Where marine and mechanical engineering meet.',
-    groups: [
-      ['IoT data from ships', [
-        'Organised sensor data and created alerts with formulas and rules for vessel owners and trackers.',
-        'Improved processes and cleared a backlog of pending work.',
-      ]],
-    ],
+    groups: [['IoT data from ships', ['Created alerts from ship sensor data for vessel owners and trackers.', 'Improved processes and cleared a backlog of pending work.']]],
   },
+];
+const results = [
+  ['~70%', 'less manual reporting, and my reporting is still the source of truth for Sales Operations and Marketing.'],
+  ['50+', 'customer demos and proofs of concept as technical presenter.'],
+  ['300+', 'documented product inputs, from user story testing to gaps found.'],
+  ['2', 'Microsoft Fabric certifications: DP-600 and DP-700.'],
 ];
 const skills = [
   ['AI and automation', 'Claude skills, Claude Code, prompt engineering, code generation, n8n workflows'],
   ['BI and planning', 'Power BI, Microsoft Fabric, Fabric Plan, Inforiver Suite, Tableau, Looker Studio'],
   ['Languages and query', 'DAX, SQL, M (Power Query), MDX, Python'],
-  ['Data engineering', 'Data modelling, ETL pipelines, dataflows, SQL Server, Tabular Editor'],
+  ['Data engineering', 'Data modelling, ETL pipelines, dataflows, SQL Server, Tabular Editor, GitHub'],
   ['Pre-sales and consulting', 'Customer demos, proofs of concept, solution design, requirements, migration'],
-  ['Tools', 'GitHub, Excel, Microsoft Teams'],
 ];
 const certs = [
   ['DP-600', 'Fabric Analytics Engineer Associate. Issued May 2024, expires May 2027.', 'https://learn.microsoft.com/api/credentials/share/en-us/LogeshkumarSivakumar-1615/AF15AA7B1FAFA8C3?sharingId=A4EDB148F9409CAA'],
   ['DP-700', 'Fabric Data Engineer Associate. Issued August 2025, expires August 2027.', 'https://learn.microsoft.com/api/credentials/share/en-us/LogeshkumarSivakumar-1615/11744A8FF7A57819?sharingId=A4EDB148F9409CAA'],
-  ['SQL (Basic)', 'HackerRank, November 2021.', 'https://www.hackerrank.com/elogu2001'],
 ];
 const awards = [
   ['Awards at Lumel', ['Being Awesome, August 2025', 'Above and Beyond, December 2024', 'High Five, May 2024']],
@@ -68,25 +48,22 @@ const awards = [
 ---
 
 <Base title="About Logeshkumar Sivakumar: experience and skills" description="Experience, skills, Microsoft Fabric certifications, awards and education of Logeshkumar Sivakumar.">
-  <PageHead title="About" answer="I am a mechanical engineer who taught myself data, and now enjoy putting new technology to work.">
+  <PageHead title="About" answer="Business Intelligence Engineer at Lumel, with more than three years in data. I build Power BI and Microsoft Fabric solutions, support enterprise customers and use AI to speed up delivery.">
     <nav class="jump" slot="after" aria-label="On this page">
-      {[['experience', 'Experience'], ['skills', 'Skills'], ['certifications', 'Certifications'], ['awards', 'Awards and education']].map(([id, name]) => <a class="btn ghost" href={`#${id}`}>{name}</a>)}
+      {[['experience', 'Experience'], ['skills', 'Skills'], ['certifications', 'Certifications'], ['awards', 'Awards and education'], ['story', 'My story']].map(([id, name]) => <a class="btn ghost" href={`#${id}`}>{name}</a>)}
     </nav>
   </PageHead>
-  <section class="wrap reading">
-    <p>I studied mechanical engineering. COVID kept us away from campus, and I missed the practical side of the course. I used that time to learn the non-coding side of IT.</p>
-    <p>I started with Excel, tracking CGPA, attendance and results for my department. Then came SQL, Tableau and Power BI, and many data challenges. All of it was before AI tools: blogs, YouTube, forums and a lot of trial and error. By the end of college I knew data was my field.</p>
-    <p>At Alpha Ori Technologies I worked where marine and mechanical engineering meet: sensor data from ships, turned into alerts for vessel owners.</p>
-    <p>At Lumel I grew from building reports to shaping products, supporting customers and training teams. I learned Microsoft Fabric from its preview, and when AI arrived I started building with it.</p>
-    <p>What I enjoy most is taking a new technology, understanding it properly and putting it to work in a product. I like to travel, which is how <a href="/work/roamtrail/">RoamTrail</a> began.</p>
+  <section class="wrap section" id="results">
+    <h2>Results</h2>
+    <ul class="results">{results.map(([n, what]) => <li><strong>{n}</strong><span>{what}</span></li>)}</ul>
   </section>
   <section class="wrap section" id="experience">
     <h2>Experience</h2>
     <div class="stack">
       {roles.map((r) => (
         <article class="box">
-          <h3>{r.title}</h3>
-          <p class="meta">{r.org}. {r.when}.</p>
+          <h3>{r.org}</h3>
+          <ul class="titles">{r.titles.map(([title, when]) => <li><strong>{title}</strong><span>{when}</span></li>)}</ul>
           <p>{r.intro}</p>
           <div class="themes">
             {r.groups.map(([name, points]) => (<div><h4>{name}</h4><ul>{(points as string[]).map((p) => <li>{p}</li>)}</ul></div>))}
@@ -103,13 +80,21 @@ const awards = [
     <h2>Certifications</h2>
     <ul class="cards">
       {certs.map(([code, text, href]) => (
-        <li><h3>{code}</h3><p>{text}</p><a class="more" href={href}>{code === 'SQL (Basic)' ? 'View profile' : 'Verify credential'}</a></li>
+        <li><h3>{code}</h3><p>{text}</p><a class="more" href={href}>Verify credential</a></li>
       ))}
     </ul>
   </section>
   <section class="wrap section" id="awards">
     <h2>Awards and education</h2>
     <ul class="info">{awards.map(([name, list]) => <li><h3>{name}</h3><ul>{(list as string[]).map((x) => <li class="plain">{x}</li>)}</ul></li>)}</ul>
+  </section>
+  <section class="wrap section" id="story">
+    <h2>My story</h2>
+    <div class="story-text">
+      <p>I studied mechanical engineering. When COVID kept us away from campus, I used the time to learn data: Excel for my department, then SQL, Tableau and Power BI, and many data challenges. It was all before AI tools, through blogs, videos, forums and a lot of practice.</p>
+      <p>At Alpha Ori, marine engineering met data. At Lumel I grew from building reports to shaping products, supporting customers and training teams, learned Microsoft Fabric from its preview and started building with AI.</p>
+      <p>What I enjoy most is taking a new technology, understanding it properly and putting it to work in a product. I like to travel, which is how <a href="/work/roamtrail/">RoamTrail</a> began.</p>
+    </div>
   </section>
   <Onward href="/contact/" label="Contact me" pills={[['/work/', 'Projects'], ['/writing/', 'Articles']]} />
 </Base>

@@ -616,3 +616,14 @@ main li > p:has(+ a.more):has(+ a), main li > p:has(+ .btn):has(+ a) { margin-bo
 main li > p:not(.date):has(+ a.more) { margin-bottom: 1rem; }
 main :is(section, article) > h2 + [class]:not(p) { margin-top: 0; }
 main section.wrap > h2 + p, main section.wrap > h2 + p.lead { margin-top: 0; }
+/* About: results first, titles as a short ladder, story last. */
+.results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+.results li { padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); line-height: 1.55; }
+.results strong { display: block; margin-bottom: 0.5rem; font: 700 2rem/1.2 var(--head); color: var(--link); }
+.titles { list-style: none; padding: 0; margin: 0.75rem 0 1rem; }
+.titles li { display: flex; flex-wrap: wrap; gap: 0 0.75rem; margin: 0.25rem 0; }
+.titles span { color: var(--text-2); }
+.story-text { max-width: 66ch; }
+.story-text p { margin: 0 0 1rem; }
+@media (max-width: 900px) { .results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 500px) { .results { grid-template-columns: minmax(0, 1fr); } }
