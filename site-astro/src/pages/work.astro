@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Projects from '../components/Projects.astro';
-import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 import Onward from '../components/Onward.astro';
 import earlier from '../content/earlier.json';
@@ -54,11 +53,20 @@ const thumb = (href: string) => `/assets/thumbs/${href.split('/').filter(Boolean
 ---
 
 <Base title="Work and projects by Logeshkumar Sivakumar" description="RoamTrail, a free Android travel tracker, an AI-built Power BI report suite, Claude skills, an n8n workflow and earlier dashboards by Logeshkumar Sivakumar.">
-  <PageHead title="Work" answer="What I built, what my part was and what came out of it.">
-    <nav class="jump" slot="after" aria-label="On this page">
-      {[['projects', 'Lead projects'], ['ai', 'Other AI builds'], ['before-ai', 'Before AI'], ['college', 'College']].map(([id, name]) => <a class="btn ghost" href={`#${id}`}>{name}</a>)}
-    </nav>
-  </PageHead>
+  <section class="panel workhead">
+    <div>
+      <h1>Work</h1>
+      <p class="lead">What I built, what my part was and what came out of it.</p>
+      <nav aria-label="On this page">
+        <ul>
+          {[['projects', '3', 'Lead projects'], ['ai', String(builds.length), 'Other AI builds'], ['before-ai', String(preAi.length), 'Power BI before AI'], ['college', String(college.length), 'College projects']].map(([id, n, name]) => <li><a href={`#${id}`}><strong>{n}</strong>{name}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+    <div class="stack-art" aria-hidden="true">
+      {['/assets/roamtrail/fog-poster.webp', '/assets/cover-report-suite.jpg', '/assets/thumbs/ipl.jpg'].map((src) => <img src={src} width="640" height="360" alt="" />)}
+    </div>
+  </section>
 
   <section class="wrap" id="projects">
     <h2>Three lead projects</h2>

@@ -374,8 +374,6 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
 .trio > li > p { margin: 0 0 1rem; }
 .trio > li > .claim { margin-bottom: 0.25rem; }
 .trio .open { align-self: end; text-align: center; justify-content: center; }
-.trio ul { display: flex; flex-wrap: wrap; gap: 0 1rem; list-style: none; padding: 0.75rem 0 0; margin: 1rem 0 0; border-top: 1px solid var(--line); font-size: 0.9375rem; }
-.trio ul a { display: inline-block; padding-block: 0.5rem; color: var(--link); }
 .flow.when-list, .timeline { list-style: none; padding: 0; margin: 2rem 0; max-width: 56rem; }
 .timeline > li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); }
 .timeline .year { margin: 0; padding-right: 1rem; font: 700 1.25rem/1.4 var(--body); color: var(--link); }
@@ -444,14 +442,27 @@ h3 { line-height: 1.25; }
 .shots .more::before, .info li > a.more::before, .trio .open::before { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius); }
 .trio > li:focus-within, .shots li:focus-within, .info li:has(> a.more):focus-within { border-color: var(--link); }
 .trio .open:active { transform: none; }
-/* Part links: three equal row buttons under the main one. */
-.trio ul { display: grid; gap: 0.5rem; padding-top: 1rem; }
-.trio ul a { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0.4rem 1.1rem; border-radius: 999px; background: var(--sky); color: var(--text); font-weight: 500; text-decoration: none; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
-.trio ul a::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 1.75px 1.75px 0 0; transform: rotate(45deg); }
 @media (hover: hover) and (pointer: fine) {
   .trio > li:hover, .shots li:hover, .info li:has(> a.more):hover { transform: translateY(-3px); border-color: var(--link); }
-  .btn:hover, .trio ul a:hover { transform: translateY(-2px); }
+  .btn:hover { transform: translateY(-2px); }
   .trio .open:hover { transform: none; }
-  .trio ul a:hover { background: color-mix(in srgb, var(--sky) 80%, var(--link)); }
 }
-@media (prefers-reduced-motion: reduce) { .trio > li, .shots li, .info li, .trio ul a, .btn:hover { transition: none !important; transform: none !important; } }
+@media (prefers-reduced-motion: reduce) { .trio > li, .shots li, .info li, .btn:hover { transition: none !important; transform: none !important; } }
+.trio > li > .inside { font-size: 0.9375rem; color: var(--link); }
+/* Nothing that leads nowhere reacts to the pointer. */
+.cards li:not(:has(a)):hover, .tile:not(:has(a)):hover, .shots li:not(:has(a)):hover { transform: none; border-color: var(--line); }
+.cards.four .btn::before { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+.cards.four .btn:hover { transform: none; }
+.workhead { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem; align-items: center; margin-top: 0.75rem; margin-bottom: 3rem; padding: clamp(2rem, 4vw, 3rem) max(1.25rem, calc((100% - 1160px) / 2 - 0.75rem)); overflow: hidden; }
+.workhead h1 { color: var(--on-ink); }
+.workhead .lead { margin-top: 1rem; }
+.workhead ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; list-style: none; padding: 0; margin: 2rem 0 0; }
+.workhead a { display: block; height: 100%; padding: 0.9rem 1rem; border-radius: var(--radius-s); background: var(--veil); box-shadow: inset 0 0 0 1px var(--veil-edge); color: var(--on-ink); text-decoration: none; font-size: 0.9375rem; line-height: 1.35; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.workhead strong { display: block; font: 700 1.75rem/1.2 var(--head); color: var(--sun); }
+@media (hover: hover) and (pointer: fine) { .workhead a:hover { transform: translateY(-2px); background: var(--veil-2); } }
+.stack-art { display: grid; justify-items: center; padding-block: 3.5rem; }
+.stack-art img { grid-area: 1 / 1; width: 72%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-s); box-shadow: 0 24px 40px -20px var(--shade); }
+.stack-art img:nth-child(1) { transform: translate(-12%, -30%) rotate(-5deg); }
+.stack-art img:nth-child(3) { transform: translate(12%, 30%) rotate(5deg); }
+@media (max-width: 900px) { .workhead { grid-template-columns: minmax(0, 1fr); } .stack-art { display: none; } .workhead ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .workhead a { transition: none; transform: none !important; } }

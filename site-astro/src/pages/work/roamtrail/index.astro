@@ -1,4 +1,5 @@
 ---
+import Series from '../../../components/Series.astro';
 import Base from '../../../layouts/Base.astro';
 import Videos from '../../../components/Videos.astro';
 import Onward from '../../../components/Onward.astro';
@@ -41,6 +42,8 @@ const parts = [
       <source src="/assets/roamtrail/fog-web.mp4" type="video/mp4" />
     </video>
   </section>
+
+  <Series />
 
   <section class="wrap">
     <ul class="delivered">{delivered.map(([n, what]) => <li><strong>{n}</strong> {what}</li>)}</ul>

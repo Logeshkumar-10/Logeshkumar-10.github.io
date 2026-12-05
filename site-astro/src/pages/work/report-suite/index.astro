@@ -1,4 +1,5 @@
 ---
+import Series from '../../../components/Series.astro';
 import Base from '../../../layouts/Base.astro';
 import Onward from '../../../components/Onward.astro';
 const delivered = [['39', 'reports'], ['141', 'pages'], ['917', 'measures'], ['1', 'shared model']];
@@ -24,6 +25,8 @@ const parts = [
     </div>
     <video controls preload="none" playsinline poster="/assets/cover-report-suite.jpg" width="1280" height="720" aria-label="98 second developer view of the report suite"><source src="/assets/video/dubai-developer-view.mp4" type="video/mp4" /></video>
   </section>
+
+  <Series />
 
   <section class="wrap">
     <ul class="delivered">{delivered.map(([n, what]) => <li><strong>{n}</strong> {what}</li>)}</ul>
