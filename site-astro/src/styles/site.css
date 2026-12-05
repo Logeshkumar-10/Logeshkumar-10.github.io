@@ -431,12 +431,11 @@ h3 { line-height: 1.25; }
 /* One solid button colour, the navy of the header panels. */
 @media (hover: hover) and (pointer: fine) { .btn:not(.sun, .ghost):hover { background: color-mix(in srgb, var(--primary) 82%, #000); } }
 .cards .count { margin: 0 0 0.25rem; font-weight: 600; color: var(--link); }
-.cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.cards.four li { display: flex; flex-direction: column; }
-.cards.four .btn { margin-top: auto; align-self: stretch; }
+.cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards.three li { display: flex; flex-direction: column; }
+.cards.three .btn { margin-top: auto; align-self: stretch; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 1000px) { .cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .cards.four { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 800px) { .cards.three { grid-template-columns: minmax(0, 1fr); } }
 /* One hover rule: every clickable card and button lifts the same way. */
 .trio > li, .shots li, .info li:has(> a.more) { position: relative; transition: transform 220ms var(--ease-out), border-color 200ms ease; }
 .shots .more::before, .info li > a.more::before, .trio .open::before { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius); }
@@ -451,8 +450,8 @@ h3 { line-height: 1.25; }
 .trio > li > .inside { font-size: 0.875rem; color: var(--link); }
 /* Nothing that leads nowhere reacts to the pointer. */
 .cards li:not(:has(a)):hover, .tile:not(:has(a)):hover, .shots li:not(:has(a)):hover { transform: none; border-color: var(--line); }
-.cards.four .btn::before { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
-.cards.four .btn:hover { transform: none; }
+.cards.three .btn::before { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+.cards.three .btn:hover { transform: none; }
 .workhead { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem; align-items: center; margin-top: 0.75rem; margin-bottom: 3rem; padding: clamp(2rem, 4vw, 3rem) max(1.25rem, calc((100% - 1160px) / 2 - 0.75rem)); overflow: hidden; }
 .workhead h1 { color: var(--on-ink); }
 .workhead .lead { margin-top: 1rem; }
@@ -690,10 +689,9 @@ main p, main li, main dd { text-wrap: pretty; }
   main .stack h3.company { font-size: 1.25rem; }
 }
 
-/* Contact: copy sits beside the address; profile links in one row */
+/* Contact: copy sits beside the address */
 .copy { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: 0.25rem; vertical-align: middle; background: none; border: 0; border-radius: 50%; color: inherit; cursor: pointer; }
 .copy[hidden] { display: none; }
 .copy:hover { background: var(--veil); }
-.links.plain { list-style: none; padding: 0; margin-top: 0.75rem; }
 .panel.pagehead:has(.address) { padding-bottom: 1rem; }
 .panel.pagehead:has(.address) .copied { margin: 0.5rem 0 0; }
