@@ -128,20 +128,26 @@
    {
     "date": "May 2023, Final-year project",
     "title": "LiDAR point cloud classification for autonomous driving",
-    "text": "A PointNet-style deep learning network in MATLAB that classifies 3D LiDAR scans of cars, pedestrians, signs and trees. It reached 82.8% accuracy on the test set. Finalist at TECHgium 6th Edition, L&T Technology Services.",
-    "href": ""
+    "text": "A deep learning network in MATLAB that classifies 3D LiDAR scans of cars, pedestrians, signs and trees.",
+    "href": "",
+    "thumb": "lidar",
+    "result": "82.8% test accuracy. TECHgium finalist."
    },
    {
     "date": "Nov 2022, Pre-final-year project",
     "title": "Crude oil price forecasting with machine learning",
-    "text": "Nine regression models compared on 745 days of market data, scored on RMSE, MAE and R². Finalist at TechThon, VisionTech Fest 2022 (Visionet Systems), with the Spirit of Innovation Certificate.",
-    "href": ""
+    "text": "Nine regression models compared on 745 days of market data.",
+    "href": "",
+    "thumb": "crude",
+    "result": "TechThon finalist."
    },
    {
     "date": "Nov 2022, Pre-final-year project",
     "title": "Predicting the strength of recycled aggregate concrete",
-    "text": "Machine learning models that predict the compressive and flexural strength of concrete made from demolition waste, so fewer mixes need to be cast and broken in the lab. Data was cleaned with Excel Power Query.",
-    "href": ""
+    "text": "Models that predict the strength of concrete made from demolition waste.",
+    "href": "",
+    "thumb": "concrete",
+    "result": "Fewer test mixes to cast and break."
    }
   ]
  }
