@@ -5,37 +5,51 @@ import Onward from '../components/Onward.astro';
 
 const roles = [
   {
-    title: 'Business Intelligence Engineer', org: 'Lumel Technologies, Chennai', when: 'January 2025 to present',
-    points: [
-      'Built Claude automations that generate demo datasets and Power BI semantic models, which shortened proof of concept delivery and model setup.',
-      'Designed and deployed a sales performance report in Microsoft Fabric with scheduled exports, cutting manual reporting by about 70% for Sales and Marketing.',
-      'Delivered more than 50 product demos and proofs of concept as sole technical presenter.',
-      'Technical point of contact on a customer migration from Cognos to Power BI.',
-      'Contributed more than 300 documented product inputs across Inforiver Matrix, Analytics+, Super Filter, Scheduler and Fabric Plan.',
-      'Worked with Sales, Marketing, QA, Customer Success and R&D, and trained internal teams on Power BI, Fabric and Inforiver.',
-      'Co-ran 6 product webinars.',
-      'Produced more than 10 product videos and edited more than 10 for teammates.',
+    title: 'Business Intelligence Engineer and Developer', org: 'Lumel Technologies, Chennai', when: 'August 2023 to present (Engineer from January 2025)',
+    intro: 'Products: Inforiver, which adds visuals to Power BI, and Fabric Plan, Lumel\u2019s planning product on Microsoft Fabric.',
+    groups: [
+      ['Analytics and Fabric', [
+        'Built internal sales reporting from several systems with Fabric pipelines and data cleaning. It still runs, and Sales Operations and Marketing use it as their source of truth for business and revenue.',
+        'Cut manual reporting by about 70%.',
+      ]],
+      ['Product', [
+        'Gave 300+ documented product inputs, tested user stories and found gaps.',
+        'Sanity test new products and initiatives, and show them first to customers.',
+        'Rebuilt the older demo reports and built the demo library across 10+ industries.',
+      ]],
+      ['Customers', [
+        '50+ demos and proofs of concept as technical presenter.',
+        'Technical point of contact for a large US customer moving from Cognos to Power BI: reproduce issues, find root causes and work with development and QA until fixed.',
+        'Manage requirements, testing and delivery for proofs of concept.',
+      ]],
+      ['Enablement and content', [
+        'Point of contact for product questions, weekly training for support and other teams, and knowledge transfer to colleagues.',
+        'Organised 6 webinars and sat on the panel for all of them, and was a panelist on 5 more.',
+        'Made 10 product videos (script, recording, editing) and edited 15 for colleagues, out of 35 from the team.',
+        'Ran marketing campaigns and wrote posts. Runner-up in the FP20 Analytics Challenge for Lumel.',
+      ]],
+      ['AI and automation', [
+        'Built two Claude skills, a demo data creator and a Power BI model builder, for modelling work that took about a week per report.',
+        'Built skills for blogs, social posts and internal updates in the company style.',
+        'Built n8n flows with free models that find lead details from a company domain, used with the SMB team.',
+        'Used an Obsidian project map to build a network view that the product team reused to find gaps.',
+      ]],
     ],
   },
   {
-    title: 'Business Intelligence Developer', org: 'Lumel Technologies, Chennai', when: 'August 2023 to December 2024',
-    points: [
-      'Built and configured large Power BI and Fabric datasets for product validation and performance testing.',
-      'Created customer facing reports with Inforiver components and gave technical guidance to QA, Support and Marketing.',
-      'Maintained internal reports for several business functions.',
-    ],
-  },
-  {
-    title: 'Project Engineer (contract) and internship trainee', org: 'Alpha Ori Technologies, Chennai', when: 'March 2023 to July 2023',
-    points: [
-      'Gathered and visualised IoT sensor data in Excel and Looker Studio for operational monitoring.',
-      'Set up rule based alerts and kept data quality high through careful preparation.',
+    title: 'Project Engineer and internship trainee', org: 'Alpha Ori Technologies, Chennai', when: 'March 2023 to July 2023',
+    intro: 'Where marine and mechanical engineering meet.',
+    groups: [
+      ['IoT data from ships', [
+        'Organised sensor data and created alerts with formulas and rules for vessel owners and trackers.',
+        'Improved processes and cleared a backlog of pending work.',
+      ]],
     ],
   },
 ];
 const skills = [
   ['AI and automation', 'Claude skills, Claude Code, prompt engineering, code generation, n8n workflows'],
-  ['BI platforms', 'Power BI, Microsoft Fabric, Inforiver Suite, Tableau, Looker Studio'],
+  ['BI and planning', 'Power BI, Microsoft Fabric, Fabric Plan, Inforiver Suite, Tableau, Looker Studio'],
   ['Languages and query', 'DAX, SQL, M (Power Query), MDX, Python'],
   ['Data engineering', 'Data modelling, ETL pipelines, dataflows, SQL Server, Tabular Editor'],
   ['Pre-sales and consulting', 'Customer demos, proofs of concept, solution design, requirements, migration'],
@@ -54,24 +68,38 @@ const awards = [
 ---
 
 <Base title="About Logeshkumar Sivakumar: experience and skills" description="Experience, skills, Microsoft Fabric certifications, awards and education of Logeshkumar Sivakumar.">
-  <PageHead title="About" answer="Business Intelligence Engineer with experience in analytics, automation, customer demos and training." />
-  <section class="wrap">
+  <PageHead title="About" answer="I am a mechanical engineer who taught myself data, and now enjoy putting new technology to work.">
+    <nav class="jump" slot="after" aria-label="On this page">
+      {[['experience', 'Experience'], ['skills', 'Skills'], ['certifications', 'Certifications'], ['awards', 'Awards and education']].map(([id, name]) => <a class="btn ghost" href={`#${id}`}>{name}</a>)}
+    </nav>
+  </PageHead>
+  <section class="wrap reading">
+    <p>I studied mechanical engineering. COVID kept us away from campus, and I missed the practical side of the course. I used that time to learn the non-coding side of IT.</p>
+    <p>I started with Excel, tracking CGPA, attendance and results for my department. Then came SQL, Tableau and Power BI, and many data challenges. All of it was before AI tools: blogs, YouTube, forums and a lot of trial and error. By the end of college I knew data was my field.</p>
+    <p>At Alpha Ori Technologies I worked where marine and mechanical engineering meet: sensor data from ships, turned into alerts for vessel owners.</p>
+    <p>At Lumel I grew from building reports to shaping products, supporting customers and training teams. I learned Microsoft Fabric from its preview, and when AI arrived I started building with it.</p>
+    <p>What I enjoy most is taking a new technology, understanding it properly and putting it to work in a product. I like to travel, which is how <a href="/work/roamtrail/">RoamTrail</a> began.</p>
+  </section>
+  <section class="wrap section" id="experience">
     <h2>Experience</h2>
     <div class="stack">
       {roles.map((r) => (
         <article class="box">
           <h3>{r.title}</h3>
           <p class="meta">{r.org}. {r.when}.</p>
-          <ul>{r.points.map((p) => <li>{p}</li>)}</ul>
+          <p>{r.intro}</p>
+          <div class="themes">
+            {r.groups.map(([name, points]) => (<div><h4>{name}</h4><ul>{(points as string[]).map((p) => <li>{p}</li>)}</ul></div>))}
+          </div>
         </article>
       ))}
     </div>
   </section>
-  <section class="wrap section">
+  <section class="wrap section" id="skills">
     <h2>Skills</h2>
     <ul class="info">{skills.map(([name, list]) => <li><h3>{name}</h3><p>{list}</p></li>)}</ul>
   </section>
-  <section class="wrap section">
+  <section class="wrap section" id="certifications">
     <h2>Certifications</h2>
     <ul class="cards">
       {certs.map(([code, text, href]) => (
@@ -79,7 +107,7 @@ const awards = [
       ))}
     </ul>
   </section>
-  <section class="wrap section">
+  <section class="wrap section" id="awards">
     <h2>Awards and education</h2>
     <ul class="info">{awards.map(([name, list]) => <li><h3>{name}</h3><ul>{(list as string[]).map((x) => <li class="plain">{x}</li>)}</ul></li>)}</ul>
   </section>

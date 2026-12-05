@@ -1,53 +1,49 @@
 ---
 import Base from '../layouts/Base.astro';
 import Email from '../components/Email.astro';
+import Projects from '../components/Projects.astro';
+import articles from '../content/articles.json';
 import { site } from '../data/site';
 
-const work = [
-  { id: 'dataset', title: 'Demo Dataset Creator', text: 'A Claude skill that turns a one line brief into a realistic, reconciled dataset, delivered as one Python script with data files and guides.', img: 'cover-dataset.jpg', alt: 'Demo Dataset Creator: a short brief becomes a reconciled dataset.' },
-  { id: 'model', title: 'Semantic Model Builder', text: 'A Claude skill that turns a dataset or an existing Power BI file into a documented semantic model.', img: 'cover-model.jpg', alt: 'Semantic Model Builder: a dataset goes in and a documented model comes out.' },
-  { id: 'leads', title: 'Lead enrichment automation', text: 'A workflow that takes a list of company domains and returns ready to use business account data.', img: 'cover-n8n.jpg', alt: 'Diagram of the workflow that turns company domains into business data.' },
+const strengths = [
+  ['Analytics and planning', 'Power BI, DAX, SQL, Microsoft Fabric and Fabric Plan.', '/about/#experience', 'See my experience'],
+  ['AI and automation', 'Claude skills and n8n workflows that teams actually use.', '/work/#ai', 'See the AI builds'],
+  ['Product thinking', 'Requirements, testing, root cause and 300+ product inputs.', '/work/roamtrail/case-study/', 'See how I run a product'],
+  ['Customers and enablement', 'Demos, proofs of concept, migration, training and webinars.', '/about/#experience', 'See what I delivered'],
 ];
-const company = [
-  ['Product demonstrations', 'Sole technical presenter on more than 50 product demos and proofs of concept, with live walkthroughs and questions.'],
-  ['Microsoft Fabric sales reporting', 'Designed and deployed a sales performance report in Microsoft Fabric. It cut manual reporting by about 70% for Sales and Marketing.'],
-  ['AI automation', 'Built Claude automations that generate demo datasets and semantic models, which shortened setup for demos.'],
-  ['Cognos to Power BI migration', 'Technical point of contact on a customer migration from Cognos to Power BI.'],
-  ['Product feedback', 'More than 300 documented product inputs for the Inforiver suite and Fabric Plan.'],
-  ['Enablement and content', 'Trained internal teams, co-ran 6 product webinars and produced more than 10 product videos.'],
+const journey = [
+  ['2026', 'Claude skills, a Fabric article series and RoamTrail, my own app'],
+  ['2025', 'Business Intelligence Engineer at Lumel, and DP-700'],
+  ['2024', 'DP-600, and runner-up in the FP20 Analytics Challenge'],
+  ['2023', 'IPL report by hand, ship sensor data at Alpha Ori, then Lumel'],
+  ['2021 to 2022', 'Taught myself Excel, SQL, Tableau and Power BI'],
+  ['2019', 'Started mechanical engineering'],
 ];
-const dashboards = [
-  { date: 'Mar 2023', title: 'IPL player and team stats', text: 'Player and team performance across IPL seasons, modelled from several sources.', href: '/work/ipl/' },
-  { date: 'Feb 2023', title: 'Bangladesh property finder', text: 'Property search with price trends, location filters and listing figures.', href: '/work/dashboards/bangladesh-property/' },
-  { date: 'Oct 2022', title: 'FIFA World Cup stats', text: 'World Cup history, from group stage to final, with top scorers and hosts.', href: '/work/dashboards/fifa-world-cup/' },
-];
-const steps = [
-  ['Brief', 'I write down the audience, the rules and what done looks like before I start.'],
-  ['Build', 'If I do a task more than twice, I turn it into a Claude skill or a script.'],
-  ['Verify', 'Automated checks and reconciliations run on each result before I review it.'],
-  ['Sign off', 'I judge whether it answers the real question. Then I sign it off.'],
-];
+const fabric = articles.find((a) => a.slug.startsWith('fabric-foundations'))!;
 const posts = [
-  { href: '/writing/an-al-assisted-workflow-for-real-business-reporting-beyond/', title: 'An AI assisted workflow for business reporting', img: 'post-workflow.jpg' },
-  { href: '/writing/enterprise-power-bi-demo-automation-with-claude-dataset/', title: 'Demo automation with Claude', img: 'post-demo.jpg' },
+  { href: `/writing/${fabric.slug}/`, title: fabric.title, img: fabric.cover },
+  { href: '/writing/an-al-assisted-workflow-for-real-business-reporting-beyond/', title: 'An AI assisted workflow for business reporting', img: '/assets/post-workflow.jpg' },
+  { href: '/writing/enterprise-power-bi-demo-automation-with-claude-dataset/', title: 'Demo automation with Claude', img: '/assets/post-demo.jpg' },
 ];
 ---
 
-<Base title="Logeshkumar Sivakumar: analytics, automation and enablement" description="Business Intelligence Engineer working across Power BI, Microsoft Fabric, Claude automation, customer demos, migrations and training.">
+<Base title="Logeshkumar Sivakumar: new technology turned into things people use" description="Mechanical engineer turned BI and AI engineer: Power BI, Microsoft Fabric, enterprise planning, AI-assisted building and customer delivery.">
   <section class="panel hero">
     <div class="intro">
       <div>
-        <h1>Logeshkumar Sivakumar</h1>
-        <p class="role">Analytics, automation and customer enablement</p>
-        <p class="lead">I am a Business Intelligence Engineer who builds reports and data models in Power BI and Fabric, automates work with Claude, presents demos to customers, supports migrations and trains teams.</p>
+        <p class="role">Logeshkumar Sivakumar</p>
+        <h1>I take new technology and turn it into things people use.</h1>
+        <p class="now">BI Engineer at Lumel. Working in data since 2023.</p>
+        <p class="lead">Mechanical engineer turned BI and AI engineer. Power BI, Microsoft Fabric, enterprise planning, AI-assisted building and customer delivery.</p>
         <div class="actions">
-          <a class="btn sun" href="/work/roamtrail/">See RoamTrail, my app</a>
+          <a class="btn sun" href="#projects">See my work</a>
           <a class="btn ghost" href={site.cv} download>Download CV</a>
           <a class="btn ghost" href="/contact/">Contact me</a>
         </div>
         <ul class="proof">
-          <li><strong>39</strong> reports in my AI-built suite</li>
-          <li><strong>50+</strong> demos and proofs of concept</li>
+          <li><strong>50+</strong> customer demos</li>
+          <li><strong>39</strong> reports built with AI</li>
+          <li><strong>~70%</strong> less manual reporting</li>
           <li><strong>2</strong> Microsoft Fabric certifications</li>
         </ul>
       </div>
@@ -55,87 +51,24 @@ const posts = [
     </div>
   </section>
 
-  <section class="wrap section">
-    <h2>Featured work</h2>
-    <p class="lead">RoamTrail comes first: an app I own from the idea to the public release.</p>
-    <div class="bento">
-      <article class="tile wide lead-card app-lead">
-        <div>
-          <h3>RoamTrail, my Android app</h3>
-          <p>A free travel tracker that clears fog from your map as you go. I am its product owner and builder, working with AI assistance. Released with its own website, 28 guides, 16 articles and 21 videos.</p>
-          <a class="more" href="/work/roamtrail/">See the project and case study</a>
-        </div>
-        <div class="fan">
-          <img src="/assets/roamtrail/home-light.webp" width="1080" height="1350" alt="RoamTrail home screen with city coverage and totals." />
-          <img src="/assets/roamtrail/map-mint-breeze-light.webp" width="1080" height="1350" alt="RoamTrail map with cleared paths through fog." />
-          <img src="/assets/roamtrail/city-light.webp" width="1080" height="1350" alt="RoamTrail city coverage page." />
-        </div>
-      </article>
-      <article class="tile wide">
-        <div>
-          <h3>AI-built Power BI report suite</h3>
-          <p>39 Power BI reports and 141 pages on one shared model, for a fictional Dubai property group. Pages, visuals and themes are generated from code, and a rulebook checks every build.</p>
-          <a class="more" href="/work/report-suite/">See the project and case study</a>
-        </div>
-        <img src="/assets/cover-report-suite.jpg" width="1280" height="720" alt="Title screen of the report suite video, headed Reports as code." loading="lazy" />
-      </article>
-      {work.map((w) => (
-        <article class="tile">
-          <img src={`/assets/${w.img}`} width="1200" height="675" alt={w.alt} loading="lazy" />
-          <h3>{w.title}</h3>
-          <p>{w.text}</p>
-          <a class="more" href={`/work/#${w.id}`}>Read about it</a>
-        </article>
-      ))}
-    </div>
+  <section class="wrap section" id="projects">
+    <h2>Three projects that show how I work</h2>
+    <Projects />
   </section>
 
   <section class="wrap section">
-    <h2>Professional experience</h2>
-    <p class="lead">What I have done at Lumel Technologies, as a BI Developer from August 2023 and a BI Engineer from January 2025.</p>
+    <h2>What I can do for your team</h2>
     <ul class="info">
-      {company.map(([title, text]) => (<li><h3>{title}</h3><p>{text}</p></li>))}
+      {strengths.map(([title, text, href, link]) => (<li><h3>{title}</h3><p>{text}</p><a class="more" href={href}>{link}</a></li>))}
     </ul>
   </section>
 
   <section class="wrap section">
-    <h2>Power BI and Microsoft Fabric expertise</h2>
-    <p class="lead">I learned Power BI and Microsoft Fabric and built with them before the AI era. I learned from blogs, videos, a Udemy course and community forums.</p>
-    <ul class="flow facts">
-      <li><strong>Power BI</strong><span>Data models, DAX, Power Query and report design.</span></li>
-      <li><strong>Microsoft Fabric</strong><span>Dataflows, data pipelines and reporting.</span></li>
-      <li><strong>DP-600</strong><span>Fabric Analytics Engineer Associate, May 2024.</span></li>
-      <li><strong>DP-700</strong><span>Fabric Data Engineer Associate, August 2025.</span></li>
-    </ul>
-    <ul class="cards">
-      {dashboards.map((d) => (
-        <li>
-          <p class="date">{d.date}</p>
-          <h3>{d.title}</h3>
-          <p>{d.text}</p>
-          <a class="more" href={d.href}>{d.href === '/work/ipl/' ? 'Read the case study' : 'View the report'}</a>
-        </li>
-      ))}
-    </ul>
-    <p><a class="more" href="https://github.com/Logeshkumar-10/Power-BI-Dashboards">All dashboards and files on GitHub</a></p>
-  </section>
-
-  <section class="wrap section">
-    <h2>AI delivery approach</h2>
-    <ol class="flow">
-      {steps.map(([name, text]) => (<li><strong>{name}</strong><span>{text}</span></li>))}
+    <h2>How I got here</h2>
+    <ol class="timeline">
+      {journey.map(([year, what]) => (<li><p class="year">{year}</p><div><p>{what}</p></div></li>))}
     </ol>
-  </section>
-
-  <section class="wrap section">
-    <div class="about solo">
-      <div>
-        <h2>Profile</h2>
-        <p>I have worked at Lumel Technologies since August 2023. I build data models and reports in Power BI and Microsoft Fabric, and I present product demos to customers.</p>
-        <p>I am Microsoft certified in Fabric (DP-600 and DP-700). I am looking for a role in AI enabled BI or AI deployment, and I am open to relocating.</p>
-        <a class="more" href="/about/">Experience and skills</a>
-      </div>
-    </div>
+    <p class="after"><a class="btn open" href="/about/">Read the full story</a></p>
   </section>
 
   <section class="wrap section">
@@ -143,12 +76,13 @@ const posts = [
     <ul class="cards">
       {posts.map((p) => (
         <li>
-          <img src={`/assets/${p.img}`} width="1200" height="675" alt="" loading="lazy" />
+          <img src={p.img} width="1200" height="675" alt="" loading="lazy" />
           <h3>{p.title}</h3>
           <a class="more" href={p.href}>Read the article</a>
         </li>
       ))}
     </ul>
+    <p class="after"><a class="btn open" href="/writing/">See all articles</a></p>
   </section>
 
   <section class="band contact">

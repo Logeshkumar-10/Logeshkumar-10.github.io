@@ -4,18 +4,26 @@ import PageHead from '../../components/PageHead.astro';
 import Onward from '../../components/Onward.astro';
 import articles from '../../content/articles.json';
 
+const ai = ['enterprise-power-bi-demo-automation', 'an-al-assisted-workflow', 'a-ten-minute-measure-change'];
+const isAi = (slug: string) => ai.some((x) => slug.startsWith(x));
 const groups = [
-  ['Fabric Foundations series', articles.filter((a) => a.slug.startsWith('fabric-foundations'))],
-  ['More articles', articles.filter((a) => !a.slug.startsWith('fabric-foundations'))],
+  ['Fabric Foundations', 'A newsletter that builds Microsoft Fabric understanding one edition at a time.', articles.filter((a) => a.slug.startsWith('fabric-foundations'))],
+  ['AI in Practice', 'What AI changed in real reporting work, and where I stayed in charge.', articles.filter((a) => isAi(a.slug))],
+  ['Power BI and automation notes', 'Modelling, security, performance and automation.', articles.filter((a) => !a.slug.startsWith('fabric-foundations') && !isAi(a.slug))],
 ] as const;
 ---
 
 <Base title="Articles by Logeshkumar Sivakumar" description="Articles on Microsoft Fabric, Power BI, AI assisted reporting and automation.">
-  <PageHead title="Articles" answer="Notes on Microsoft Fabric, Power BI and putting AI to work." />
-  {groups.map(([name, list], n) => (
-    <section class:list={['wrap', { section: n > 0 }]}>
+  <PageHead title="Articles" answer="Notes on Microsoft Fabric, Power BI and putting AI to work.">
+    <nav class="jump" slot="after" aria-label="On this page">
+      {groups.map(([name, , list], n) => <a class="btn ghost" href={`#group-${n + 1}`}>{name} ({list.length})</a>)}
+    </nav>
+  </PageHead>
+  {groups.map(([name, about, list], n) => (
+    <section class:list={['wrap', { section: n > 0 }]} id={`group-${n + 1}`}>
       <h2>{name}</h2>
-      <ul class="cards">
+      <p class="lead">{about}</p>
+      <ul class="cards featured">
         {list.map((a) => (
           <li>
             {a.cover && <img src={a.cover} width="1200" height="675" alt="" loading="lazy" />}

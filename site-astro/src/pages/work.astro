@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Projects from '../components/Projects.astro';
 import PageHead from '../components/PageHead.astro';
 import Onward from '../components/Onward.astro';
 import earlier from '../content/earlier.json';
@@ -33,88 +34,90 @@ const builds = [
     result: 'Used across 3 product webinars.',
     link: null,
   },
+  {
+    id: 'obsidian', title: 'Report impact map in Obsidian', img: '',
+    does: 'A network map of which measures drive which visuals and reports.',
+    part: 'I built it for my report suite, then as a dataset for my product team.',
+    result: 'The product team reused it to find gaps.',
+    link: ['/writing/a-ten-minute-measure-change-a-day-of-checking-see-every/', 'Read the article'],
+  },
+];
+const pick = (name: string) => earlier.find((g) => g.name === name)!.items;
+const preAi = pick('Power BI dashboards');
+const college = [
+  ...pick('Where it started: B.E. Mechanical Engineering'),
+  { date: 'College', title: 'Department tools in Excel', text: 'A CGPA calculator, an attendance tracker and result analysis dashboards, learned from blogs and videos.', href: 'https://github.com/Logeshkumar-10/excel-projects' },
 ];
 ---
 
 <Base title="Work: AI builds by Logeshkumar Sivakumar" description="RoamTrail, a free Android travel tracker, an AI-built Power BI report suite, Claude skills, an n8n workflow and earlier dashboards by Logeshkumar Sivakumar.">
-  <PageHead title="Work" answer="What I built, what my part was and what came out of it." />
+  <PageHead title="Work" answer="What I built, what my part was and what came out of it.">
+    <nav class="jump" slot="after" aria-label="On this page">
+      {[['projects', 'Lead projects'], ['ai', 'Other AI builds'], ['before-ai', 'Before AI'], ['college', 'College']].map(([id, name]) => <a class="btn ghost" href={`#${id}`}>{name}</a>)}
+    </nav>
+  </PageHead>
 
-  <section class="wrap" id="roamtrail">
-    <article class="lead-box app-lead">
-      <div>
-        <h2>RoamTrail, my Android app</h2>
-        <p>A free travel tracker that clears fog from your map as you travel.</p>
-        <dl>
-          <dt>My part</dt><dd>Product owner and builder, with AI assistance.</dd>
-          <dt>Result</dt><dd>A public release with a website, 28 guides, 16 articles and 21 videos.</dd>
-        </dl>
-        <a class="more" href="/work/roamtrail/">See the project and case study</a>
-      </div>
-      <div class="fan">
-        <img src="/assets/roamtrail/home-light.webp" width="1080" height="1350" alt="RoamTrail home screen with city coverage and totals." />
-        <img src="/assets/roamtrail/map-mint-breeze-light.webp" width="1080" height="1350" alt="RoamTrail map with cleared paths through fog." />
-        <img src="/assets/roamtrail/city-light.webp" width="1080" height="1350" alt="RoamTrail city coverage page." />
-      </div>
-    </article>
+  <section class="wrap" id="projects">
+    <h2>Three lead projects</h2>
+    <Projects />
   </section>
 
-  <section class="wrap section" id="suite">
-    <article class="box build">
-      <div>
-        <h2>AI-built Power BI report suite</h2>
-        <p>39 reports and 141 pages on one shared semantic model, for a fictional Dubai property group.</p>
-        <dl>
-          <dt>My part</dt><dd>The questions, the design rules, the review and the final sign off.</dd>
-          <dt>Result</dt><dd>Pages, visuals and themes are generated from code, and a rulebook checks every build.</dd>
-        </dl>
-        <a class="more" href="/work/report-suite/">See the project and case study</a>
-      </div>
-      <div>
-        <video controls preload="none" playsinline poster="/assets/cover-report-suite.jpg" aria-label="98 second developer view of the report suite">
-          <source src="/assets/video/dubai-developer-view.mp4" type="video/mp4" />
-          <a href="/assets/video/dubai-developer-view.mp4">Download the video</a>
-        </video>
-        <p class="meta">A 98 second developer view. It has music and no narration.</p>
-      </div>
-    </article>
-  </section>
-
-  <section class="wrap section">
-    <h2>More builds</h2>
-    <p class="lead">The code for the two Claude skills is private. I can walk you through it.</p>
-    <div class="stack">
+  <section class="wrap section" id="ai">
+    <h2>Other AI builds</h2>
+    <ul class="info">
       {builds.map((b) => (
-        <article class:list={['box', 'build', { solo: !b.img }]} id={b.id}>
-          {b.img && <img src={`/assets/${b.img}`} width="1200" height="675" alt={`${b.title} overview.`} loading="lazy" />}
-          <div>
-            <h3>{b.title}</h3>
-            <p>{b.does}</p>
-            <dl><dt>My part</dt><dd>{b.part}</dd><dt>Result</dt><dd>{b.result}</dd></dl>
-            {b.link && <a class="more" href={b.link[0]}>{b.link[1]}</a>}
-          </div>
-        </article>
+        <li id={b.id}>
+          <h3>{b.title}</h3>
+          <p>{b.does}</p>
+          <p><strong>Result:</strong> {b.result}</p>
+          {b.link && <a class="more" href={b.link[0]}>{b.link[1]}</a>}
+        </li>
       ))}
-    </div>
+    </ul>
+  </section>
+
+  <section class="wrap section" id="before-ai">
+    <h2>Power BI before the AI era</h2>
+    <p class="lead">Designed and built by hand, learned from blogs, videos, a Udemy course and community forums.</p>
+    <ul class="cards">
+      {preAi.map((i) => (
+        <li class:list={{ still: !i.href }}>
+          {i.date && <p class="date">{i.date}</p>}
+          <h3>{i.title}</h3>
+          <p>{i.text}</p>
+          {i.href && <a class="more" href={i.href}>{i.href!.startsWith('http') ? 'Open on GitHub' : 'Open'}</a>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap section" id="college">
+    <h2>College projects</h2>
+    <p class="lead">I studied mechanical engineering and built these during college, without AI tools.</p>
+    <ul class="cards">
+      {college.map((i) => (
+        <li class:list={{ still: !i.href }}>
+          {i.date && <p class="date">{i.date}</p>}
+          <h3>{i.title}</h3>
+          <p>{i.text}</p>
+          {i.href && <a class="more" href={i.href}>{i.href!.startsWith('http') ? 'Open on GitHub' : 'Open'}</a>}
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section class="wrap section">
-    <h2>Earlier work</h2>
-    <p class="lead">Dashboards and college projects from before the AI era, learned and built by hand.</p>
-    {earlier.filter((g) => g.name !== 'Automation').map((g) => (
-      <Fragment>
-        <h3 class="group">{g.name}</h3>
-        <ul class="cards">
-          {g.items.map((i) => (
-            <li class:list={{ still: !i.href }}>
-              {i.date && <p class="date">{i.date}</p>}
-              <h4>{i.title}</h4>
-              <p>{i.text}</p>
-              {i.href && <a class="more" href={i.href}>Open</a>}
-            </li>
-          ))}
-        </ul>
-      </Fragment>
-    ))}
+    <h2>Full collections</h2>
+    <ul class="cards">
+      {pick('Full collections').map((i) => (
+        <li class:list={{ still: !i.href }}>
+          {i.date && <p class="date">{i.date}</p>}
+          <h3>{i.title}</h3>
+          <p>{i.text}</p>
+          {i.href && <a class="more" href={i.href}>{i.href!.startsWith('http') ? 'Open on GitHub' : 'Open'}</a>}
+        </li>
+      ))}
+    </ul>
   </section>
 
   <Onward href="/contact/" label="Contact me" pills={[['/about/', 'About'], ['/writing/', 'Articles']]} />

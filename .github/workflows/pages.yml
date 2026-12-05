@@ -2,6 +2,8 @@ name: Deploy site
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
   pages: write
@@ -16,9 +18,11 @@ jobs:
       - run: npm ci && npm run build
         working-directory: site-astro
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with: { path: site-astro/dist }
   deploy:
     needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: { name: github-pages }
     steps:
