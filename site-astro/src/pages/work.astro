@@ -121,12 +121,12 @@ const thumb = (href: string) => `/assets/thumbs/${href.split('/').filter(Boolean
   </section>
 
   <section class="wrap section">
-    <h2>Source files and profiles</h2>
-    <p class="lead">Report files, workbooks and public profiles for the work above.</p>
-    <ul class="cards four">
+    <h2>Source files</h2>
+    <p class="lead">Report files and workbooks for the work above.</p>
+    <ul class="cards three">
       {pick('Full collections').map((i, n) => (
         <li>
-          <span class="chip"><Icon name={['chart-bar', 'chart-dots', 'table', 'database'][n]} size={26} /></span>
+          <span class="chip"><Icon name={['chart-bar', 'chart-dots', 'table'][n]} size={26} /></span>
           <h3>{i.title}</h3>
           <p class="count">{i.date}</p>
           <p>{i.text}</p>
