@@ -25,8 +25,8 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.25rem; }
 body { margin: 0; background: var(--bg); color: var(--text-2); font: 400 1rem/1.65 var(--body); -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3 { font-family: var(--head); color: var(--text); line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; overflow-wrap: break-word; margin: 0; }
-h1 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 700; }
-h2 { font-size: clamp(1.375rem, 2.1vw, 1.75rem); font-weight: 700; }
+h1 { font-size: clamp(1.875rem, 3.5vw, 2.75rem); font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 2.4vw, 1.875rem); font-weight: 700; }
 h3 { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; }
 p { margin: 0.75rem 0 0; max-width: 65ch; text-wrap: pretty; }
 a { color: var(--link); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
@@ -69,7 +69,7 @@ a { color: var(--link); text-underline-offset: 0.25em; text-decoration-thickness
 /* Intro: the person first, name and portrait */
 .hero { margin-top: 0.75rem; padding: clamp(2.5rem, 7vw, 5rem) max(1.25rem, calc((100% - 1160px) / 2 - 0.75rem)); overflow-wrap: break-word; }
 .intro { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2.5rem 4rem; align-items: center; }
-.hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
+.hero h1 { font-size: clamp(1.875rem, 3.5vw, 2.75rem); }
 .role { margin-top: 1rem; font: 600 clamp(1.0625rem, 1.6vw, 1.25rem)/1.3 var(--head); letter-spacing: -0.02em; color: var(--sun); }
 .hero .lead { max-width: 52ch; margin-top: 1rem; }
 .proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: 1rem 1.5rem; list-style: none; padding: 1.5rem 0 0; margin: 2rem 0 0; border-top: 1px solid var(--veil-edge); line-height: 1.4; }
@@ -143,7 +143,7 @@ a { color: var(--link); text-underline-offset: 0.25em; text-decoration-thickness
 
 /* Inner pages: navy head, cream cards, one closing row */
 .pagehead { margin-top: 0.75rem; margin-bottom: 3rem; padding: clamp(2rem, 6vw, 4.5rem) max(1.25rem, calc((100% - 1160px) / 2 - 0.75rem)); overflow-wrap: anywhere; }
-.pagehead h1 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); max-width: 24ch; }
+.pagehead h1 { font-size: clamp(1.875rem, 3.5vw, 2.75rem); max-width: 24ch; }
 .pagehead .lead { margin-top: 1rem; }
 .stack { display: grid; gap: 1.25rem; margin-top: 2rem; }
 .box { min-width: 0; padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); overflow-wrap: anywhere; }
@@ -238,7 +238,7 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
 .shots figcaption { margin-top: 0.5rem; text-align: center; font-size: 0.875rem; }
 .qa { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 3rem; margin-top: 3rem; }
 .qa > * { margin: 0; padding-block: 2rem; border-top: 1px solid var(--line); }
-.qa h2 { font-size: clamp(1.375rem, 2.1vw, 1.75rem); }
+.qa h2 { font-size: clamp(1.5rem, 2.4vw, 1.875rem); }
 .qa p { font-size: 1rem; }
 .index { columns: 2 18rem; column-gap: 3rem; list-style: none; padding: 0; margin: 1.5rem 0 0; }
 .index li { break-inside: avoid; border-top: 1px solid var(--line); }
@@ -247,7 +247,7 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
 .reading p, .reading li, .reading dd { max-width: 66ch; }
 .reading p { margin-block: 1rem; }
 .reading .meta { margin-top: 0; color: var(--text-2); }
-.reading h2 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.2; scroll-margin-top: 5.25rem; margin: 4rem 0 1.25rem; padding-top: 2.5rem; border-top: 2px solid var(--line); }
+.reading h2 { font-size: clamp(1.375rem, 2vw, 1.625rem); line-height: 1.2; scroll-margin-top: 5.25rem; margin: 4rem 0 1.25rem; padding-top: 2.5rem; border-top: 2px solid var(--line); }
 .reading h3 { font-size: 1.0625rem; margin: 2.5rem 0 0.5rem; }
 .reading h4 { margin: 1.5rem 0 0; font: 600 1rem/1.4 var(--head); color: var(--text); }
 .reading ul, .reading ol { padding-left: 1.25rem; }
@@ -309,7 +309,7 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
   .scroll td::before { content: attr(data-label); font-weight: 600; color: var(--text-2); }
 }
 .apphero { margin-top: 0.75rem; margin-bottom: 2.5rem; padding: clamp(2rem, 5vw, 4rem) max(1.25rem, calc((100% - 1160px) / 2 - 0.75rem)); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2.5rem 3rem; align-items: center; }
-.apphero h1 { color: var(--on-ink); font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
+.apphero h1 { color: var(--on-ink); font-size: clamp(1.875rem, 3.5vw, 2.75rem); }
 .apphero .lead { margin-top: 1.25rem; max-width: 50ch; }
 .apphero video { width: 100%; height: auto; border-radius: var(--radius); }
 .delivered { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; list-style: none; padding: 0 0 1rem; margin: 0; }
@@ -342,7 +342,7 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
 @media (max-width: 700px) { .gallery { grid-template-columns: minmax(0, 1fr); } }
 .reading h2[id] { scroll-margin-top: 5.25rem; }
 .case { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); scroll-margin-top: 5.25rem; }
-.reading .case h3 { margin-top: 0; font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
+.reading .case h3 { margin-top: 0; font-size: clamp(1.375rem, 2vw, 1.625rem); }
 .case-body.shown { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: 2rem; align-items: start; }
 .case-body img { width: 100%; border-radius: var(--radius-s); margin-top: 1rem; }
 .reading .case dl { margin: 1rem 0 0; border-left: 0; }
@@ -364,7 +364,7 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
 .reading .badge + h2 { margin-top: 1.5rem; padding-top: 0; border-top: 0; }
 @media (min-width: 961px) { .cards.featured li:first-child { grid-column: span 2; } }
 
-.panel.hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.15; max-width: 22ch; }
+.panel.hero h1 { font-size: clamp(1.875rem, 3.5vw, 2.75rem); line-height: 1.15; max-width: 22ch; }
 
 /* three lead projects: equal cards with direct links to every part */
 .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: 1.25rem; list-style: none; padding: 0; margin: 2rem 0 0; }
@@ -464,10 +464,10 @@ h3 { line-height: 1.25; }
 .stack-art img:nth-child(3) { transform: translate(12%, 30%) rotate(5deg); }
 @media (max-width: 900px) { .workhead { grid-template-columns: minmax(0, 1fr); } .stack-art { display: none; } }
 /* One type scale for every page: page title, section title, intro line. */
-main h1, .panel.pagehead h1, .panel.apphero h1, .workhead h1 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.12; letter-spacing: -0.025em; }
-.panel.hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.15; }
-main h2, .reading h2, .band h2 { font-size: clamp(1.375rem, 2.1vw, 1.75rem); line-height: 1.2; letter-spacing: -0.02em; }
-.reading h2, .sheet h2 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
+main h1, .panel.pagehead h1, .panel.apphero h1, .workhead h1 { font-size: clamp(1.875rem, 3.5vw, 2.75rem); line-height: 1.12; letter-spacing: -0.025em; }
+.panel.hero h1 { font-size: clamp(1.875rem, 3.5vw, 2.75rem); line-height: 1.15; }
+main h2, .reading h2, .band h2 { font-size: clamp(1.5rem, 2.4vw, 1.875rem); line-height: 1.2; letter-spacing: -0.02em; }
+.reading h2, .sheet h2 { font-size: clamp(1.375rem, 2vw, 1.625rem); }
 main .lead { font-size: clamp(1rem, 1.2vw, 1.0625rem); line-height: 1.6; max-width: 62ch; }
 .trio > li > h3 { margin-bottom: 0.25rem; }
 .trio > li > .claim { margin-bottom: 0.75rem; }
@@ -498,3 +498,6 @@ section:has(> .calls) + article { margin-top: 3.5rem; }
   .reading dl:not(.timeline) > dt { padding-bottom: 0; }
   .reading dl:not(.timeline) > dd { padding-top: 0.25rem; border-top: 0; }
 }
+/* Whole type scale up one step; percentage keeps the visitor's own text size setting. */
+html { font-size: 106.25%; }
+@media (min-width: 901px) { .hero .proof { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
