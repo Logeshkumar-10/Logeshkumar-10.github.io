@@ -9,7 +9,7 @@ export function getStaticPaths() {
 }
 const { a, next } = Astro.props;
 // Imported series notes were empty or pointed off site; replaced by on-site previous and next links.
-const body = a.body.replace(/<h2>(Previous|Next) in (the |this )?series:[^<]*<\/h2>/gi, '').replace(/<p>(<strong>)?(Previous|Next) in this series[\s\S]*?<\/p>/gi, '');
+const body = a.body.replace(/<h2>(Previous|Next) in (the |this )?series:?[^<]*<\/h2>/gi, '').replace(/<p>(<strong>)?(Previous|Next) in this series[\s\S]*?<\/p>/gi, '');
 const part = Number(a.slug.match(/^fabric-foundations-(\d+)$/)?.[1]);
 const near = (n: number) => articles.find((x) => x.slug === `fabric-foundations-${n}`);
 const series = part ? ([['Previous', near(part - 1)], ['Next', near(part + 1)]] as const).filter(([, x]) => x) : [];

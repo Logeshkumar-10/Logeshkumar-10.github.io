@@ -4,7 +4,7 @@ import PageHead from '../../components/PageHead.astro';
 import Onward from '../../components/Onward.astro';
 import articles from '../../content/articles.json';
 
-const ai = ['enterprise-power-bi-demo-automation', 'an-al-assisted-workflow', 'a-ten-minute-measure-change'];
+const ai = ['are-you-using-ai-like-a-search-bar', 'enterprise-power-bi-demo-automation', 'an-al-assisted-workflow', 'a-ten-minute-measure-change'];
 const isAi = (slug: string) => ai.some((x) => slug.startsWith(x));
 const groups = [
   ['Fabric Foundations', 'A newsletter that builds Microsoft Fabric understanding one edition at a time.', articles.filter((a) => a.slug.startsWith('fabric-foundations'))],
@@ -23,7 +23,7 @@ const groups = [
     <section class:list={['wrap', { section: n > 0 }]} id={`group-${n + 1}`}>
       <h2>{name}</h2>
       <p class="lead">{about}</p>
-      <ul class="cards featured">
+      <ul class="cards posts">
         {list.map((a) => (
           <li>
             {a.cover && <img src={a.cover} width="1200" height="675" alt="" loading="lazy" />}
