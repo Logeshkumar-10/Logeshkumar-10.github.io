@@ -660,3 +660,8 @@ main p, main li, main dd { text-wrap: pretty; }
 .pagehead:has(.about-head) + .section { padding-top: clamp(3.5rem, 6vw, 4.5rem); }
 .stack > .box, .school { padding: 1.5rem; }
 @media (max-width: 600px) { .stack > .box, .school, .results li, .honours > div, .chapters li { padding: 1.25rem; } }
+/* Company name: the first thing read in each experience card. */
+.stack h3.company { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0 0 0.75rem; }
+.company { font-size: clamp(1.25rem, 2.2vw, 1.5rem); color: var(--on-primary); }
+.company { width: fit-content; max-width: 100%; padding: 0.6rem 1.1rem; border-radius: var(--radius-s); background: var(--primary); }
+.company span { font: 400 0.875rem/1.4 var(--body); opacity: 0.85; }

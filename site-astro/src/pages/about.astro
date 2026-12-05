@@ -75,7 +75,7 @@ const chapters = [
     <div class="stack">
       {roles.map((r) => (
         <article class="box">
-          <h3>{r.org}</h3>
+          <h3 class="company">{r.org.split(', ')[0]} <span>{r.org.split(', ')[1]}</span></h3>
           <ul class="titles">{r.titles.map(([title, when]) => <li><strong>{title}</strong><span>{when}</span></li>)}</ul>
           {r.intro && <p>{r.intro}</p>}
           <div class="themes">
