@@ -59,7 +59,7 @@ const thumb = (href: string) => `/assets/thumbs/${href.split('/').filter(Boolean
       <p class="lead">What I built, what my part was and what came out of it.</p>
       <nav aria-label="On this page">
         <ul>
-          {[['projects', 'Lead projects'], ['ai', 'Other AI builds'], ['before-ai', 'Power BI before AI'], ['college', 'College projects']].map(([id, name]) => <li><a class="btn ghost" href={`#${id}`}>{name}</a></li>)}
+          {[['projects', 'Lead projects'], ['ai', 'Other AI builds'], ['before-ai', 'Hand-built Power BI'], ['college', 'College projects']].map(([id, name]) => <li><a class="btn ghost" href={`#${id}`}>{name}</a></li>)}
         </ul>
       </nav>
     </div>
@@ -81,7 +81,6 @@ const thumb = (href: string) => `/assets/thumbs/${href.split('/').filter(Boolean
           <img src={b.img} width="640" height="360" alt="" loading="lazy" />
           <h3>{b.title}</h3>
           <p>{b.does}</p>
-          <p><strong>Result:</strong> {b.result}</p>
           {b.link && <a class="more" href={b.link[0]}>{b.link[1]}</a>}
         </li>
       ))}
@@ -89,8 +88,8 @@ const thumb = (href: string) => `/assets/thumbs/${href.split('/').filter(Boolean
   </section>
 
   <section class="wrap section" id="before-ai">
-    <h2>Power BI before the AI era</h2>
-    <p class="lead">Designed and built by hand, learned from blogs, videos, a Udemy course and community forums.</p>
+    <h2>Hand-built Power BI reports</h2>
+    <p class="lead">Modelled and designed without AI assistance, from public and job simulation data.</p>
     <ul class="shots">
       {preAi.map((i) => (
         <li>
