@@ -584,3 +584,10 @@ video.promo { width: 100%; max-width: 56rem; height: auto; aspect-ratio: 16 / 9;
 .features.wide { grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr)); }
 .features.wide img { max-width: 100%; }
 article.story .lessons dt { font-weight: 600; }
+/* Text links with a chevron are now the same solid button as the rest of the site.
+   No transform here: it would shrink the card-wide click area drawn by ::before. */
+a.more, .frame span.more { min-height: 44px; padding: 0.45rem 1.25rem; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-size: 0.9375rem; line-height: 1.3; justify-content: center; text-align: center; transition: background-color 160ms ease; }
+a.more::after, .frame span.more::after { content: none; }
+.frame span.more { margin-top: 0.75rem; }
+.lead-card a.more { background: var(--sun); color: var(--on-sun); }
+@media (hover: hover) and (pointer: fine) { a.more:hover, .frame:hover span.more { background: color-mix(in srgb, var(--primary) 82%, #000); } .lead-card a.more:hover { background: var(--sun); } }
