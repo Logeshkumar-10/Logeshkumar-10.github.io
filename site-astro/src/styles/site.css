@@ -538,3 +538,10 @@ video.promo { width: 100%; max-width: 56rem; height: auto; aspect-ratio: 16 / 9;
 .features p { margin: 0; line-height: 1.55; }
 @media (max-width: 800px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 500px) { .features { grid-template-columns: minmax(0, 1fr); } .features img { max-width: 16rem; margin-inline: auto; display: block; margin-bottom: 1rem; } }
+/* On sub pages the section links share the text column, stay compact and leave room below. */
+.series.tabs:has(+ article) { width: min(46rem, 100% - 2.5rem); margin-block: 2rem 3rem; }
+.series.tabs:has(+ article) ul { gap: 0.5rem; }
+.series.tabs:has(+ article) small { display: none; }
+.series.tabs:has(+ article) ul a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.5rem 0.6rem; font-size: 0.9375rem; text-align: center; }
+.series.tabs:has(+ article) ul a::after { content: none; }
+@media (max-width: 900px) { .series.tabs ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
