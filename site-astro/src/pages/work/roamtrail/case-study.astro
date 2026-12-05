@@ -69,7 +69,7 @@ const rest = [
       <section class="case" id={c.id}>
         <h3>{c.title}</h3>
         <div class:list={['case-body', { shown: c.img }]}>
-          <dl>{c.chain.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}<dt>The cost</dt><dd>{c.cost}</dd></dl>
+          <dl class="chain">{[...c.chain, ['The cost', c.cost]].map(([n, t]) => (<div class:list={{ decided: n === 'What I decided' }}><dt>{n}</dt><dd>{t}</dd></div>))}</dl>
           {c.img && <img src={`/assets/roamtrail/${c.img}-light.webp`} width="1080" height="1350" alt={c.alt} loading="lazy" />}
         </div>
       </section>
@@ -88,10 +88,10 @@ const rest = [
     <p>First public version on 24 November 2026, version 0.1.6 on 1 December.</p>
 
     <h2 id="reflection">What would I do differently?</h2>
-    <ul>
-      <li>Talk to other users before building more.</li>
-      <li>Check platform rules, such as sign-in approval and map service limits, before depending on them.</li>
-    </ul>
+    <div class="lessons">
+      <div><h3>Talk to users sooner</h3><p>I would speak to other people before building more.</p></div>
+      <div><h3>Check platform rules first</h3><p>Sign-in approval and map service limits should be known before depending on them.</p></div>
+    </div>
   </article>
 
   <Onward href="/work/roamtrail/product-management/" label="Next: how I managed it" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />

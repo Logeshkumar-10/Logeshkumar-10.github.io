@@ -551,12 +551,17 @@ video.promo { width: 100%; max-width: 56rem; height: auto; aspect-ratio: 16 / 9;
 .series.tabs ~ article > h2:first-child + p { margin: 0; padding: clamp(1.5rem, 4vw, 2.25rem); max-width: none; background: linear-gradient(160deg, var(--ink), var(--ink-2)); border-radius: var(--radius); color: var(--on-ink); font: 600 clamp(1.125rem, 2vw, 1.375rem)/1.55 var(--head); letter-spacing: -0.01em; }
 .series.tabs ~ article .case { margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
 .series.tabs ~ article .case h3 { margin: 0 0 1.25rem; }
-.series.tabs ~ article .case dl:not(.timeline) { display: block; margin: 0; border: 0; }
-.series.tabs ~ article .case dl > dt { margin: 1rem 0 0; padding: 0; border: 0; font-size: 0.875rem; font-weight: 600; color: var(--link); }
-.series.tabs ~ article .case dl > dd { margin: 0.2rem 0 0; padding: 0; border: 0; }
-/* third pair is "What I decided" */
-.series.tabs ~ article .case dl > dt:nth-of-type(3) { margin-top: 1.25rem; padding: 1rem 1.15rem 0; background: var(--mint); border-radius: var(--radius-s) var(--radius-s) 0 0; color: var(--text); }
-.series.tabs ~ article .case dl > dd:nth-of-type(3) { padding: 0.25rem 1.15rem 1rem; background: var(--mint); border-radius: 0 0 var(--radius-s) var(--radius-s); font-weight: 600; font-size: 1.0625rem; color: var(--text); }
-.series.tabs ~ article > ul { display: grid; gap: 0.75rem; list-style: none; padding: 0; }
-.series.tabs ~ article > ul li { max-width: none; margin: 0; padding: 1.1rem 1.25rem; background: var(--sky); border-radius: var(--radius-s); }
-.series.tabs ~ article .case dl > dd:nth-of-type(3) { margin-top: 0; }
+/* Decision chain: quiet rows, with the decision as one solid block. */
+.series.tabs ~ article .case dl.chain { display: block; margin: 0; border: 0; }
+.chain > div { margin-top: 1rem; }
+.series.tabs ~ article .case .chain dt { margin: 0; padding: 0; border: 0; font-size: 0.875rem; font-weight: 600; color: var(--link); }
+.series.tabs ~ article .case .chain dd { margin: 0.2rem 0 0; padding: 0; border: 0; max-width: none; }
+.chain > .decided { margin-block: 1.35rem; padding: 1.15rem 1.35rem; border-radius: var(--radius-s); background: var(--primary); }
+.series.tabs ~ article .case .chain .decided :is(dt, dd) { color: var(--on-primary); }
+.series.tabs ~ article .case .chain .decided dd { font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+/* Lessons: two plain cards, a short heading and one sentence. */
+.lessons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.lessons > div { padding: 1.35rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
+.series.tabs ~ article .lessons h3 { margin: 0 0 0.4rem; font-size: 1.125rem; }
+.lessons p { margin: 0; line-height: 1.55; }
+@media (max-width: 600px) { .lessons { grid-template-columns: minmax(0, 1fr); } }
