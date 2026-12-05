@@ -3,31 +3,23 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Email from '../components/Email.astro';
 import Onward from '../components/Onward.astro';
-import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 
 const places = [
-  ['GitHub', 'Code and dashboard files.', site.github, 'brand-github'],
-  ['Kaggle', 'Datasets I have published.', 'https://www.kaggle.com/logeshkumar04', 'database'],
-  ['Maven Showcase', 'My dashboards on Maven Analytics.', 'https://mavenshowcase.com/profile/68412380-5091-70e5-c195-c8a36727fc9a', 'chart-bar'],
+  ['GitHub', site.github],
+  ['Kaggle', 'https://www.kaggle.com/logeshkumar04'],
+  ['Maven Showcase', 'https://mavenshowcase.com/profile/68412380-5091-70e5-c195-c8a36727fc9a'],
 ];
 ---
 
 <Base title="Contact Logeshkumar Sivakumar" description="LinkedIn, email, GitHub and CV for Logeshkumar Sivakumar, based in Chennai.">
-  <PageHead title="Contact" answer="Message me on LinkedIn or send an email. I am based in Chennai.">
+  <PageHead title="Contact" answer="Message me on LinkedIn or send an email. I am based in Chennai (IST, UTC+5:30).">
     <Email slot="after" />
   </PageHead>
   <section class="wrap">
     <h2>Find my work online</h2>
-    <ul class="cards">
-      {places.map(([name, text, href, icon]) => (
-        <li>
-          <span class="chip"><Icon name={icon} size={26} /></span>
-          <h3>{name}</h3>
-          <p>{text}</p>
-          <a class="more" href={href}>Open {name}</a>
-        </li>
-      ))}
+    <ul class="links plain">
+      {places.map(([name, href]) => <li><a href={href}>{name}</a></li>)}
     </ul>
   </section>
   <Onward href="/work/" label="View my projects" pills={[['/about/', 'About'], ['/writing/', 'Articles']]} />

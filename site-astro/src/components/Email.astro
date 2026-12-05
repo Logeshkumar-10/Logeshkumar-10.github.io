@@ -2,11 +2,13 @@
 import Icon from './Icon.astro';
 import { site } from '../data/site';
 ---
-<p class="address">{site.email}</p>
+<p class="address">
+  {site.email}
+  <button type="button" class="copy" data-copy={site.email} aria-label="Copy email address" title="Copy email address" hidden><Icon name="copy" /></button>
+</p>
 <div class="actions">
   <a class="btn sun" href={site.linkedin}><Icon name="brand-linkedin" />Message on LinkedIn</a>
   <a class="btn ghost" href={`mailto:${site.email}`}><Icon name="mail" />Email me</a>
-  <button type="button" class="btn ghost" data-copy={site.email} hidden><Icon name="copy" />Copy email address</button>
   <a class="btn ghost" href={site.cv} download><Icon name="download" />Download CV</a>
 </div>
 <p class="copied" role="status"></p>
