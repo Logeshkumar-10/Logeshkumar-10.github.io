@@ -667,3 +667,6 @@ main p, main li, main dd { text-wrap: pretty; }
 .stack .titles, .stack .titles li { padding-left: 0; margin-left: 0; list-style: none; }
 .stack .themes { display: block; }
 .stack .themes > div + div { margin-top: 1.5rem; }
+.chapters li { display: flex; flex-direction: column; align-items: flex-start; }
+.chapters li > p:last-of-type { margin: 0 0 1rem; line-height: 1.6; }
+.chapters .more { margin-top: auto; }

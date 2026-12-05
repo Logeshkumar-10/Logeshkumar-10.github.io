@@ -51,7 +51,7 @@ const contests = [
 const chapters = [
   ['College', 'Taught myself data', 'When COVID kept us away from campus, I learned Excel for my department, then SQL, Tableau and Power BI through data challenges, blogs, videos and forums. All before AI tools.'],
   ['First roles', 'From ships to products', 'At Alpha Ori, marine engineering met data. At Lumel I grew from building reports to shaping products, supporting customers and training teams.'],
-  ['Today', 'New technology into products', 'I learned Microsoft Fabric from its preview and started building with AI. What I enjoy most is understanding something new and putting it to work.'],
+  ['Today', 'New technology into products', 'I learned Microsoft Fabric from its preview and started building with AI. What I enjoy most is understanding something new and putting it to work. My love of travel became RoamTrail, my own app.', '/work/roamtrail/', 'See RoamTrail'],
 ];
 ---
 
@@ -119,8 +119,7 @@ const chapters = [
   </section>
   <section class="wrap section" id="story">
     <h2>My story</h2>
-    <ol class="chapters">{chapters.map(([stage, title, text]) => <li><p class="stage">{stage}</p><h3>{title}</h3><p>{text}</p></li>)}</ol>
-    <p class="after">I like to travel, which is how <a href="/work/roamtrail/">RoamTrail</a>, my own app, began.</p>
+    <ol class="chapters">{chapters.map(([stage, title, text, href, link]) => <li><p class="stage">{stage}</p><h3>{title}</h3><p>{text}</p>{href && <a class="more" href={href}>{link}</a>}</li>)}</ol>
   </section>
   <Onward href="/contact/" label="Contact me" pills={[['/work/', 'Projects'], ['/writing/', 'Articles']]} />
 </Base>
