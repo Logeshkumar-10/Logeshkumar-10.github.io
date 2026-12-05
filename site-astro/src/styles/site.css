@@ -379,5 +379,12 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
 .trio ul a { display: inline-block; padding-block: 0.5rem; color: var(--link); }
 .btn.open { background: transparent; border: 2px solid var(--link); color: var(--link); }
 .btn.open:hover { background: var(--link); color: var(--surface); }
-.flow.when-list, .flow .when { margin: 0 0 0.25rem; font-size: 0.875rem; }
-.flow li:has(.when) strong::before { content: none; }
+.flow.when-list, .timeline { list-style: none; padding: 0; margin: 2rem 0; max-width: 56rem; }
+.timeline > li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); }
+.timeline .year { margin: 0; padding-right: 1rem; font: 700 1.25rem/1.4 var(--body); color: var(--link); }
+.timeline > li > div { position: relative; padding: 0 0 2rem 1.75rem; border-left: 2px solid var(--line); }
+.timeline > li:last-child > div { padding-bottom: 0; }
+.timeline > li > div::before { content: ''; position: absolute; left: -8px; top: 0.4rem; width: 14px; height: 14px; border-radius: 50%; background: var(--link); }
+.timeline h3 { margin: 0 0 0.5rem; }
+.timeline ul { margin: 0; padding-left: 1.1rem; }
+@media (max-width: 600px) { .timeline > li { grid-template-columns: minmax(0, 1fr); } .timeline .year { padding: 0 0 0.25rem 1.75rem; border-left: 2px solid var(--line); } }

@@ -12,9 +12,12 @@ const strengths = [
   ['Customers and enablement', 'Demos, proofs of concept, migration support, training, webinars, videos and campaigns.', '/about/#experience', 'See what I delivered'],
 ];
 const journey = [
-  ['College', 'Mechanical engineering', 'Excel for my department, then SQL, Tableau and Power BI, all self taught.'],
-  ['First roles', 'Data from ships to BI', 'IoT sensor alerts at Alpha Ori, then reports, product and customers at Lumel.'],
-  ['Now', 'Fabric, AI and my own app', 'Microsoft Fabric from preview, Claude skills, and RoamTrail from idea to release.'],
+  ['2026', 'AI builds and my own app', ['39-report Power BI suite built with AI, and Claude skills for data and modelling', 'RoamTrail, from a midnight idea to a public release', 'Fabric Foundations, an eight part article series'], '/work/', 'See the work'],
+  ['2025', 'Business Intelligence Engineer, Lumel', ['Moved up from BI Developer in January', 'Second Fabric certification, DP-700', 'Being Awesome award'], '/about/#experience', 'See my experience'],
+  ['2024', 'Growing at Lumel', ['Runner-up, FP20 Analytics Challenge', 'First Fabric certification, DP-600', 'High Five and Above and Beyond awards']],
+  ['2023', 'From campus to industry', ['IPL report built by hand, without AI', 'IoT sensor data and alerts for ships at Alpha Ori', 'Joined Lumel as BI Developer in August and learned Microsoft Fabric from its preview', 'Techgium finalist with LiDAR classification'], '/work/ipl/', 'Read the IPL story'],
+  ['2021 to 2022', 'Teaching myself data', ['Excel tools for my department, then SQL, Tableau and Power BI', 'Dashboards learned from blogs, videos and forums', 'TechThon finalist with crude oil price forecasting'], '/work/#college', 'See college projects'],
+  ['2019', 'Mechanical engineering', ['Started B.E. at Sona College of Technology, Salem (GPA 9.08 out of 10)', 'When COVID kept us off campus, I began learning IT on my own']],
 ];
 const steps = [
   ['Ask', 'Who will use it, and what do they need to decide or do?'],
@@ -68,10 +71,19 @@ const posts = [
 
   <section class="wrap section">
     <h2>How I got here</h2>
-    <ol class="flow">
-      {journey.map(([when, title, text]) => (<li><p class="when">{when}</p><strong>{title}</strong><span>{text}</span></li>))}
+    <ol class="timeline">
+      {journey.map(([year, title, points, href, link]) => (
+        <li>
+          <p class="year">{year}</p>
+          <div>
+            <h3>{title}</h3>
+            <ul>{(points as string[]).map((x) => <li>{x}</li>)}</ul>
+            {href && <a class="more" href={href as string}>{link}</a>}
+          </div>
+        </li>
+      ))}
     </ol>
-    <p><a class="more" href="/about/">Read the story</a></p>
+    <p><a class="btn open" href="/about/">Read the full story</a></p>
   </section>
 
   <section class="wrap section">
