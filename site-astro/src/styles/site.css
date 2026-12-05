@@ -479,3 +479,12 @@ main .lead { font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); line-height: 1.6; ma
 @media (max-width: 900px) { .calls { grid-template-columns: minmax(0, 1fr); } }
 .calls + .after { margin-bottom: 0; }
 section:has(> .calls) + article { margin-top: 3.5rem; }
+/* Report facts: heading in a left column, content aligned in one right column. */
+.facts { margin-top: 2rem; border-bottom: 1px solid var(--line); }
+.facts > section { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0.5rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.facts h3 { margin: 0; font-size: 1.0625rem; line-height: 1.6; letter-spacing: 0; }
+.facts p, .facts ul { margin: 0; font-size: 1.0625rem; line-height: 1.6; }
+.facts p + p { margin-top: 0.5rem; }
+.facts ul { padding-left: 1.1rem; }
+.facts li + li { margin-top: 0.5rem; }
+@media (max-width: 600px) { .facts > section { grid-template-columns: minmax(0, 1fr); padding: 1.25rem 0; } }

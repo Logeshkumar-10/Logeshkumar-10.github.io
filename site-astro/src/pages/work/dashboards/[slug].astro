@@ -35,19 +35,38 @@ const repo = 'https://github.com/Logeshkumar-10/Power-BI-Dashboards/blob/main';
 
     <h2 id="about">About this report</h2>
     <p>{d.summary}</p>
-    <dl>
-      <dt>The question</dt>
-      <dd>{d.question}</dd>
-      {d.findings.length > 0 && (<><dt>What the data answered</dt><dd>{d.findings.join(' ')}</dd></>)}
-      <dt>Design choices</dt>
-      <dd><ul>{d.craft.map((x) => <li>{x}</li>)}</ul></dd>
-      <dt>What each page does</dt>
-      <dd><ul>{d.pages.map(([n, t]) => <li><strong>{n}:</strong> {t}</li>)}</ul></dd>
-      <dt>Data and method</dt>
-      <dd>{d.source[1] ? <a href={d.source[1]}>{d.source[0]}</a> : d.source[0]}. {d.data} Built by hand in Power BI Desktop and Power Query, learning from blogs, videos and community forums.</dd>
-    </dl>
-    <p><a class="more" href={`${repo}/pbix/${d.file}.pbix`}>Download the PBIX from GitHub</a></p>
-    {d.pdf && <p><a class="more" href={`${repo}/files/${d.pdf}.pdf`}>See the PDF walkthrough</a></p>}
+    <div class="facts">
+      <section>
+        <h3>The question</h3>
+        <div><p>{d.question}</p></div>
+      </section>
+      {d.findings.length > 0 && (
+        <section>
+          <h3>What the data shows</h3>
+          <div><ul>{d.findings.map((x) => <li>{x}</li>)}</ul></div>
+        </section>
+      )}
+      <section>
+        <h3>Design choices</h3>
+        <div><ul>{d.craft.map((x) => <li>{x}</li>)}</ul></div>
+      </section>
+      <section>
+        <h3>Report pages</h3>
+        <div><ul>{d.pages.map(([n, t]) => <li><strong>{n}.</strong> {t}</li>)}</ul></div>
+      </section>
+      <section>
+        <h3>Data</h3>
+        <div><p>{d.source[1] ? <a href={d.source[1]}>{d.source[0]}</a> : d.source[0]}</p><p>{d.data}</p></div>
+      </section>
+      <section>
+        <h3>How I built it</h3>
+        <div><p>By hand in Power BI Desktop and Power Query, learning from blogs, videos and community forums.</p></div>
+      </section>
+    </div>
+    <div class="actions">
+      <a class="btn" href={`${repo}/pbix/${d.file}.pbix`}>Download the PBIX</a>
+      {d.pdf && <a class="btn line" href={`${repo}/files/${d.pdf}.pdf`}>PDF walkthrough</a>}
+    </div>
   </article>
 
   <Onward href={`/work/dashboards/${next.slug}/`} label={`Next: ${next.title}`} pills={[['/work/', 'All work'], ['/contact/', 'Contact']]} />
