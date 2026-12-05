@@ -8,7 +8,7 @@ import { app, updated } from '../../../data/roamtrail';
 
 const content = [
   ['Guides', '28', 'Install, permissions, every main screen, backup, privacy, troubleshooting and questions.', 'docs/'],
-  ['Articles', '16', 'One question each, linked to its guide and video, with its own cover.', 'blog/'],
+  ['Articles', '17', 'One question each, linked to its guide and video, with its own cover.', 'blog/'],
   ['Trust pages', 'Public', 'Privacy policy, terms, how to delete your data, credits, support and feedback.', 'privacy-and-data/'],
 ];
 ---
@@ -24,6 +24,8 @@ const content = [
     <p>A product site on its own domain, with its own navigation, light and dark themes and a download page that shows the file’s checksum.</p>
     <a class="frame" href={app}><img src="/assets/roamtrail/website.webp" width="1200" height="750" alt="The RoamTrail home page, headed See everywhere you have been." /><span class="more">Visit roamtrail.in</span></a>
     <div class="lessons">{content.map(([name, count, text, path]) => (<div><h3><a href={app + path}>{name}</a>: {count}</h3><p>{text}</p></div>))}</div>
+
+    <p>AI testers also try the app as new users on Android emulators. <a href="https://github.com/Logeshkumar-10/roamtrail-releases">Downloads and release notes</a> and the <a href="https://github.com/Logeshkumar-10/roamtrail-site">website code</a> are public on GitHub.</p>
 
     <h2 id="videos">What videos did I make?</h2>
     <p>21 videos: 12 widescreen ones, including a five minute walkthrough with a computer generated voice, and 9 vertical shorts. Seven short animations explain single ideas.</p>
