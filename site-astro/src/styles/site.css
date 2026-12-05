@@ -501,3 +501,12 @@ section:has(> .calls) + article { margin-top: 3.5rem; }
 /* Whole type scale up one step; percentage keeps the visitor's own text size setting. */
 html { font-size: 106.25%; }
 @media (min-width: 901px) { .hero .proof { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* RoamTrail section tabs: one solid bar, current page filled. */
+.series.tabs { position: sticky; top: 4.5rem; z-index: 3; margin-top: 1rem; }
+.series.tabs ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; width: fit-content; max-width: 100%; margin-inline: auto; padding: 0.35rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-s); box-shadow: var(--lift); }
+.series.tabs ul a { display: block; border: 0; border-radius: 12px; padding: 0.6rem 1.1rem; font-weight: 500; color: var(--text); text-decoration: none; }
+.series.tabs ul a:hover { background: var(--muted); }
+.series.tabs ul a[aria-current] { background: var(--primary); color: var(--on-primary); }
+@media (max-width: 700px) { .series.tabs { position: static; } .series.tabs ul { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .series.tabs ul a { text-align: center; padding-inline: 0.4rem; font-size: 0.875rem; } }
+.promo-gif img { width: min(100%, 15rem); height: auto; margin-inline: auto; border-radius: var(--radius); box-shadow: 0 30px 50px -28px var(--shade); }
+video.promo { width: 100%; max-width: 56rem; height: auto; aspect-ratio: 16 / 9; margin-top: 1.5rem; border-radius: var(--radius-s); background: var(--ink); }

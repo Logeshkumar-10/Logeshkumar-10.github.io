@@ -1,0 +1,14 @@
+---
+// Facts from the RoamTrail repository's own "Built with AI" record.
+const models = [
+  ['Claude Sonnet 5.5', 'Most build phases', 'I chose it on purpose, at medium effort: the scope was clear, and it kept token cost low.'],
+  ['Claude Opus 5.5', 'Harder, higher risk steps', 'Train and metro detection, release readiness, and the first release build and publishing.'],
+  ['Claude Fable 5.1 and 5.2', 'Smaller share', 'Some phases and fixes.'],
+];
+---
+<section class="wrap section" id="models">
+  <h2>Which AI models did I use, and why?</h2>
+  <ul class="info calls">
+    {models.map(([name, where, why]) => (<li><h3>{name}</h3><p><strong>{where}</strong></p><p>{why}</p></li>))}
+  </ul>
+</section>

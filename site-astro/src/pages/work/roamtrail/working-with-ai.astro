@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Onward from '../../../components/Onward.astro';
+import Models from '../../../components/Models.astro';
 import Series from '../../../components/Series.astro';
 import { updated } from '../../../data/roamtrail';
 
@@ -11,24 +12,6 @@ const journey = [
   ['Claude Code: build', 'On my own computer it read the rules, planned a phase, waited for my approval, then wrote code and tests.'],
   ['Claude Code: ship', 'Through GitHub it handled changes and checks, and when I asked, releases, then the website, guides and videos.'],
 ];
-const tools = [
-  ['Where it fits', 'Thinking, comparing options and deciding', 'Working inside the project'],
-  ['What I gave it', 'Short ideas and questions', 'The rules, one phase at a time and approvals'],
-  ['What I got back', 'Options, trade-offs and the plan documents', 'Code, tests, documents and releases'],
-  ['How I controlled it', 'Confirmed, changed or dropped each idea', 'Approved plans and merged changes'],
-];
-// [skill, what I asked of it, what changed, how it helped]
-const publicSkills = [
-  ['Impeccable, by pbakaus', 'Review the first launch and other screens', 'Setup went from about 13 screens to a short start, and Settings and Timeline were improved', 'A structured critique with a score, instead of my own guess'],
-  ['A frontend design skill', 'Review the look of the app', 'A planned design pass', 'A second pair of eyes before changing screens'],
-  ['Ponytail audit', 'Audit the whole project for bugs, safety and waste', '11 findings, 10 fixed together', 'Problems found across data, backup and downloads in one pass'],
-  ['App store compliance checklist, by mjmirza', 'Check readiness against Google Play rules', 'Added the privacy policy in the app and build settings Play asks for', 'Rules turned into a clear list of gaps'],
-  ['Ponytail working mode', 'Keep the code small and simple while building', 'A leaner way of working from the first day', 'Less unneeded code to read and review'],
-  ['Ponytail review', 'Review a change before moving on', 'Repeated reviews during the build phases', 'Problems and extra code were looked for early'],
-  ['Taste skill', 'Plan and redesign the product website', 'A more modern website', 'A clear design direction before building'],
-  ['Animate, by Emil Kowalski', 'Add motion to the website', 'Gentle entrance, card and button motion that respects reduced motion', 'Motion decided on purpose, not scattered'],
-  ['Mobile agent testers, an MIT licensed template', 'Test the app as different people on Android emulators', 'Eight repeated issues led to fixes', 'Eight AI personas covered many screen sizes and three languages'],
-];
 const split = [
   ['The problem and who it is for', 'My need, my priorities', 'Asked questions and laid out options'],
   ['Design of each feature', 'Chose and changed', 'Explained effect on battery, storage and privacy'],
@@ -36,24 +19,8 @@ const split = [
   ['Checking', 'Tried it on my phone', 'Ran the automated tests'],
   ['Release and accounts', 'Decided when, and changed accounts myself', 'Prepared the steps and ran releases when I asked'],
 ];
-const inputs = [
-  ['Clear the roads I travel', 'The fog map', 'Shipped'],
-  ['Keep my history in my own cloud', 'Optional backup to OneDrive or Google Drive', 'Shipped. Google Drive for added accounts'],
-  ['Show how much of a city I have covered', 'City coverage for places you add', 'Shipped'],
-  ['Read a receipt, never keep the photo', 'Fuel log with on-phone reading', 'Shipped'],
-  ['Use several vehicles', 'Vehicles on journeys and statistics', 'Shipped'],
-  ['Voice notes kept as text', 'Notes on a Timeline day', 'Shipped'],
-  ['Show roads I repeat differently', 'Heat layer', 'Shipped'],
-  ['Count walking too', 'Walking counts and explored area', 'Shipped'],
-];
-const chain = [
-  ['My input', 'Read details from a photo, but never keep the photo.'],
-  ['Rule', 'Written into the project rules, with a request for proof.'],
-  ['Decision', 'Read on the phone, then delete the temporary copy.'],
-  ['Proof', 'An automated test checks that no image file remains.'],
-];
 const habits = [
-  ['Matched the model to the job', 'I used a mid sized model at medium effort, not the larger ones, because they use far more tokens.'],
+  ['Matched the model to the job', 'Mostly Sonnet 5.5 at medium effort, with Opus 5.5 kept for harder, higher risk steps.'],
   ['Wrote the rules once', 'One rules file is read at the start of every session, so I did not repeat standards.'],
   ['Gave short inputs', 'One idea per message, sometimes mixing Tamil and English, then decided on the reply.'],
   ['Planned before building', 'A wrong plan is cheaper to fix than wrong code.'],
@@ -62,7 +29,7 @@ const habits = [
 ];
 ---
 
-<Base title="RoamTrail: how I used Claude chat and Claude Code | Logeshkumar Sivakumar" description="Who did what, how short inputs became shipped features, and the habits that kept AI use efficient.">
+<Base title="RoamTrail: how I used Claude chat and Claude Code | Logeshkumar Sivakumar" description="Who did what, which AI models I used and why, and the habits that kept AI use efficient.">
   <PageHead meta={`By Logeshkumar Sivakumar. Last updated ${updated}.`} title="How I used AI" answer="I planned in Claude chat and built with Claude Code. I set the direction, gave the inputs one at a time and decided what stayed.">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I used AI</span></nav>
   </PageHead>
@@ -72,19 +39,10 @@ const habits = [
     <h2>How did Claude chat and Claude Code ship the product?</h2>
     <p>I used two tools for two jobs. Chat was where I decided what to build. Claude Code was where it got built. The move came early: chat could not produce an installable Android app in its own workspace, so the plan became a project built on my computer.</p>
     <ol class="flow">{journey.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
-    <div class="scroll"><table>
-      <thead><tr><th></th><th>Claude chat</th><th>Claude Code</th></tr></thead>
-      <tbody>{tools.map((r) => <tr>{r.map((c, i) => <td data-label={['', 'Chat', 'Code'][i]}>{c}</td>)}</tr>)}</tbody>
-    </table></div>
     <p>The link between them was written documents, not memory. What was decided in chat was in the project, so every later session started from it.</p>
 
-    <h2 id="skills">Which public skills did I use?</h2>
-    <p>I did not write every method myself. I used skills that others have published, each for one job, and decided what to act on.</p>
-    <div class="scroll"><table>
-      <thead><tr><th>Skill</th><th>What I asked</th><th>What changed</th><th>How it helped</th></tr></thead>
-      <tbody>{publicSkills.map((r) => <tr>{r.map((c, i) => <td data-label={['Skill', 'Asked', 'Changed', 'Helped'][i]}>{c}</td>)}</tr>)}</tbody>
-    </table></div>
-    <p>They made the work easier because the checklist was ready: I could review a whole area in one request, get findings in order of importance and choose which to fix.</p>
+    <h2>Did I use other people's skills?</h2>
+    <p>Yes. I used published skills for design critique, code review, store compliance and testing, and decided myself what to act on.</p>
 
     <h2>Who did what?</h2>
     <div class="scroll"><table>
@@ -92,19 +50,11 @@ const habits = [
       <tbody>{split.map((r) => <tr>{r.map((c, i) => <td data-label={['Work', 'Me', 'AI'][i]}>{c}</td>)}</tr>)}</tbody>
     </table></div>
 
-    <h2>How did my inputs become features?</h2>
-    <p>A sample of what I asked for, in plain words, and what happened to it.</p>
-    <div class="scroll"><table>
-      <thead><tr><th>What I asked for</th><th>What it became</th><th>Result</th></tr></thead>
-      <tbody>{inputs.map((r) => <tr>{r.map((c, i) => <td data-label={['Asked', 'Became', 'Result'][i]}>{c}</td>)}</tr>)}</tbody>
-    </table></div>
-
-    <h2>What does one input look like end to end?</h2>
-    <ol class="flow">{chain.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
-
     <h2>How did I use AI efficiently?</h2>
     <dl>{habits.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}</dl>
   </article>
+
+  <Models />
 
   <Onward href="/work/roamtrail/launch/" label="Next: how I launched it" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
 </Base>

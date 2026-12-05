@@ -6,9 +6,9 @@ const pages = [
   ['product-management/', 'How I managed it'],
   ['working-with-ai/', 'How I used AI'],
   suite ? ['showcase/', 'How I showed it'] : ['launch/', 'How I launched it'],
-  ['playbook/', 'Playbook'],
+  ...(suite ? [['playbook/', 'Playbook']] : []),
 ].map(([to, name]) => [root + to, name]);
 ---
-<nav class="wrap series" aria-label="Case study parts">
+<nav class:list={['wrap', 'series', { tabs: !suite }]} aria-label="Case study parts">
   <ul>{pages.map(([href, name]) => <li><a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{name}</a></li>)}</ul>
 </nav>
