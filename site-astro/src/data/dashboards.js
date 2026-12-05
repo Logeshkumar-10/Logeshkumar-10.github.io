@@ -82,7 +82,7 @@ export const dashboards = [
   },
   {
     slug: 'airline-satisfaction', title: 'Airline customer satisfaction', date: 'June 2022', file: 'Airlines-Customer-Satisfaction', pdf: 'Airlines-Customer-Satisfaction-Maven-Analytics-Data-Challeng-PPTX',
-    live: '', shots: [['airlines', 1400, 1994, 'Airline satisfaction infographic with delays, ratings, bubble chart and recommendations.']],
+    live: '',
     summary: 'A one page infographic that ends in recommendations, built on Maven Analytics data.',
     question: 'Why are passengers dissatisfied, and what should the airline fix first?',
     source: ['Maven Analytics data playground', 'https://www.mavenanalytics.io/data-playground'],
@@ -115,7 +115,7 @@ export const dashboards = [
   },
   {
     slug: 'adventure-works', title: 'Adventure Works cycles sales dashboard', date: 'March 2022', file: 'Adventure-Work-Cycles-Sales-Dashboard', pdf: 'Adventure-Work-Cycles-Sales-Dashboard-PPTX',
-    live: '', shots: [['adventure-works-summary', 1400, 798, 'Adventure Works summary with revenue, orders, returns, product list and world map.'], ['adventure-works-product', 1400, 798, 'Adventure Works product detail page with target gauges, price adjustment and weekly trends.']],
+    live: '',
     summary: 'A three page sales report for a bicycle maker, from company summary down to one product and its customers.',
     question: 'How are sales, returns and targets doing, and what happens to profit if a price changes?',
     source: ['Adventure Works data files, in my repository', 'https://github.com/Logeshkumar-10/Power-BI-Dashboards/tree/main/data/adventure-works'],
