@@ -591,3 +591,14 @@ a.more::after, .frame span.more::after { content: none; }
 .frame span.more { margin-top: 0.75rem; }
 .lead-card a.more { background: var(--sun); color: var(--on-sun); }
 @media (hover: hover) and (pointer: fine) { a.more:hover, .frame:hover span.more { background: color-mix(in srgb, var(--primary) 82%, #000); } .lead-card a.more:hover { background: var(--sun); } }
+/* One gap between sections. */
+.section { padding-top: clamp(3.5rem, 6vw, 4.5rem); }
+.series.tabs + .section { margin-top: 0; }
+/* Hover: linked cards lift, linked buttons react the same way, nothing else moves. */
+.lessons > div:has(h3 a) { position: relative; transition: transform 220ms var(--ease-out), border-color 200ms ease; }
+.lessons h3 a::before { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+@media (hover: hover) and (pointer: fine) {
+  .lessons > div:has(h3 a):hover { transform: translateY(-3px); border-color: var(--link); }
+  .after > a.more:hover, article > p > a.more:hover { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) { .lessons > div, a.more { transition: none !important; transform: none !important; } }
