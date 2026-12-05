@@ -84,12 +84,6 @@
     "title": "Maven Market Sales Dashboard",
     "text": "Transactions and profit beat goal by about 6%, but returns went the wrong way.",
     "href": "/work/dashboards/maven-market/"
-   },
-   {
-    "date": "Mar 2022",
-    "title": "Adventure Works Sales Dashboard",
-    "text": "Revenue beat goal by 3% even though orders fell just short.",
-    "href": "/work/dashboards/adventure-works/"
    }
   ]
  },
