@@ -11,6 +11,7 @@ const cases = [
     ['What showed up', 'Train rides were treated as driving, and the figures people trust became wrong.'],
     ['What was weighed', 'Leaving it to a manual fix, or helping automatically and keeping the person in control.'],
     ['What I decided', 'Give rail travel its own type, and always let the person correct it.'],
+    ['What I put first', 'The person stays in control, ahead of a fully automatic guess.'],
   ] },
   { id: 'start', title: 'The first minute should not feel like a form', img: 'choose', alt: 'Two choices: start new or restore a backup.', chain: [
     ['What showed up', 'A review counted about 20 decisions over about 13 screens before the app showed anything.'],
@@ -59,11 +60,6 @@ const rest = [
     <h2 id="problem">What was the problem?</h2>
     <p>I wanted a map that fills in as I travel. In the tools I used, places had to be pinned by hand, I could not see many dates together, and there were no vehicle or fuel details. The first user was me.</p>
 
-    <h2 id="approach">How do I think about a product?</h2>
-    <ol class="flow">{habits.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
-    <p>The work ran in planned phases, and a plan was approved before each one started. See <a href="/work/roamtrail/product-management/">how I managed it</a>.</p>
-    <p>The rules and supporting documents were written before the features. See <a href="/work/roamtrail/product-management/">how I managed it</a> and <a href="/work/roamtrail/working-with-ai/">how I used AI to build it</a>.</p>
-
     <h2 id="decisions">How did problems become features?</h2>
     {cases.map((c) => (
       <section class="case" id={c.id}>
@@ -76,16 +72,13 @@ const rest = [
     ))}
 
     <h3>Other choices</h3>
-    <div class="scroll"><table>
-      <thead><tr><th>Area</th><th>What I chose</th></tr></thead>
-      <tbody>{rest.map(([a, b]) => <tr><td data-label="Area">{a}</td><td data-label="Chose">{b}</td></tr>)}</tbody>
-    </table></div>
+    <div class="lessons">{rest.map(([a, b]) => (<div><h3>{a}</h3><p>{b}</p></div>))}</div>
 
-    <h2 id="launch">How did it reach people?</h2>
-    <p>A website with 28 guides and 16 articles, 21 videos and a 12 week social media plan. See <a href="/work/roamtrail/launch/">how I launched it</a>.</p>
+    <h2 id="approach">How do I think about a product?</h2>
+    <ol class="flow">{habits.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
 
-    <h2 id="outcomes">Where does it stand?</h2>
-    <p>First public version on 24 November 2026, version 0.1.6 on 1 December.</p>
+    <h2 id="outcomes">Where is it now?</h2>
+    <p>First public version on 24 November 2026, version 0.1.6 on 1 December, with a website, 28 guides, 16 articles and 21 videos. See <a href="/work/roamtrail/launch/">how I launched it</a>.</p>
   </article>
 
   <Onward href="/work/roamtrail/product-management/" label="Next: how I managed it" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />

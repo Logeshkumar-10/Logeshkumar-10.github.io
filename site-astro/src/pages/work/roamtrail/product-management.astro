@@ -10,7 +10,7 @@ const dates = [
   ['October to November', 'The app is built in numbered phases, one at a time.'],
   ['23 November', 'The build phases are complete and reviews are done.'],
   ['24 November', 'First public release.'],
-  ['27 November onwards', 'Release phases: legal alignment, guides, website, videos and social plan.'],
+  ['27 November onwards', 'Release phases: legal alignment, guides, website and videos.'],
   ['1 December', 'Version 0.1.6, a much smaller download.'],
 ];
 const loop = [
@@ -36,10 +36,17 @@ const gates = [
   <Series />
 
   <article class="wrap reading">
+    <h2>How did each phase run?</h2>
+    <ol class="flow">{loop.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
+    <p>By 3 December 2026 the record held 82 merged changes and more than 50 written decision records.</p>
+
+    <h2>What did I keep in my own hands?</h2>
+    <div class="lessons">{gates.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
+
     <h2>What did I do before building?</h2>
     <p>Prompting an app into existence is easy to start. Making it hold together, and ready to put in front of people, takes preparation. So I planned the supporting documents first.</p>
     <p>Product rules, decision records, privacy and testing notes and automated checks were in the project before the first feature.</p>
-    <h3>What did that give me?</h3>
+    <p>What that gave me:</p>
     <div class="lessons">
       <div><h3>A shared memory</h3><p>Each session started from the same rules instead of from my last message.</p></div>
       <div><h3>A way to say no</h3><p>A request could be checked against what the product must never do.</p></div>
@@ -50,15 +57,9 @@ const gates = [
     <h2>What was the timeline?</h2>
     <dl class="timeline">{dates.map(([when, what]) => (<><dt>{when}</dt><dd>{what}</dd></>))}</dl>
 
-    <h2>How did each phase run?</h2>
-    <ol class="flow">{loop.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
-    <p>By 3 December 2026 the record held 82 merged changes and more than 50 written decision records.</p>
-
-    <h2>What did I keep in my own hands?</h2>
-    <div class="lessons">{gates.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
-
     <h2>How did I handle changing scope?</h2>
-    <p class="statement">I added one idea at a time and kept the core clean. After the first plan came statistics per vehicle, estimated steps for walking and scheduled backups.</p>
+    <p class="after-note">I added one idea at a time and kept the core clean. After the first plan came statistics per vehicle, estimated steps for walking and scheduled backups.</p>
+
   </article>
 
   <Onward href="/work/roamtrail/working-with-ai/" label="Next: how I used AI" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />

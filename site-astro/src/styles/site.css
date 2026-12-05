@@ -572,3 +572,12 @@ video.promo { width: 100%; max-width: 56rem; height: auto; aspect-ratio: 16 / 9;
 .series.tabs ~ article dl.timeline { padding: 0.5rem 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
 .series.tabs ~ article dl.timeline > :is(dt, dd):first-of-type { border-top: 0; }
 @media (max-width: 600px) { .series.tabs ~ article dl.timeline { grid-template-columns: minmax(0, 1fr); } .series.tabs ~ article dl.timeline dd { border-top: 0; padding-top: 0; } }
+/* Calmer colour: the opening statement is a light panel, navy is kept for decisions. */
+.series.tabs ~ article > h2:first-child + p, .series.tabs ~ article p.statement { background: var(--sky); color: var(--text); }
+.series.tabs ~ article p.after-note { margin-top: 0; }
+.series.tabs ~ article .lessons > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.series.tabs ~ article .flow li:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: none; }
+.series.tabs ~ article .lessons li, .series.tabs ~ article .lessons p { max-width: none; }
+.series.tabs ~ article .models p + p { margin-top: 0.5rem; }
+.series.tabs ~ article .panel-table { padding: 0.5rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
+.series.tabs ~ article .panel-table tr:last-child :is(td) { border-bottom: 0; }

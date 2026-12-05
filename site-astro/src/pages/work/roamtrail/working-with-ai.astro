@@ -15,12 +15,11 @@ const journey = [
 const split = [
   ['The problem and who it is for', 'My need, my priorities', 'Asked questions and laid out options'],
   ['Design of each feature', 'Chose and changed', 'Explained effect on battery, storage and privacy'],
-  ['Code and tests', 'Approved the plan', 'Wrote most of it'],
+  ['Code and tests', 'Approved each plan, reviewed and merged every change, and tested on my phone', 'Wrote most of it'],
   ['Checking', 'Tried it on my phone', 'Ran the automated tests'],
   ['Release and accounts', 'Decided when, and changed accounts myself', 'Prepared the steps and ran releases when I asked'],
 ];
 const habits = [
-  ['Matched the model to the job', 'Mostly Sonnet 5.5 at medium effort, with Opus 5.5 kept for harder, higher risk steps.'],
   ['Wrote the rules once', 'One rules file is read at the start of every session, so I did not repeat standards.'],
   ['Gave short inputs', 'One idea per message, sometimes mixing Tamil and English, then decided on the reply.'],
   ['Planned before building', 'Agreeing the plan first kept the code on track.'],
@@ -39,21 +38,20 @@ const habits = [
     <h2>How did Claude chat and Claude Code ship the product?</h2>
     <p>I used two tools for two jobs. Chat was where I decided what to build. Claude Code was where it got built. The plan then became a project built on my computer.</p>
     <ol class="flow">{journey.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
-    <p>The link between them was written documents, not memory. What was decided in chat was in the project, so every later session started from it.</p>
 
     <h2>Who did what?</h2>
-    {split.map(([work, me, ai]) => (
-      <section class="case">
-        <h3>{work}</h3>
-        <dl class="chain"><div class="decided"><dt>My part</dt><dd>{me}</dd></div><div><dt>What AI did</dt><dd>{ai}</dd></div></dl>
-      </section>
-    ))}
+    <div class="scroll panel-table"><table>
+      <thead><tr><th>Work</th><th>My part</th><th>What AI did</th></tr></thead>
+      <tbody>{split.map(([work, me, ai]) => <tr><td data-label="Work">{work}</td><td data-label="Me"><strong>{me}</strong></td><td data-label="AI">{ai}</td></tr>)}</tbody>
+    </table></div>
+
+    <h2 id="models">Which AI models did I use, and why?</h2>
+    <Models bare />
 
     <h2>How did I use AI efficiently?</h2>
     <div class="lessons">{habits.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
-  </article>
 
-  <Models />
+  </article>
 
   <Onward href="/work/roamtrail/launch/" label="Next: how I launched it" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
 </Base>

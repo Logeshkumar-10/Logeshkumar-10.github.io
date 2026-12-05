@@ -11,16 +11,10 @@ const content = [
   ['Articles', '16', 'One question each, linked to its guide and video, with its own cover.', 'blog/'],
   ['Trust pages', 'Public', 'Privacy policy, terms, how to delete your data, credits, support and feedback.', 'privacy-and-data/'],
 ];
-const reuse = [
-  ['Sample data', 'One safe set of made up travel, so no real route is ever shown.'],
-  ['Screens', 'The same framed screens in the guides, website, articles and social posts.'],
-  ['Videos', 'Each video has a page, captions, a transcript and a matching guide.'],
-  ['Posts', 'Each article, guide and clip becomes a post suited to its platform.'],
-];
 ---
 
-<Base title="RoamTrail launch: website, content, videos and social plan | Logeshkumar Sivakumar" description="How RoamTrail was presented to people: its website, guides, articles, videos and a 12 week social media plan.">
-  <PageHead meta={`By Logeshkumar Sivakumar. Last updated ${updated}.`} title="How I launched it" answer="An app people cannot understand or trust does not get used. So I gave RoamTrail a website, guides, articles, videos and a social media plan.">
+<Base title="RoamTrail launch: website, content and videos | Logeshkumar Sivakumar" description="How RoamTrail was presented to people: its website, guides, articles and videos.">
+  <PageHead meta={`By Logeshkumar Sivakumar. Last updated ${updated}.`} title="How I launched it" answer="An app people cannot understand or trust does not get used. So I gave RoamTrail a website, guides, articles and videos.">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I launched it</span></nav>
   </PageHead>
   <Series />
@@ -35,12 +29,6 @@ const reuse = [
     <p>21 videos: 12 widescreen ones, including a five minute walkthrough with a computer generated voice, and 9 vertical shorts. Seven short animations explain single ideas.</p>
     <Videos />
     <p><a class="more" href={`${app}videos/`}>See all videos</a></p>
-
-    <h2 id="reuse">How did one piece of work serve many places?</h2>
-    <ol class="flow">{reuse.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
-
-    <h2>What is the social media plan?</h2>
-    <p class="statement">A 12 week calendar of 68 posts, planned and ready to start, with a few channels chosen to suit one person. No bought followers, paid reach or giveaways.</p>
   </article>
 
   <Onward href="/work/roamtrail/" label="Back to RoamTrail" pills={[['/contact/', 'Contact']]} />
