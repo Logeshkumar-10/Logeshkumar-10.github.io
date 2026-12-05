@@ -8,6 +8,11 @@ export function getStaticPaths() {
   return articles.map((a, i) => ({ params: { slug: a.slug }, props: { a, next: articles[(i + 1) % articles.length] } }));
 }
 const { a, next } = Astro.props;
+// Imported series notes were empty or pointed off site; replaced by on-site previous and next links.
+const body = a.body.replace(/<h2>(Previous|Next) in (the |this )?series:[^<]*<\/h2>/gi, '').replace(/<p>(<strong>)?(Previous|Next) in this series[\s\S]*?<\/p>/gi, '');
+const part = Number(a.slug.match(/^fabric-foundations-(\d+)$/)?.[1]);
+const near = (n: number) => articles.find((x) => x.slug === `fabric-foundations-${n}`);
+const series = part ? ([['Previous', near(part - 1)], ['Next', near(part + 1)]] as const).filter(([, x]) => x) : [];
 ---
 
 <Base title={`${a.title} | Logeshkumar Sivakumar`} description={a.summary}>
@@ -16,7 +21,8 @@ const { a, next } = Astro.props;
   </PageHead>
   <article class="sheet">
     {a.cover && <img class="cover" src={a.cover} width="1200" height="675" alt="" />}
-    <Fragment set:html={a.body} />
+    <Fragment set:html={body} />
+    {series.map(([way, x]) => <p>{way} in this series: <a href={`/writing/${x!.slug}/`}>{x!.title}</a></p>)}
   </article>
   <Onward href="/writing/" label="All articles" pills={[[`/writing/${next.slug}/`, 'Next article'], ['/work/', 'Work'], ['/contact/', 'Contact']]} />
   <script>

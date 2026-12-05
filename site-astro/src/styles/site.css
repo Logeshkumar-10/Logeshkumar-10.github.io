@@ -369,12 +369,12 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
 
 /* three lead projects: equal cards with direct links to every part */
 .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: 1.25rem; list-style: none; padding: 0; margin: 2rem 0 0; }
-.trio > li { display: flex; flex-direction: column; min-width: 0; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
+.trio > li { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; align-content: start; min-width: 0; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
 .trio img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-s); border: 1px solid var(--line); margin-bottom: 1rem; }
 .trio h3 { margin: 0 0 0.5rem; }
 .trio > li > p { margin: 0 0 1rem; }
 .trio > li > .claim { margin-bottom: 0.25rem; }
-.trio .open { margin-top: auto; text-align: center; justify-content: center; }
+.trio .open { align-self: end; text-align: center; justify-content: center; }
 .trio ul { display: flex; flex-wrap: wrap; gap: 0 1rem; list-style: none; padding: 0.75rem 0 0; margin: 1rem 0 0; border-top: 1px solid var(--line); font-size: 0.9375rem; }
 .trio ul a { display: inline-block; padding-block: 0.5rem; color: var(--link); }
 .btn.open { background: transparent; border: 2px solid var(--link); color: var(--link); }
@@ -388,3 +388,5 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
 .timeline h3 { margin: 0 0 0.5rem; }
 .timeline ul { margin: 0; padding-left: 1.1rem; }
 @media (max-width: 600px) { .timeline > li { grid-template-columns: minmax(0, 1fr); } .timeline .year { padding: 0 0 0.25rem 1.75rem; border-left: 2px solid var(--line); } }
+.jump { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.jump .btn { min-height: 44px; padding-inline: 1.1rem; font-size: 0.9375rem; }

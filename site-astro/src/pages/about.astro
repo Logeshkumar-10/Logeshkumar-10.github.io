@@ -68,7 +68,11 @@ const awards = [
 ---
 
 <Base title="About Logeshkumar Sivakumar: experience and skills" description="Experience, skills, Microsoft Fabric certifications, awards and education of Logeshkumar Sivakumar.">
-  <PageHead title="About" answer="A mechanical engineer who taught himself data, and now enjoys putting new technology to work." />
+  <PageHead title="About" answer="I am a mechanical engineer who taught myself data, and now enjoy putting new technology to work.">
+    <nav class="jump" slot="after" aria-label="On this page">
+      {[['experience', 'Experience'], ['skills', 'Skills'], ['certifications', 'Certifications'], ['awards', 'Awards and education']].map(([id, name]) => <a class="btn ghost" href={`#${id}`}>{name}</a>)}
+    </nav>
+  </PageHead>
   <section class="wrap reading">
     <p>I studied mechanical engineering. COVID kept us away from campus, and I missed the practical side of the course. I used that time to learn the non-coding side of IT.</p>
     <p>I started with Excel, tracking CGPA, attendance and results for my department. Then came SQL, Tableau and Power BI, and many data challenges. All of it was before AI tools: blogs, YouTube, forums and a lot of trial and error. By the end of college I knew data was my field.</p>
@@ -91,11 +95,11 @@ const awards = [
       ))}
     </div>
   </section>
-  <section class="wrap section">
+  <section class="wrap section" id="skills">
     <h2>Skills</h2>
     <ul class="info">{skills.map(([name, list]) => <li><h3>{name}</h3><p>{list}</p></li>)}</ul>
   </section>
-  <section class="wrap section">
+  <section class="wrap section" id="certifications">
     <h2>Certifications</h2>
     <ul class="cards">
       {certs.map(([code, text, href]) => (
@@ -103,7 +107,7 @@ const awards = [
       ))}
     </ul>
   </section>
-  <section class="wrap section">
+  <section class="wrap section" id="awards">
     <h2>Awards and education</h2>
     <ul class="info">{awards.map(([name, list]) => <li><h3>{name}</h3><ul>{(list as string[]).map((x) => <li class="plain">{x}</li>)}</ul></li>)}</ul>
   </section>

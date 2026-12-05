@@ -43,7 +43,7 @@ const builds = [
   },
 ];
 const pick = (name: string) => earlier.find((g) => g.name === name)!.items;
-const preAi = pick('Power BI dashboards').filter((i) => i.href !== '/work/ipl/');
+const preAi = pick('Power BI dashboards');
 const college = [
   ...pick('Where it started: B.E. Mechanical Engineering'),
   { date: 'College', title: 'Department tools in Excel', text: 'A CGPA calculator, an attendance tracker and result analysis dashboards, learned from blogs and videos.', href: 'https://github.com/Logeshkumar-10/excel-projects' },
@@ -51,7 +51,11 @@ const college = [
 ---
 
 <Base title="Work: AI builds by Logeshkumar Sivakumar" description="RoamTrail, a free Android travel tracker, an AI-built Power BI report suite, Claude skills, an n8n workflow and earlier dashboards by Logeshkumar Sivakumar.">
-  <PageHead title="Work" answer="What I built, what my part was and what came out of it." />
+  <PageHead title="Work" answer="What I built, what my part was and what came out of it.">
+    <nav class="jump" slot="after" aria-label="On this page">
+      {[['projects', 'Lead projects'], ['ai', 'Other AI builds'], ['before-ai', 'Before AI'], ['college', 'College']].map(([id, name]) => <a class="btn ghost" href={`#${id}`}>{name}</a>)}
+    </nav>
+  </PageHead>
 
   <section class="wrap" id="projects">
     <h2>Three lead projects</h2>
@@ -65,6 +69,7 @@ const college = [
         <li id={b.id}>
           <h3>{b.title}</h3>
           <p>{b.does}</p>
+          <p><strong>Result:</strong> {b.result}</p>
           {b.link && <a class="more" href={b.link[0]}>{b.link[1]}</a>}
         </li>
       ))}
@@ -80,7 +85,7 @@ const college = [
           {i.date && <p class="date">{i.date}</p>}
           <h3>{i.title}</h3>
           <p>{i.text}</p>
-          {i.href && <a class="more" href={i.href}>Open</a>}
+          {i.href && <a class="more" href={i.href}>{i.href!.startsWith('http') ? 'Open on GitHub' : 'Open'}</a>}
         </li>
       ))}
     </ul>
@@ -95,7 +100,7 @@ const college = [
           {i.date && <p class="date">{i.date}</p>}
           <h3>{i.title}</h3>
           <p>{i.text}</p>
-          {i.href && <a class="more" href={i.href}>Open</a>}
+          {i.href && <a class="more" href={i.href}>{i.href!.startsWith('http') ? 'Open on GitHub' : 'Open'}</a>}
         </li>
       ))}
     </ul>
@@ -109,7 +114,7 @@ const college = [
           {i.date && <p class="date">{i.date}</p>}
           <h3>{i.title}</h3>
           <p>{i.text}</p>
-          {i.href && <a class="more" href={i.href}>Open</a>}
+          {i.href && <a class="more" href={i.href}>{i.href!.startsWith('http') ? 'Open on GitHub' : 'Open'}</a>}
         </li>
       ))}
     </ul>

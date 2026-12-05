@@ -14,9 +14,13 @@ const groups = [
 ---
 
 <Base title="Articles by Logeshkumar Sivakumar" description="Articles on Microsoft Fabric, Power BI, AI assisted reporting and automation.">
-  <PageHead title="Articles" answer="Notes on Microsoft Fabric, Power BI and putting AI to work." />
+  <PageHead title="Articles" answer="Notes on Microsoft Fabric, Power BI and putting AI to work.">
+    <nav class="jump" slot="after" aria-label="On this page">
+      {groups.map(([name, , list], n) => <a class="btn ghost" href={`#group-${n + 1}`}>{name} ({list.length})</a>)}
+    </nav>
+  </PageHead>
   {groups.map(([name, about, list], n) => (
-    <section class:list={['wrap', { section: n > 0 }]}>
+    <section class:list={['wrap', { section: n > 0 }]} id={`group-${n + 1}`}>
       <h2>{name}</h2>
       <p class="lead">{about}</p>
       <ul class="cards featured">
