@@ -602,3 +602,17 @@ a.more::after, .frame span.more::after { content: none; }
   .after > a.more:hover, article > p > a.more:hover { transform: translateY(-2px); }
 }
 @media (prefers-reduced-motion: reduce) { .lessons > div, a.more { transition: none !important; transform: none !important; } }
+/* One spacing system: 24px under section titles, 24px inside cards, 16px above a button. */
+main .info > li, main .cards > li, main .shots > li, main .trio > li, main .lessons > div, main .features > li, main .flow > li, main .series.tabs ~ article .case, main article.story .case, main .calls > li { padding: 1.5rem; }
+main section > h2, main article > h2, main article.reading > h2, main .series.tabs ~ article > h2, main article.story > h2 { margin-bottom: 1.5rem; }
+main section > h2 + *, main article > h2 + * { margin-top: 0; }
+main section > h2:has(+ .lead), main article > h2:has(+ .lead) { margin-bottom: 0.75rem; }
+main section > h2 + .lead + * { margin-top: 1.5rem; }
+main :is(p, h3, ul, ol, dl, figure, div):has(+ a.more), main li > :is(p, ul):has(+ .btn) { margin-bottom: 1rem; }
+@media (max-width: 600px) { main .info > li, main .cards > li, main .trio > li, main .lessons > div, main .features > li, main .flow > li, main .series.tabs ~ article .case, main article.story .case { padding: 1.25rem; } }
+main li > p:has(+ a.more):has(+ a), main li > p:has(+ .btn):has(+ a) { margin-bottom: 1rem; }
+/* Four cards sit as 2 by 2 or 4 across, never 3 and 1. */
+@media (min-width: 700px) { .info:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+main li > p:not(.date):has(+ a.more) { margin-bottom: 1rem; }
+main :is(section, article) > h2 + [class]:not(p) { margin-top: 0; }
+main section.wrap > h2 + p, main section.wrap > h2 + p.lead { margin-top: 0; }
