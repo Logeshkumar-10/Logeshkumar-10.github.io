@@ -29,6 +29,7 @@ const parts = [
     <div>
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <span aria-current="page">RoamTrail</span></nav>
       <h1>See everywhere you have been</h1>
+      <p class="meta">Last updated {updated}.</p>
       <p class="lead">RoamTrail is a free Android app that clears fog from your map as you travel. I took it from one sentence to a public release, as its product owner and builder, working with AI assistance.</p>
       <div class="actions">
         <a class="btn sun" href="/work/roamtrail/case-study/">Read the case study</a>
@@ -72,7 +73,6 @@ const parts = [
     <h2>See it in use</h2>
     <Videos />
     <div class="actions">{links.map(([href, text]) => <a class="btn line" href={href}>{text}</a>)}</div>
-    <p class="meta">Last updated {updated}.</p>
   </section>
 
   <Onward href="/work/roamtrail/case-study/" label="Read the case study" pills={[['/work/', 'All work'], ['/contact/', 'Contact']]} />

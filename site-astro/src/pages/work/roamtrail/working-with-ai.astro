@@ -63,14 +63,12 @@ const habits = [
 ---
 
 <Base title="RoamTrail: how I used Claude chat and Claude Code | Logeshkumar Sivakumar" description="Who did what, how short inputs became shipped features, and the habits that kept AI use efficient.">
-  <PageHead title="How I used AI" answer="I planned in Claude chat and built with Claude Code. I set the direction, gave the inputs one at a time and decided what stayed.">
+  <PageHead meta={`By Logeshkumar Sivakumar. Last updated ${updated}.`} title="How I used AI" answer="I planned in Claude chat and built with Claude Code. I set the direction, gave the inputs one at a time and decided what stayed.">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I used AI</span></nav>
   </PageHead>
   <Series />
 
   <article class="wrap reading">
-    <p class="meta">By Logeshkumar Sivakumar. Last updated {updated}.</p>
-
     <h2>How did Claude chat and Claude Code ship the product?</h2>
     <p>I used two tools for two jobs. Chat was where I decided what to build. Claude Code was where it got built. The move came early: chat could not produce an installable Android app in its own workspace, so the plan became a project built on my computer.</p>
     <ol class="flow">{journey.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>

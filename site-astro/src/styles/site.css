@@ -276,7 +276,8 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
 }
 .build video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-s); background: var(--ink); }
 .scroll { overflow-wrap: normal; }
-.reading .meta + h2 { margin-top: 1.5rem; padding-top: 0; border-top: 0; }
+.reading > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.pagehead .meta { margin-top: 0.5rem; color: var(--on-ink-2); }
 .wrap.reading { width: min(46rem, 100% - 2.5rem); }
 .decision.shown { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 2rem; align-items: center; }
 .decision { padding-block: 0.5rem 1.5rem; scroll-margin-top: 5.25rem; }

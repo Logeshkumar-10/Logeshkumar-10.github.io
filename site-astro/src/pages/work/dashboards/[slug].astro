@@ -1,0 +1,61 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Onward from '../../../components/Onward.astro';
+import { dashboards } from '../../../data/dashboards';
+
+export function getStaticPaths() {
+  return dashboards.map((d, i) => ({ params: { slug: d.slug }, props: { d, next: dashboards[(i + 1) % dashboards.length] } }));
+}
+const { d, next } = Astro.props;
+const repo = 'https://github.com/Logeshkumar-10/Power-BI-Dashboards/blob/main';
+---
+
+<Base title={`${d.title}: Power BI report | Logeshkumar Sivakumar`} description={d.summary}>
+  <PageHead meta={`Power BI, ${d.date}. Designed by Logeshkumar Sivakumar without AI.`} title={d.title} answer={d.summary}>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <span aria-current="page">{d.title}</span></nav>
+  </PageHead>
+
+  <article class="wrap reading">
+    {d.live && (
+      <>
+        <h2 id="live">Live report</h2>
+        <iframe class="report" src={d.live} title={`${d.title}, live Power BI report`} loading="lazy" allowfullscreen></iframe>
+        <p><a class="more" href={d.live}>Open it full screen</a></p>
+      </>
+    )}
+    {!d.live && (
+      <>
+        <h2 id="view">The report</h2>
+        <p>{d.shots ? 'This report has no public live link, so here is how it looks.' : 'This report has no public live link. You can download the file below.'}</p>
+        {d.shots?.map(([img, w, h, alt]) => <figure><img src={`/assets/dashboards/${img}.jpg`} width={w} height={h} alt={alt} loading="lazy" /></figure>)}
+      </>
+    )}
+
+    <h2 id="question">What does it answer?</h2>
+    <p>{d.question}</p>
+
+    <h2 id="data">About the dataset</h2>
+    <p>{d.data}</p>
+    <p><strong>Source:</strong> {d.source[1] ? <a href={d.source[1]}>{d.source[0]}</a> : d.source[0]}.</p>
+
+    <h2 id="report">Inside the report</h2>
+    <dl>{d.pages.map(([n, t]) => (<><dt>{n}</dt><dd>{t}</dd></>))}</dl>
+
+    {d.findings.length > 0 && (
+      <>
+        <h2 id="findings">What the data shows</h2>
+        <ul>{d.findings.map((f) => <li>{f}</li>)}</ul>
+      </>
+    )}
+
+    <h2 id="craft">Design and modelling choices</h2>
+    <ul>{d.craft.map((c) => <li>{c}</li>)}</ul>
+
+    <h2 id="files">Files</h2>
+    <p><a class="more" href={`${repo}/pbix/${d.file}.pbix`}>Download the PBIX from GitHub</a></p>
+    {d.pdf && <p><a class="more" href={`${repo}/files/${d.pdf}.pdf`}>See the PDF walkthrough</a></p>}
+  </article>
+
+  <Onward href={`/work/dashboards/${next.slug}/`} label={`Next: ${next.title}`} pills={[['/work/', 'All work'], ['/contact/', 'Contact']]} />
+</Base>
