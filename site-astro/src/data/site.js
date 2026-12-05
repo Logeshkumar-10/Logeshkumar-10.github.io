@@ -13,5 +13,5 @@ export const nav = [['/', 'Home'], ['/work/', 'Projects'], ['/about/', 'About'],
 export const footer = [
   ['Site', nav],
   ['Projects', [['/work/roamtrail/', 'RoamTrail'], ['/work/report-suite/', 'Report suite'], ['/work/skills/#dataset', 'Demo Dataset Creator'], ['/work/skills/#model', 'Semantic Model Builder'], ['/work/#leads', 'Lead enrichment'], ['/work/', 'All projects', 'button']]],
-  ['Elsewhere', [[site.linkedin, 'LinkedIn'], [site.github, 'GitHub'], ['https://www.kaggle.com/logeshkumar04', 'Kaggle'], ['https://mavenshowcase.com/profile/68412380-5091-70e5-c195-c8a36727fc9a', 'Maven Showcase'], [site.cv, 'CV (PDF)']]],
+  ['Elsewhere', [[site.linkedin, 'LinkedIn'], [site.github, 'GitHub'], ['https://www.kaggle.com/logeshkumar04', 'Kaggle'], [site.cv, 'CV (PDF)']]],
 ];

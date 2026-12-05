@@ -3,12 +3,12 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Email from '../components/Email.astro';
 import Onward from '../components/Onward.astro';
+import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 
 const places = [
-  ['GitHub', site.github],
-  ['Kaggle', 'https://www.kaggle.com/logeshkumar04'],
-  ['Maven Showcase', 'https://mavenshowcase.com/profile/68412380-5091-70e5-c195-c8a36727fc9a'],
+  ['GitHub', site.github, 'brand-github'],
+  ['Kaggle', 'https://www.kaggle.com/logeshkumar04', 'database'],
 ];
 ---
 
@@ -18,9 +18,9 @@ const places = [
   </PageHead>
   <section class="wrap">
     <h2>Find my work online</h2>
-    <ul class="links plain">
-      {places.map(([name, href]) => <li><a href={href}>{name}</a></li>)}
-    </ul>
+    <div class="actions">
+      {places.map(([name, href, icon]) => <a class="btn" href={href}><Icon name={icon} />{name}</a>)}
+    </div>
   </section>
   <Onward href="/work/" label="View my projects" pills={[['/about/', 'About'], ['/writing/', 'Articles']]} />
 </Base>
