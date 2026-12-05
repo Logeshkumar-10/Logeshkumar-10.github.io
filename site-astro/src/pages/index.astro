@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Email from '../components/Email.astro';
+import Projects from '../components/Projects.astro';
+import articles from '../content/articles.json';
 import { site } from '../data/site';
 
 const strengths = [
@@ -9,7 +11,11 @@ const strengths = [
   ['Product thinking', 'Requirements, testing, root cause, 300+ product inputs and a released app of my own.', '/work/roamtrail/case-study/', 'See how I run a product'],
   ['Customers and enablement', 'Demos, proofs of concept, migration support, training, webinars, videos and campaigns.', '/about/#experience', 'See what I delivered'],
 ];
-const journey = ['Mechanical engineering', 'Excel for my department', 'SQL', 'Tableau', 'Power BI', 'IoT data on ships', 'Lumel', 'Microsoft Fabric', 'AI', 'RoamTrail'];
+const journey = [
+  ['College', 'Mechanical engineering', 'Excel for my department, then SQL, Tableau and Power BI, all self taught.'],
+  ['First roles', 'Data from ships to BI', 'IoT sensor alerts at Alpha Ori, then reports, product and customers at Lumel.'],
+  ['Now', 'Fabric, AI and my own app', 'Microsoft Fabric from preview, Claude skills, and RoamTrail from idea to release.'],
+];
 const steps = [
   ['Ask', 'Who will use it, and what do they need to decide or do?'],
   ['Learn', 'Understand the new technology properly before relying on it.'],
@@ -17,9 +23,11 @@ const steps = [
   ['Test', 'Use it the way a real user would.'],
   ['Hand over', 'Turn it into a process others can follow.'],
 ];
+const fabric = articles.find((a) => a.slug.startsWith('fabric-foundations'))!;
 const posts = [
-  { href: '/writing/an-al-assisted-workflow-for-real-business-reporting-beyond/', title: 'An AI assisted workflow for business reporting', img: 'post-workflow.jpg' },
-  { href: '/writing/enterprise-power-bi-demo-automation-with-claude-dataset/', title: 'Demo automation with Claude', img: 'post-demo.jpg' },
+  { href: `/writing/${fabric.slug}/`, title: fabric.title, img: fabric.cover },
+  { href: '/writing/an-al-assisted-workflow-for-real-business-reporting-beyond/', title: 'An AI assisted workflow for business reporting', img: '/assets/post-workflow.jpg' },
+  { href: '/writing/enterprise-power-bi-demo-automation-with-claude-dataset/', title: 'Demo automation with Claude', img: '/assets/post-demo.jpg' },
 ];
 ---
 
@@ -48,39 +56,7 @@ const posts = [
 
   <section class="wrap section" id="projects">
     <h2>Three projects that show how I work</h2>
-    <div class="bento">
-      <article class="tile wide lead-card app-lead">
-        <div>
-          <p class="claim">I can build and ship a product</p>
-          <h3>RoamTrail, my Android app</h3>
-          <p>A travel tracker I took from a midnight idea to a public release: planning, design, testing, backups to your own cloud drive, a website, guides and videos. Built with AI assistance.</p>
-          <a class="more" href="/work/roamtrail/">See the app and case study</a>
-        </div>
-        <div class="fan">
-          <img src="/assets/roamtrail/home-light.webp" width="1080" height="1350" alt="RoamTrail home screen with city coverage and totals." />
-          <img src="/assets/roamtrail/map-mint-breeze-light.webp" width="1080" height="1350" alt="RoamTrail map with cleared paths through fog." />
-          <img src="/assets/roamtrail/city-light.webp" width="1080" height="1350" alt="RoamTrail city coverage page." />
-        </div>
-      </article>
-      <article class="tile wide">
-        <div>
-          <p class="claim">I can direct AI with Power BI</p>
-          <h3>Dubai real estate report suite</h3>
-          <p>39 reports and 141 pages on one model for a fictional company. I set what each department needs, the layouts, charts and rules. AI built them and I signed each one off.</p>
-          <a class="more" href="/work/report-suite/">See the suite and case study</a>
-        </div>
-        <img src="/assets/cover-report-suite.jpg" width="1280" height="720" alt="Title screen of the report suite video, headed Reports as code." loading="lazy" />
-      </article>
-      <article class="tile wide">
-        <div>
-          <p class="claim">I can build without AI</p>
-          <h3>IPL player and team stats</h3>
-          <p>15 seasons, built in 2023 without AI. I learned the sport from friends, hunted for data and typed some tables myself. It helped me get my first full-time BI role.</p>
-          <a class="more" href="/work/ipl/">Read the case study and try the report</a>
-        </div>
-        <img src="/assets/ipl/match-summary.jpg" width="1250" height="691" alt="IPL report Match Summary page with scores, tables and runs by over." loading="lazy" />
-      </article>
-    </div>
+    <Projects />
   </section>
 
   <section class="wrap section">
@@ -92,7 +68,9 @@ const posts = [
 
   <section class="wrap section">
     <h2>How I got here</h2>
-    <ol class="path">{journey.map((j) => <li>{j}</li>)}</ol>
+    <ol class="flow">
+      {journey.map(([when, title, text]) => (<li><p class="when">{when}</p><strong>{title}</strong><span>{text}</span></li>))}
+    </ol>
     <p><a class="more" href="/about/">Read the story</a></p>
   </section>
 
@@ -108,12 +86,13 @@ const posts = [
     <ul class="cards">
       {posts.map((p) => (
         <li>
-          <img src={`/assets/${p.img}`} width="1200" height="675" alt="" loading="lazy" />
+          <img src={p.img} width="1200" height="675" alt="" loading="lazy" />
           <h3>{p.title}</h3>
           <a class="more" href={p.href}>Read the article</a>
         </li>
       ))}
     </ul>
+    <p><a class="btn open" href="/writing/">See all articles</a></p>
   </section>
 
   <section class="band contact">

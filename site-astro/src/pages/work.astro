@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Projects from '../components/Projects.astro';
 import PageHead from '../components/PageHead.astro';
 import Onward from '../components/Onward.astro';
 import earlier from '../content/earlier.json';
@@ -52,74 +53,22 @@ const college = [
 <Base title="Work: AI builds by Logeshkumar Sivakumar" description="RoamTrail, a free Android travel tracker, an AI-built Power BI report suite, Claude skills, an n8n workflow and earlier dashboards by Logeshkumar Sivakumar.">
   <PageHead title="Work" answer="What I built, what my part was and what came out of it." />
 
-  <section class="wrap" id="roamtrail">
-    <article class="lead-box app-lead">
-      <div>
-        <h2>RoamTrail, my Android app</h2>
-        <p>A free travel tracker that clears fog from your map as you travel.</p>
-        <dl>
-          <dt>My part</dt><dd>Product owner and builder, with AI assistance.</dd>
-          <dt>Result</dt><dd>A public release with a website, 28 guides, 16 articles and 21 videos.</dd>
-        </dl>
-        <a class="more" href="/work/roamtrail/">See the project and case study</a>
-      </div>
-      <div class="fan">
-        <img src="/assets/roamtrail/home-light.webp" width="1080" height="1350" alt="RoamTrail home screen with city coverage and totals." />
-        <img src="/assets/roamtrail/map-mint-breeze-light.webp" width="1080" height="1350" alt="RoamTrail map with cleared paths through fog." />
-        <img src="/assets/roamtrail/city-light.webp" width="1080" height="1350" alt="RoamTrail city coverage page." />
-      </div>
-    </article>
-  </section>
-
-  <section class="wrap section" id="suite">
-    <article class="box build">
-      <div>
-        <h2>AI-built Power BI report suite</h2>
-        <p>39 reports and 141 pages on one shared semantic model, for a fictional Dubai property group.</p>
-        <dl>
-          <dt>My part</dt><dd>The questions, the design rules, the review and the final sign off.</dd>
-          <dt>Result</dt><dd>Pages, visuals and themes are generated from code, and a rulebook checks every build.</dd>
-        </dl>
-        <a class="more" href="/work/report-suite/">See the project and case study</a>
-      </div>
-      <div>
-        <video controls preload="none" playsinline poster="/assets/cover-report-suite.jpg" aria-label="98 second developer view of the report suite">
-          <source src="/assets/video/dubai-developer-view.mp4" type="video/mp4" />
-          <a href="/assets/video/dubai-developer-view.mp4">Download the video</a>
-        </video>
-        <p class="meta">A 98 second developer view. It has music and no narration.</p>
-      </div>
-    </article>
-  </section>
-
-  <section class="wrap section" id="ipl">
-    <article class="box build">
-      <div>
-        <h2>IPL player and team stats</h2>
-        <p>15 seasons in one Power BI report, built in 2023 without AI.</p>
-        <dl><dt>My part</dt><dd>Everything: finding data, typing missing tables, modelling and design.</dd><dt>Result</dt><dd>It helped me get my first full-time BI role.</dd></dl>
-        <a class="more" href="/work/ipl/">Read the case study</a>
-      </div>
-      <img src="/assets/ipl/match-summary.jpg" width="1250" height="691" alt="IPL report Match Summary page." loading="lazy" />
-    </article>
+  <section class="wrap" id="projects">
+    <h2>Three lead projects</h2>
+    <Projects />
   </section>
 
   <section class="wrap section" id="ai">
-    <h2>AI builds</h2>
-    <p class="lead">The code for the two Claude skills is private. I can walk you through it.</p>
-    <div class="stack">
+    <h2>Other AI builds</h2>
+    <ul class="info">
       {builds.map((b) => (
-        <article class:list={['box', 'build', { solo: !b.img }]} id={b.id}>
-          {b.img && <img src={`/assets/${b.img}`} width="1200" height="675" alt={`${b.title} overview.`} loading="lazy" />}
-          <div>
-            <h3>{b.title}</h3>
-            <p>{b.does}</p>
-            <dl><dt>My part</dt><dd>{b.part}</dd><dt>Result</dt><dd>{b.result}</dd></dl>
-            {b.link && <a class="more" href={b.link[0]}>{b.link[1]}</a>}
-          </div>
-        </article>
+        <li id={b.id}>
+          <h3>{b.title}</h3>
+          <p>{b.does}</p>
+          {b.link && <a class="more" href={b.link[0]}>{b.link[1]}</a>}
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
 
   <section class="wrap section" id="before-ai">
