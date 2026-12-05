@@ -689,3 +689,11 @@ main p, main li, main dd { text-wrap: pretty; }
   .btn { min-height: 44px; }
   main .stack h3.company { font-size: 1.25rem; }
 }
+
+/* Contact: copy sits beside the address; profile links in one row */
+.copy { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: 0.25rem; vertical-align: middle; background: none; border: 0; border-radius: 50%; color: inherit; cursor: pointer; }
+.copy[hidden] { display: none; }
+.copy:hover { background: var(--veil); }
+.links.plain { list-style: none; padding: 0; margin-top: 0.75rem; }
+.panel.pagehead:has(.address) { padding-bottom: 1rem; }
+.panel.pagehead:has(.address) .copied { margin: 0.5rem 0 0; }
