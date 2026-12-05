@@ -41,9 +41,17 @@ const certs = [
   ['DP-700', 'Fabric Data Engineer Associate. Issued August 2025, expires August 2027.', 'https://learn.microsoft.com/api/credentials/share/en-us/LogeshkumarSivakumar-1615/11744A8FF7A57819?sharingId=A4EDB148F9409CAA'],
 ];
 const awards = [
-  ['Awards at Lumel', ['Being Awesome, August 2025', 'Above and Beyond, December 2024', 'High Five, May 2024']],
-  ['Competitions', ['Runner-up for Lumel, FP20 Analytics Challenge, February 2024', 'Finalist, L&T Techgium 6th Edition, 2023', 'Finalist, VisionTech Fest TechThon, 2022']],
-  ['Education', ['B.E. Mechanical Engineering, 2019 to 2023', 'Sona College of Technology, Salem', 'GPA 9.08 out of 10']],
+  ['Being Awesome', 'August 2025'], ['Above and Beyond', 'December 2024'], ['High Five', 'May 2024'],
+];
+const contests = [
+  ['Runner-up', 'FP20 Analytics Challenge, for Lumel', 'February 2024'],
+  ['Finalist', 'L&T Techgium, 6th Edition', '2023'],
+  ['Finalist', 'VisionTech Fest TechThon', '2022'],
+];
+const chapters = [
+  ['College', 'Taught myself data', 'When COVID kept us away from campus, I learned Excel for my department, then SQL, Tableau and Power BI through data challenges, blogs, videos and forums. All before AI tools.'],
+  ['First roles', 'From ships to products', 'At Alpha Ori, marine engineering met data. At Lumel I grew from building reports to shaping products, supporting customers and training teams.'],
+  ['Today', 'New technology into products', 'I learned Microsoft Fabric from its preview and started building with AI. What I enjoy most is understanding something new and putting it to work.'],
 ];
 ---
 
@@ -91,15 +99,28 @@ const awards = [
   </section>
   <section class="wrap section" id="awards">
     <h2>Awards and education</h2>
-    <ul class="info">{awards.map(([name, list]) => <li><h3>{name}</h3><ul>{(list as string[]).map((x) => <li class="plain">{x}</li>)}</ul></li>)}</ul>
+    <div class="school">
+      <div>
+        <h3>B.E. Mechanical Engineering</h3>
+        <p>Sona College of Technology, Salem. 2019 to 2023.</p>
+      </div>
+      <p class="gpa"><strong>9.08</strong> GPA out of 10</p>
+    </div>
+    <div class="honours">
+      <div>
+        <h3>Competitions</h3>
+        <ul>{contests.map(([rank, name, when]) => <li><span class="rank">{rank}</span><strong>{name}</strong><span class="when">{when}</span></li>)}</ul>
+      </div>
+      <div>
+        <h3>Awards at Lumel</h3>
+        <ul>{awards.map(([name, when]) => <li><span class="rank">Award</span><strong>{name}</strong><span class="when">{when}</span></li>)}</ul>
+      </div>
+    </div>
   </section>
   <section class="wrap section" id="story">
     <h2>My story</h2>
-    <div class="story-text">
-      <p>I studied mechanical engineering. When COVID kept us away from campus, I used the time to learn data: Excel for my department, then SQL, Tableau and Power BI, and many data challenges. It was all before AI tools, through blogs, videos, forums and a lot of practice.</p>
-      <p>At Alpha Ori, marine engineering met data. At Lumel I grew from building reports to shaping products, supporting customers and training teams, learned Microsoft Fabric from its preview and started building with AI.</p>
-      <p>What I enjoy most is taking a new technology, understanding it properly and putting it to work in a product. I like to travel, which is how <a href="/work/roamtrail/">RoamTrail</a> began.</p>
-    </div>
+    <ol class="chapters">{chapters.map(([stage, title, text]) => <li><p class="stage">{stage}</p><h3>{title}</h3><p>{text}</p></li>)}</ol>
+    <p class="after">I like to travel, which is how <a href="/work/roamtrail/">RoamTrail</a>, my own app, began.</p>
   </section>
   <Onward href="/contact/" label="Contact me" pills={[['/work/', 'Projects'], ['/writing/', 'Articles']]} />
 </Base>

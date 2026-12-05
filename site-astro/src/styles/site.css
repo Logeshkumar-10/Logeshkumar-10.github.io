@@ -635,3 +635,24 @@ main section.wrap > h2 + p, main section.wrap > h2 + p.lead { margin-top: 0; }
 main p, main li, main dd { text-wrap: pretty; }
 .panel.pagehead:has(.about-head) { margin-bottom: 0; }
 .about-head .btn { min-height: 44px; }
+/* Education as one navy panel, honours as ranked rows, story as three chapters. */
+.school { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.75rem 2rem; border-radius: var(--radius); background: linear-gradient(160deg, var(--ink), var(--ink-2)); color: var(--on-ink-2); }
+.school h3 { color: var(--on-ink); font-size: 1.25rem; margin: 0 0 0.35rem; }
+.school p { margin: 0; }
+.school .gpa strong { display: block; font: 700 2.5rem/1.1 var(--head); color: var(--sun); }
+.honours { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+.honours > div { padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
+.honours h3 { margin: 0 0 0.5rem; }
+.honours ul { list-style: none; padding: 0; margin: 0; }
+.honours li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 1rem; align-items: center; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+.honours .rank { grid-row: span 2; justify-self: start; padding: 0.3rem 0.75rem; border-radius: 999px; background: var(--apricot); color: var(--text); font-size: 0.875rem; font-weight: 600; }
+.honours li strong { color: var(--text); line-height: 1.4; }
+.honours .when { font-size: 0.875rem; color: var(--text-2); }
+.chapters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+.chapters li { padding: 1.5rem; border-radius: var(--radius); background: var(--mint); }
+.chapters li:nth-child(2) { background: var(--sky); }
+.chapters li:nth-child(3) { background: var(--apricot); }
+.chapters .stage { margin: 0 0 0.75rem; font-weight: 600; color: var(--link); }
+.chapters h3 { margin: 0 0 0.5rem; }
+.chapters p:last-child { margin: 0; line-height: 1.6; }
+@media (max-width: 800px) { .honours, .chapters { grid-template-columns: minmax(0, 1fr); } }
