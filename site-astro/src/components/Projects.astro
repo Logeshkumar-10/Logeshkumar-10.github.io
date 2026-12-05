@@ -11,8 +11,8 @@ const projects = [
   {projects.map((p) => (
     <li>
       <img src={p.img} width="1200" height="675" alt={p.alt} loading="lazy" />
-      <p class="claim">{p.claim}</p>
       <h3>{p.title}</h3>
+      <p class="claim">{p.claim}</p>
       <p>{p.text}</p>
       <p class="inside">{p.inside}</p>
       <a class="btn open" href={p.href}>{p.cta}</a>

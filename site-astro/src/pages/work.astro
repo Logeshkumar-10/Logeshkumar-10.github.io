@@ -59,7 +59,7 @@ const thumb = (href: string) => `/assets/thumbs/${href.split('/').filter(Boolean
       <p class="lead">What I built, what my part was and what came out of it.</p>
       <nav aria-label="On this page">
         <ul>
-          {[['projects', '3', 'Lead projects'], ['ai', String(builds.length), 'Other AI builds'], ['before-ai', String(preAi.length), 'Power BI before AI'], ['college', String(college.length), 'College projects']].map(([id, n, name]) => <li><a href={`#${id}`}><strong>{n}</strong>{name}</a></li>)}
+          {[['projects', 'Lead projects'], ['ai', 'Other AI builds'], ['before-ai', 'Power BI before AI'], ['college', 'College projects']].map(([id, name]) => <li><a class="btn ghost" href={`#${id}`}>{name}</a></li>)}
         </ul>
       </nav>
     </div>
@@ -69,7 +69,7 @@ const thumb = (href: string) => `/assets/thumbs/${href.split('/').filter(Boolean
   </section>
 
   <section class="wrap" id="projects">
-    <h2>Three lead projects</h2>
+    <h2>Lead projects</h2>
     <Projects />
   </section>
 
@@ -122,14 +122,14 @@ const thumb = (href: string) => `/assets/thumbs/${href.split('/').filter(Boolean
   </section>
 
   <section class="wrap section">
-    <h2>Full collections</h2>
-    <p class="lead">Files, workbooks and public profiles behind this work.</p>
+    <h2>Source files and profiles</h2>
+    <p class="lead">Report files, workbooks and public profiles for the work above.</p>
     <ul class="cards four">
       {pick('Full collections').map((i, n) => (
         <li>
           <span class="chip"><Icon name={['chart-bar', 'chart-dots', 'table', 'database'][n]} size={26} /></span>
-          <p class="count">{i.date}</p>
           <h3>{i.title}</h3>
+          <p class="count">{i.date}</p>
           <p>{i.text}</p>
           <a class="btn" href={i.href}>Open collection<span class="sr"> of {i.title}</span></a>
         </li>
