@@ -546,38 +546,41 @@ video.promo { width: 100%; max-width: 56rem; height: auto; aspect-ratio: 16 / 9;
 .series.tabs:has(+ article) ul a::after { content: none; }
 @media (max-width: 900px) { .series.tabs ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* RoamTrail sub pages: each section reads as its own block, with the decision standing out. */
-.series.tabs ~ article h2 { margin: 4.5rem 0 1.5rem; padding: 0; border: 0; font-size: clamp(1.625rem, 2.8vw, 2.125rem); }
-.series.tabs ~ article > h2:first-child { margin-top: 0; }
-.series.tabs ~ article > h2:first-child + p { margin: 0; padding: clamp(1.5rem, 4vw, 2.25rem); max-width: none; background: linear-gradient(160deg, var(--ink), var(--ink-2)); border-radius: var(--radius); color: var(--on-ink); font: 600 clamp(1.125rem, 2vw, 1.375rem)/1.55 var(--head); letter-spacing: -0.01em; }
-.series.tabs ~ article .case { margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
-.series.tabs ~ article .case h3 { margin: 0 0 1.25rem; }
+:is(.series.tabs ~ article, article.story) h2 { margin: 4.5rem 0 1.5rem; padding: 0; border: 0; font-size: clamp(1.625rem, 2.8vw, 2.125rem); }
+:is(.series.tabs ~ article, article.story) > h2:first-child { margin-top: 0; }
+:is(.series.tabs ~ article, article.story) > h2:first-child + p { margin: 0; padding: clamp(1.5rem, 4vw, 2.25rem); max-width: none; background: linear-gradient(160deg, var(--ink), var(--ink-2)); border-radius: var(--radius); color: var(--on-ink); font: 600 clamp(1.125rem, 2vw, 1.375rem)/1.55 var(--head); letter-spacing: -0.01em; }
+:is(.series.tabs ~ article, article.story) .case { margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
+:is(.series.tabs ~ article, article.story) .case h3 { margin: 0 0 1.25rem; }
 /* Decision chain: quiet rows, with the decision as one solid block. */
-.series.tabs ~ article .case dl.chain { display: block; margin: 0; border: 0; }
+:is(.series.tabs ~ article, article.story) .case dl.chain { display: block; margin: 0; border: 0; }
 .chain > div { margin-top: 1rem; }
-.series.tabs ~ article .case .chain dt { margin: 0; padding: 0; border: 0; font-size: 0.875rem; font-weight: 600; color: var(--link); }
-.series.tabs ~ article .case .chain dd { margin: 0.2rem 0 0; padding: 0; border: 0; max-width: none; }
+:is(.series.tabs ~ article, article.story) .case .chain dt { margin: 0; padding: 0; border: 0; font-size: 0.875rem; font-weight: 600; color: var(--link); }
+:is(.series.tabs ~ article, article.story) .case .chain dd { margin: 0.2rem 0 0; padding: 0; border: 0; max-width: none; }
 .chain > .decided { margin-block: 1.35rem; padding: 1.15rem 1.35rem; border-radius: var(--radius-s); background: var(--primary); }
-.series.tabs ~ article .case .chain .decided :is(dt, dd) { color: var(--on-primary); }
-.series.tabs ~ article .case .chain .decided dd { font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+:is(.series.tabs ~ article, article.story) .case .chain .decided :is(dt, dd) { color: var(--on-primary); }
+:is(.series.tabs ~ article, article.story) .case .chain .decided dd { font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
 /* Lessons: two plain cards, a short heading and one sentence. */
 .lessons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .lessons > div { padding: 1.35rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
-.series.tabs ~ article .lessons h3 { margin: 0 0 0.4rem; font-size: 1.125rem; }
+:is(.series.tabs ~ article, article.story) .lessons h3 { margin: 0 0 0.4rem; font-size: 1.125rem; }
 .lessons p { margin: 0; line-height: 1.55; }
 @media (max-width: 600px) { .lessons { grid-template-columns: minmax(0, 1fr); } }
 /* Same look on all four RoamTrail sub pages. */
-.series.tabs ~ article p.statement { margin: 0; max-width: none; padding: clamp(1.5rem, 4vw, 2.25rem); background: linear-gradient(160deg, var(--ink), var(--ink-2)); border-radius: var(--radius); color: var(--on-ink); font: 600 clamp(1.0625rem, 1.8vw, 1.25rem)/1.55 var(--head); }
-.series.tabs ~ article h2 + .lessons, .series.tabs ~ article .frame + .lessons { margin-top: 1rem; }
-.series.tabs ~ article .case .chain > .decided:first-child { margin-top: 0; }
-.series.tabs ~ article dl.timeline { padding: 0.5rem 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
-.series.tabs ~ article dl.timeline > :is(dt, dd):first-of-type { border-top: 0; }
-@media (max-width: 600px) { .series.tabs ~ article dl.timeline { grid-template-columns: minmax(0, 1fr); } .series.tabs ~ article dl.timeline dd { border-top: 0; padding-top: 0; } }
+:is(.series.tabs ~ article, article.story) p.statement { margin: 0; max-width: none; padding: clamp(1.5rem, 4vw, 2.25rem); background: linear-gradient(160deg, var(--ink), var(--ink-2)); border-radius: var(--radius); color: var(--on-ink); font: 600 clamp(1.0625rem, 1.8vw, 1.25rem)/1.55 var(--head); }
+:is(.series.tabs ~ article, article.story) h2 + .lessons, :is(.series.tabs ~ article, article.story) .frame + .lessons { margin-top: 1rem; }
+:is(.series.tabs ~ article, article.story) .case .chain > .decided:first-child { margin-top: 0; }
+:is(.series.tabs ~ article, article.story) dl.timeline { padding: 0.5rem 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
+:is(.series.tabs ~ article, article.story) dl.timeline > :is(dt, dd):first-of-type { border-top: 0; }
+@media (max-width: 600px) { :is(.series.tabs ~ article, article.story) dl.timeline { grid-template-columns: minmax(0, 1fr); } :is(.series.tabs ~ article, article.story) dl.timeline dd { border-top: 0; padding-top: 0; } }
 /* Calmer colour: the opening statement is a light panel, navy is kept for decisions. */
-.series.tabs ~ article > h2:first-child + p, .series.tabs ~ article p.statement { background: var(--sky); color: var(--text); }
-.series.tabs ~ article p.after-note { margin-top: 0; }
-.series.tabs ~ article .lessons > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.series.tabs ~ article .flow li:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: none; }
-.series.tabs ~ article .lessons li, .series.tabs ~ article .lessons p { max-width: none; }
-.series.tabs ~ article .models p + p { margin-top: 0.5rem; }
-.series.tabs ~ article .panel-table { padding: 0.5rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
-.series.tabs ~ article .panel-table tr:last-child :is(td) { border-bottom: 0; }
+:is(.series.tabs ~ article, article.story) > h2:first-child + p, :is(.series.tabs ~ article, article.story) p.statement { background: var(--sky); color: var(--text); }
+:is(.series.tabs ~ article, article.story) p.after-note { margin-top: 0; }
+:is(.series.tabs ~ article, article.story) .lessons > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+:is(.series.tabs ~ article, article.story) .flow li:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: none; }
+:is(.series.tabs ~ article, article.story) .lessons li, :is(.series.tabs ~ article, article.story) .lessons p { max-width: none; }
+:is(.series.tabs ~ article, article.story) .models p + p { margin-top: 0.5rem; }
+:is(.series.tabs ~ article, article.story) .panel-table { padding: 0.5rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
+:is(.series.tabs ~ article, article.story) .panel-table tr:last-child :is(td) { border-bottom: 0; }
+.features.wide { grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr)); }
+.features.wide img { max-width: 100%; }
+article.story .lessons dt { font-weight: 600; }

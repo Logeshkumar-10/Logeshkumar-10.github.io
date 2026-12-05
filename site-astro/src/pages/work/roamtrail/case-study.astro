@@ -64,9 +64,8 @@ const rest = [
     {cases.map((c) => (
       <section class="case" id={c.id}>
         <h3>{c.title}</h3>
-        <div class:list={['case-body', { shown: c.img }]}>
+        <div class="case-body">
           <dl class="chain">{c.chain.map(([n, t]) => (<div class:list={{ decided: n === 'What I decided' }}><dt>{n}</dt><dd>{t}</dd></div>))}</dl>
-          {c.img && <img src={`/assets/roamtrail/${c.img}-light.webp`} width="1080" height="1350" alt={c.alt} loading="lazy" />}
         </div>
       </section>
     ))}

@@ -1,5 +1,4 @@
 ---
-import Calls from '../../components/Calls.astro';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Onward from '../../components/Onward.astro';
@@ -16,49 +15,42 @@ const pages = [
 
 ---
 
-<Base title="IPL stats case study: a Power BI report built by hand | Logeshkumar Sivakumar" description="A 2023 Power BI report on 15 IPL seasons, built by hand: how it is organised, how the data is modelled and what it gave me.">
+<Base title="IPL stats case study: a Power BI report built by hand | Logeshkumar Sivakumar" description="A 2023 Power BI report on 15 IPL seasons, built by hand: the questions it answers, how it was built and what it gave me.">
   <PageHead meta="By Logeshkumar Sivakumar. Report built March 2023. Page updated 5 December 2026. A personal fan project, not affiliated with the IPL or the BCCI." title="IPL player and team stats" answer="15 seasons in one Power BI report, built in 2023 without AI and without a reference design. I hunted for the data, typed some of it in myself, and the work helped me get my job at Lumel.">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / <span aria-current="page">IPL case study</span></nav>
   </PageHead>
 
-  <Calls title="Problems I had to think through" calls={[
-    ['No single dataset had it all', 'No public dataset had everything the pages needed.', 'Collect pieces from different places, make them agree, and type the points table in myself.'],
-    ['A fan’s questions come first', 'Cricket sites answer one thing at a time: a scorecard here, a profile there.', 'Start from a match, then move to player, team, season and all time records in one report.'],
-  ]} />
+  <article class="wrap reading story">
+    <h2 id="question">What did I want to answer?</h2>
+    <p>Cricket sites answer one thing at a time. I wanted a fan to start from a match, then move to a player, a team, a season and the all time records in one place.</p>
 
-  <article class="wrap reading">
     <h2 id="live">Try the report</h2>
     <iframe class="report" src={live} title="IPL player and team stats, live Power BI report" loading="lazy" allowfullscreen></iframe>
     <p><a class="more" href={live}>Open it full screen</a></p>
     <p><a class="more" href="https://www.kaggle.com/datasets/logeshkumar04/ipl-analysis">Get the dataset on Kaggle</a></p>
+
+    <h2 id="decisions">Which problems did I solve?</h2>
+    <section class="case">
+      <h3>No single dataset had it all</h3>
+      <dl class="chain"><div><dt>What showed up</dt><dd>No public dataset had everything the pages needed.</dd></div><div class="decided"><dt>What I decided</dt><dd>Gather pieces from different places, make them agree, and create the missing tables myself.</dd></div></dl>
+    </section>
+    <section class="case">
+      <h3>A fan’s questions come first</h3>
+      <dl class="chain"><div><dt>What showed up</dt><dd>Fans jump from a match to a player to a season.</dd></div><div class="decided"><dt>What I decided</dt><dd>Connect them all in one report with one navigation.</dd></div></dl>
+    </section>
 
     <h2 id="without-ai">What was it like without AI?</h2>
     <p>There was no AI to ask. Nobody suggested a layout, wrote a measure or explained an error for me. I learned by searching, trying, breaking things and trying again.</p>
     <p>Finding the data was one of the hardest parts. No single public dataset had everything the pages needed, so I collected pieces from different places and made them agree. Where I could not get a table in the shape I needed, such as the points table, I created it myself by entering the values.</p>
 
     <h2 id="process">How did I build it?</h2>
-    <p>Every step was done by hand, in Excel files, Power Query and Power BI.</p>
     <ol class="flow">
-      <li><strong>Ask</strong><span>Decide what a fan wants to know about a match, a player, a team, a season and the league's history.</span></li>
-      <li><strong>Collect</strong><span>Search for public data and gather five files: deliveries, matches, batting innings, player details and a points table. I typed the points table in myself.</span></li>
-      <li><strong>Clean</strong><span>In Power Query, turn season labels such as 2007/08 into one year, unify a team’s spelling, treat “did not bat” and “absent” as blank, replace dashes with zero and remove unused columns.</span></li>
-      <li><strong>Model</strong><span>Shape the files into tables for each page and join them on match, player, team and season.</span></li>
-      <li><strong>Calculate</strong><span>Write 60 DAX measures for scores, overs, strike rates, averages and result sentences.</span></li>
-      <li><strong>Design</strong><span>Lay out the pages with one shared left rail, filters, toggles and custom tooltips.</span></li>
-      <li><strong>Publish</strong><span>Publish the report to the web and share the dataset on Kaggle.</span></li>
+      <li><strong>Ask</strong><span>Decide what a fan wants to know.</span></li>
+      <li><strong>Collect</strong><span>Gather public data and fill the gaps.</span></li>
+      <li><strong>Shape</strong><span>Clean and model it for each page.</span></li>
+      <li><strong>Design</strong><span>One layout, filters, toggles and tooltips.</span></li>
+      <li><strong>Publish</strong><span>Share the report and the dataset.</span></li>
     </ol>
-
-    <h2 id="question">What did I want to answer?</h2>
-    <p>Cricket sites answer one thing at a time: a scorecard here, a player profile there, a points table somewhere else. I wanted a fan to start from a match, then move to a player, a team, a season and the all time records in one place.</p>
-    <figure><img src="/assets/ipl/match-summary.jpg" width="1250" height="691" alt="Match Summary page with team and date filters, score cards, batting and bowling tables and runs by over." /><figcaption>Match Summary: one match, ball by ball.</figcaption></figure>
-
-    <h2 id="scale">How extensive is it?</h2>
-    <ul>
-      <li>950 matches from 2008 to 2022, with 225,954 deliveries.</li>
-      <li>656 batters across 20,922 innings records.</li>
-      <li>17 report pages: 9 full pages and 8 custom tooltip pages.</li>
-      <li>10 data tables and 60 DAX measures.</li>
-    </ul>
 
     <h2 id="navigation">How does a reader find things?</h2>
     <p>A left rail stays in the same place on every page: five sections, then links to the official IPL site, social accounts, Wikipedia, ESPN Cricinfo and Cricbuzz. Filters sit at the top, headline figures below them and detail tables underneath.</p>
@@ -70,19 +62,16 @@ const pages = [
       <figure><img src="/assets/ipl/all-time.jpg" width="1241" height="695" alt="All Time Records page with batting and bowling leaders." loading="lazy" /><figcaption>All Time Records.</figcaption></figure>
     </div>
 
-    <h2 id="model">How did I model the data?</h2>
-    <p>I had only ordinary web access, and the data did not arrive as one clean file. I worked from five:</p>
+    <h2 id="scale">How extensive is it?</h2>
     <ul>
-      <li>Ball by ball records: striker, bowler, runs, extras and wicket for each delivery.</li>
-      <li>Match information: season, venue, toss, result and player of the match.</li>
-      <li>Batting lines for each innings: runs, balls, fours, sixes and opposition.</li>
-      <li>Player details: date of birth, batting hand, bowling style and country.</li>
-      <li>A points table spreadsheet I created by entering the values: position, net run rate and titles.</li>
+      <li>950 matches from 2008 to 2022, with 225,954 deliveries.</li>
+      <li>656 batters across 20,922 innings records.</li>
+      <li>17 report pages: 9 full pages and 8 custom tooltip pages.</li>
+      <li>10 data tables and 60 DAX measures.</li>
     </ul>
-    <p>From these I made tables for what each page asks: separate tables for first and second innings, bowler tables for the player and season views, and two points tables, joined on match, player, team and season. Overs are grouped from the delivery number with calculated columns, and bowling overs, economy and average are built in DAX.</p>
 
     <h2 id="outcome">What did it give me?</h2>
-    <p>I found the data, modelled it and turned it into a report a reader can move around without instructions. Starting from the questions, keeping one layout and checking the numbers are habits I still work from.</p>
+    <p class="statement">It helped me get my job at Lumel, and starting from the reader’s questions is a habit I still work from.</p>
   </article>
 
   <Onward href="/work/" label="Back to all work" pills={[['/about/', 'About'], ['/contact/', 'Contact']]} />
