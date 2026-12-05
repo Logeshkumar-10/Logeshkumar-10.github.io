@@ -439,3 +439,19 @@ h3 { line-height: 1.25; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 1000px) { .cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .cards.four { grid-template-columns: minmax(0, 1fr); } }
+/* One hover rule: every clickable card and button lifts the same way. */
+.trio > li, .shots li, .info li:has(> a.more) { position: relative; transition: transform 220ms var(--ease-out), border-color 200ms ease; }
+.shots .more::before, .info li > a.more::before, .trio .open::before { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius); }
+.trio > li:focus-within, .shots li:focus-within, .info li:has(> a.more):focus-within { border-color: var(--link); }
+.trio .open:active { transform: none; }
+/* Part links: three equal row buttons under the main one. */
+.trio ul { display: grid; gap: 0.5rem; padding-top: 1rem; }
+.trio ul a { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0.4rem 1.1rem; border-radius: 999px; background: var(--sky); color: var(--text); font-weight: 500; text-decoration: none; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.trio ul a::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 1.75px 1.75px 0 0; transform: rotate(45deg); }
+@media (hover: hover) and (pointer: fine) {
+  .trio > li:hover, .shots li:hover, .info li:has(> a.more):hover { transform: translateY(-3px); border-color: var(--link); }
+  .btn:hover, .trio ul a:hover { transform: translateY(-2px); }
+  .trio .open:hover { transform: none; }
+  .trio ul a:hover { background: color-mix(in srgb, var(--sky) 80%, var(--link)); }
+}
+@media (prefers-reduced-motion: reduce) { .trio > li, .shots li, .info li, .trio ul a, .btn:hover { transition: none !important; transform: none !important; } }
