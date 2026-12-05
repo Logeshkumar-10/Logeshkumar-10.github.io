@@ -341,3 +341,12 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
 .gallery span { display: block; padding-block: 0.5rem; }
 @media (max-width: 700px) { .gallery { grid-template-columns: minmax(0, 1fr); } }
 .reading h2[id] { scroll-margin-top: 5.25rem; }
+.case { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); scroll-margin-top: 5.25rem; }
+.reading .case h3 { margin-top: 0; font-size: clamp(1.375rem, 2.2vw, 1.625rem); }
+.case-body.shown { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: 2rem; align-items: start; }
+.case-body img { width: 100%; border-radius: var(--radius-s); margin-top: 1rem; }
+.reading .case dl { margin: 1rem 0 0; border-left: 0; }
+.reading .case dt { margin-top: 1rem; font-size: 1rem; color: var(--link); }
+.reading .case dt:first-child { margin-top: 0; }
+.reading .case dd { margin: 0.15rem 0 0; }
+@media (max-width: 700px) { .case-body.shown { grid-template-columns: minmax(0, 1fr); } .case-body img { max-width: 16rem; justify-self: center; } }

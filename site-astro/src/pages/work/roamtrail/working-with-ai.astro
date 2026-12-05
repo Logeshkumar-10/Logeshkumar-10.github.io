@@ -17,6 +17,18 @@ const tools = [
   ['What I got back', 'Options, trade-offs and the plan documents', 'Code, tests, documents and releases'],
   ['How I controlled it', 'Confirmed, changed or dropped each idea', 'Approved plans and merged changes'],
 ];
+// [skill, what I asked of it, what changed, how it helped]
+const publicSkills = [
+  ['Impeccable, by pbakaus', 'Review the first launch and other screens', 'Setup went from about 13 screens to a short start, and Settings and Timeline were improved', 'A structured critique with a score, instead of my own guess'],
+  ['A frontend design skill', 'Review the look of the app', 'A planned design pass', 'A second pair of eyes before changing screens'],
+  ['Ponytail audit', 'Audit the whole project for bugs, safety and waste', '11 findings, 10 fixed together', 'Problems found across data, backup and downloads in one pass'],
+  ['App store compliance checklist, by mjmirza', 'Check readiness against Google Play rules', 'Added the privacy policy in the app and build settings Play asks for', 'Rules turned into a clear list of gaps'],
+  ['Ponytail working mode', 'Keep the code small and simple while building', 'A leaner way of working from the first day', 'Less unneeded code to read and review'],
+  ['Ponytail review', 'Review a change before moving on', 'Repeated reviews during the build phases', 'Problems and extra code were looked for early'],
+  ['Taste skill', 'Plan and redesign the product website', 'A more modern website', 'A clear design direction before building'],
+  ['Animate, by Emil Kowalski', 'Add motion to the website', 'Gentle entrance, card and button motion that respects reduced motion', 'Motion decided on purpose, not scattered'],
+  ['Mobile agent testers, an MIT licensed template', 'Test the app as different people on Android emulators', 'Eight repeated issues led to fixes', 'Eight AI personas covered many screen sizes and three languages'],
+];
 const split = [
   ['The problem and who it is for', 'My need, my priorities', 'Asked questions and laid out options'],
   ['Design of each feature', 'Chose and changed', 'Explained effect on battery, storage and privacy'],
@@ -67,6 +79,14 @@ const habits = [
       <tbody>{tools.map((r) => <tr>{r.map((c, i) => <td data-label={['', 'Chat', 'Code'][i]}>{c}</td>)}</tr>)}</tbody>
     </table></div>
     <p>The link between them was written documents, not memory. What was decided in chat was in the project, so every later session started from it.</p>
+
+    <h2 id="skills">Which public skills did I use?</h2>
+    <p>I did not write every method myself. I used skills that others have published, each for one job, and decided what to act on.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Skill</th><th>What I asked</th><th>What changed</th><th>How it helped</th></tr></thead>
+      <tbody>{publicSkills.map((r) => <tr>{r.map((c, i) => <td data-label={['Skill', 'Asked', 'Changed', 'Helped'][i]}>{c}</td>)}</tr>)}</tbody>
+    </table></div>
+    <p>They made the work easier because the checklist was ready: I could review a whole area in one request, get findings in order of importance and choose which to fix.</p>
 
     <h2>Who did what?</h2>
     <div class="scroll"><table>
