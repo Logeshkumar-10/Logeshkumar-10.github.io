@@ -36,6 +36,17 @@ const skills = [
   ['Data and languages', 'DAX, SQL, M (Power Query), MDX, Python, data modelling, ETL pipelines, dataflows, SQL Server, Tabular Editor, advanced Excel, GitHub'],
   ['Pre-sales and consulting', 'Customer demos, proofs of concept, solution design, requirements, migration'],
 ];
+const proof = [
+  ['DAX', '/writing/highlight-the-past-not-just-the-present-dynamic-6-month/', 'Dynamic 6-month views in Power BI'],
+  ['Data modelling', '/writing/building-a-solid-foundation/', 'Best practices for Power BI data modelling'],
+  ['Row-level security', '/writing/control-what-each-user-sees-row-level-security-patterns-in/', 'Security patterns in Power BI'],
+  ['Model quality in Fabric', '/writing/elevate-your-data-models-best-practice-analyzer-in/', 'Best Practice Analyzer in Fabric notebooks'],
+  ['Lakehouse and Delta', '/writing/fabric-foundations-4/', 'What your Delta tables actually are'],
+  ['Notebooks and PySpark', '/writing/fabric-foundations-3/', 'Know the PySpark engine first'],
+  ['Report building by hand', '/work/ipl/', 'IPL player and team stats'],
+  ['AI with Power BI', '/work/report-suite/', 'The report suite'],
+  ['Automation', '/writing/turning-company-domains-into-ready-to-use-b2b-data-using-n8n/', 'Lead data with n8n'],
+];
 const certs = [
   ['DP-600', 'Fabric Analytics Engineer Associate. Issued May 2024, expires May 2027.', 'https://learn.microsoft.com/api/credentials/share/en-us/LogeshkumarSivakumar-1615/AF15AA7B1FAFA8C3?sharingId=A4EDB148F9409CAA'],
   ['DP-700', 'Fabric Data Engineer Associate. Issued August 2025, expires August 2027.', 'https://learn.microsoft.com/api/credentials/share/en-us/LogeshkumarSivakumar-1615/11744A8FF7A57819?sharingId=A4EDB148F9409CAA'],
@@ -57,7 +68,7 @@ const chapters = [
 ---
 
 <Base title="About Logeshkumar Sivakumar: experience and skills" description="Experience, skills, Microsoft Fabric certifications, awards and education of Logeshkumar Sivakumar.">
-  <PageHead title="About" answer="Business Intelligence Engineer at Lumel, with more than three years in data. I build Power BI and Microsoft Fabric solutions, support enterprise customers and use AI to speed up delivery.">
+  <PageHead title="About" answer="Business Intelligence Engineer at Lumel, with more than three years in data. My daily work is Inforiver inside Power BI and Fabric Plan on Microsoft Fabric. I support enterprise customers and use AI to speed up delivery.">
     <div class="about-head" slot="after">
       <img src="/assets/profile.jpg" width="864" height="1047" alt="Portrait of Logeshkumar Sivakumar." />
       <a class="btn sun" href={site.cv} download>Download CV</a>
@@ -89,6 +100,10 @@ const chapters = [
   <section class="wrap section" id="skills">
     <h2>Skills</h2>
     <ul class="info">{skills.map(([name, list]) => <li><h3>{name}</h3><p>{list}</p></li>)}</ul>
+    <div class="scroll panel-table proof-table"><table>
+      <thead><tr><th>Skill</th><th>See it in practice</th></tr></thead>
+      <tbody>{proof.map(([skill, href, name]) => <tr><td data-label="Skill">{skill}</td><td data-label="See it"><a href={href}>{name}</a></td></tr>)}</tbody>
+    </table></div>
   </section>
   <section class="wrap section" id="certifications">
     <h2>Certifications</h2>
