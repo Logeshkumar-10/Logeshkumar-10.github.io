@@ -2,7 +2,6 @@
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Onward from '../../../components/Onward.astro';
-import Models from '../../../components/Models.astro';
 import Series from '../../../components/Series.astro';
 import { updated } from '../../../data/roamtrail';
 
@@ -21,10 +20,8 @@ const split = [
 ];
 const habits = [
   ['Wrote the rules once', 'One rules file is read at the start of every session, so I did not repeat standards.'],
-  ['Gave short inputs', 'One idea per message, sometimes mixing Tamil and English, then decided on the reply.'],
-  ['Planned before building', 'Agreeing the plan first kept the code on track.'],
+  ['Gave short inputs', 'One idea per message, then decided on the reply.'],
   ['Asked for checks, not confidence', 'Libraries and platform rules were to be verified in current documents before use.'],
-  ['Reused finished work', 'Screens, wording and diagrams made for one release step were used again in later ones.'],
 ];
 ---
 
@@ -36,7 +33,7 @@ const habits = [
 
   <article class="wrap reading">
     <h2>How did Claude chat and Claude Code ship the product?</h2>
-    <p>I used two tools for two jobs. Chat was where I decided what to build. Claude Code was where it got built. The plan then became a project built on my computer.</p>
+    <p>Chat was where I decided what to build. Claude Code was where it got built.</p>
     <ol class="flow">{journey.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
 
     <h2>Who did what?</h2>
@@ -46,7 +43,7 @@ const habits = [
     </table></div>
 
     <h2 id="models">Which AI models did I use, and why?</h2>
-    <Models bare />
+    <p>Claude Sonnet 5.5 for most build phases, where the scope was clear. Claude Opus 5.5 for harder, higher risk steps, and Claude Fable for a smaller share.</p>
 
     <h2>How did I use AI efficiently?</h2>
     <div class="lessons">{habits.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
