@@ -702,3 +702,4 @@ main { flex: 1 0 auto; }
 main:has(.pagehead .address) { display: flex; flex-direction: column; }
 .panel.pagehead:has(.address) { margin-bottom: 0; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
 main:has(.pagehead .address) .onward { margin-block: 2rem 1.5rem; }
+.reading pre { padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-s); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.875rem; line-height: 1.55; }

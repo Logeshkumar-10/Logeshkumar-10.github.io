@@ -6,8 +6,63 @@ import Series from '../../../components/Series.astro';
 
 const notes = [
   ['Features', 'One note for each feature: what it needs, what uses it, when it was built and why.'],
-  ['Process', 'One note for each phase, in order, including what was not yet tested.'],
+  ['Process', 'One note for each phase, in order, with what was asked, approved and checked.'],
   ['Decisions', 'The decision records, linked to the features they shaped.'],
+];
+const feature = `---
+tags: [feature, app]
+---
+Clears the fog along the path travelled.
+
+## Needs
+- [[Map and styles]]
+- [[Background tracking]]
+
+## Used by
+History retention, Flight detection
+
+## Built in
+[[03 Phase 2 - Map, fog, styles, orientation]]
+
+## Decisions
+- [[0005-fog-design]]
+- [[0015-fog-under-water]]`;
+const phase = `---
+tags: [process]
+---
+# Phase: name of the work
+
+Previous: [[the phase before]]
+
+Prompt: what I asked for, and the limits.
+Plan: approved by me before any build.
+
+Problems met:
+- what came up, and how it was solved
+
+Skipped on purpose: ideas left for later
+
+## Features
+## Decisions mentioned`;
+const record = `# Decision: a short title
+
+## Context
+Why a choice was needed.
+
+## Decision
+What was chosen.
+
+## Verified
+What was checked, and how.
+
+## Consequences
+What this changes from now on.`;
+const questions = [
+  ['What does this change touch?', 'The feature note: Needs and Used by'],
+  ['Why was it built this way?', 'The decision records linked from it'],
+  ['When did it arrive?', 'The phase note under Built in'],
+  ['What did I leave out?', 'Skipped on purpose, in the phase note'],
+  ['What is still an idea?', 'Notes tagged not-built'],
 ];
 ---
 
@@ -30,18 +85,44 @@ const notes = [
     </figure>
 
     <h2>How does it help with features?</h2>
-    <p>Before changing a feature, I can see what it depends on and what depends on it, so I know what to test again. The reason it was built that way is one click away.</p>
+    <p>Every feature has its own short note in the same shape, so I read any of them the same way. Each one answers four things: what it does, what it needs, what uses it, and where its history is.</p>
+    <p>This is a feature note as written, in Markdown. The double square brackets are links to other notes.</p>
+    <pre><code>{feature}</code></pre>
+    <p>Obsidian turns those links into a view of everything around the feature:</p>
     <figure>
-      <img src="/assets/roamtrail/vault-feature.webp" width="440" height="600" style="max-width: 27.5rem" alt="The Fog of war feature note, with links under Needs, Built in and Decisions, and a Used by line." loading="lazy" />
-      <figcaption>A feature note.</figcaption>
+      <img src="/assets/roamtrail/vault-feature.webp" width="703" height="413" alt="Obsidian local graph of the Fog of war feature, linked to the features around it, its build phase and its decisions." loading="lazy" />
+      <figcaption>Everything linked to one feature.</figcaption>
     </figure>
+    <p>Before changing a feature, I can see what it depends on and what depends on it, so I know what to test again. The reason it was built that way is one click away.</p>
+    <p>Tags keep the list honest: a feature is marked as part of the app, part of the release work, not built or removed. An idea never looks like something already shipped.</p>
 
     <h2>How does it help with the process?</h2>
-    <p>The working method sits on one page, with the phases listed in order below it. I can follow how the product grew, and a problem found on a phone or by a tester goes back to the start of the loop.</p>
+    <p>The working method sits on one page, with the phases listed in order below it. Work moves from a prompt to options, to a plan I approve, to a build with tests, to a pull request, a written record and a try on a phone. A problem found there goes back to the start of the loop.</p>
     <figure>
       <img src="/assets/roamtrail/vault-method.webp" width="240" height="620" style="max-width: 15rem" alt="Flow chart: phase prompt, options, approved plan, feature branch, build with tests, pull request, decision record, try on a phone, tagged release. Problems go back to the start." loading="lazy" />
       <figcaption>The working method note.</figcaption>
     </figure>
+
+    <p>Each phase then gets its own note. It records what I asked for, what I approved, what came up and what I chose to leave out. This is its shape:</p>
+    <pre><code>{phase}</code></pre>
+
+    <h2>How were decisions recorded?</h2>
+    <p>A choice that shapes the product gets its own record, so I do not argue the same point twice and can see what a change would undo.</p>
+    <pre><code>{record}</code></pre>
+
+    <h2>What can I answer from it?</h2>
+    <div class="scroll panel-table"><table>
+      <thead><tr><th>Question</th><th>Where I look</th></tr></thead>
+      <tbody>{questions.map(([q, a]) => <tr><td data-label="Question">{q}</td><td data-label="Look in">{a}</td></tr>)}</tbody>
+    </table></div>
+
+    <h2>What does this show about how I manage?</h2>
+    <ul>
+      <li><strong>Scope:</strong> work goes in small phases, and what is left out is written down.</li>
+      <li><strong>Dependencies:</strong> I check what a change affects before asking for it.</li>
+      <li><strong>Approval:</strong> nothing is built before I accept the plan.</li>
+      <li><strong>Traceability:</strong> a feature leads back to its phase and its reasons.</li>
+    </ul>
 
     <p>The code repository stays the source of truth. The vault is the map I read it with.</p>
   </article>
