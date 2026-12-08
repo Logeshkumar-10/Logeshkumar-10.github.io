@@ -1,0 +1,92 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Onward from '../../../components/Onward.astro';
+import Series from '../../../components/Series.astro';
+
+const notes = [
+  ['Features', 'One note for each feature: what it needs, what uses it, when it was built and why.'],
+  ['Process', 'One note for each phase, in order, with what was asked, approved and checked.'],
+  ['Decisions', 'The decision records, linked to the features they shaped.'],
+];
+const questions = [
+  ['What does this change touch?', 'The feature note: Needs and Used by'],
+  ['Why was it built this way?', 'The decision records linked from it'],
+  ['When did it arrive?', 'The phase note under Built in'],
+  ['What did I leave out?', 'Skipped on purpose, in the phase note'],
+  ['What is still an idea?', 'Notes tagged not-built'],
+];
+---
+
+<Base title="RoamTrail in Obsidian: features and process | Logeshkumar Sivakumar" description="How an Obsidian vault links RoamTrail features, build phases and decisions.">
+  <PageHead meta="By Logeshkumar Sivakumar. Last updated 9 December 2026." title="How I used Obsidian" answer="I used Obsidian to manage RoamTrail's process and features: every feature links to the phase that built it and the decisions behind it.">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I used Obsidian</span></nav>
+  </PageHead>
+  <Series />
+
+  <article class="wrap reading">
+    <h2>What is Obsidian?</h2>
+    <p><a href="https://obsidian.md/">Obsidian</a> is a note-taking app that keeps notes as plain Markdown files in a folder on your own computer, called a vault. You link one note to another, and the graph view draws those links as a map.</p>
+    <p>That suited a product with many connected parts: the connections are visible, and the notes stay mine, readable in any text editor.</p>
+
+    <h2>What did I keep in it?</h2>
+    <div class="lessons">{notes.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
+    <figure>
+      <img src="/assets/roamtrail/vault-graph.webp" width="700" height="819" style="max-width: 32rem" alt="Obsidian graph view of the vault: many linked dots in three colours around a home note." loading="lazy" />
+      <figcaption>The graph view. Blue is features, orange is phases, green is decisions.</figcaption>
+    </figure>
+
+    <h2>How does it help with features?</h2>
+    <p>Every feature has its own short note in the same shape, so I read any of them the same way. Each one answers four things: what it does, what it needs, what uses it, and where its history is.</p>
+    <p>This is a real feature note, in Markdown. The double square brackets are links to other notes.</p>
+    <figure>
+      <img src="/assets/roamtrail/vault-md-feature.webp" width="354" height="536" style="max-width: 22.125rem" alt="The Fog of war note in Obsidian, in Markdown: tags, then Needs, Used by, Built in and Decisions with links." loading="lazy" />
+      <figcaption>The Fog of war note, as Markdown in Obsidian.</figcaption>
+    </figure>
+    <p>Obsidian turns those links into a view of everything around the feature:</p>
+    <figure>
+      <img src="/assets/roamtrail/vault-feature.webp" width="703" height="413" alt="Obsidian local graph of the Fog of war feature, linked to the features around it, its build phase and its decisions." loading="lazy" />
+      <figcaption>Everything linked to one feature.</figcaption>
+    </figure>
+    <p>Before changing a feature, I can see what it depends on and what depends on it, so I know what to test again. The reason it was built that way is one click away.</p>
+    <p>Tags keep the list honest: a feature is marked as part of the app, part of the release work, not built or removed. An idea never looks like something already shipped.</p>
+
+    <h2>How does it help with the process?</h2>
+    <p>The working method sits on one page, with the phases listed in order below it. Work moves from a prompt to options, to a plan I approve, to a build with tests, to a pull request, a written record and a try on a phone. A problem found there goes back to the start of the loop.</p>
+    <figure>
+      <img src="/assets/roamtrail/vault-method.webp" width="240" height="620" style="max-width: 15rem" alt="Flow chart: phase prompt, options, approved plan, feature branch, build with tests, pull request, decision record, try on a phone, tagged release. Problems go back to the start." loading="lazy" />
+      <figcaption>The working method note.</figcaption>
+    </figure>
+
+    <p>Each phase then gets its own note, linked to the one before it and to its decisions. It records what was asked, what came up and what was done. Here is a small one, from something I noticed while taking website screenshots:</p>
+    <figure>
+      <img src="/assets/roamtrail/vault-md-phase.webp" width="725" height="475" style="max-width: 45.3125rem" alt="A phase note in Markdown about the map credit on trip maps: the previous phase, the task and the linked decision." loading="lazy" />
+      <figcaption>A phase note.</figcaption>
+    </figure>
+
+    <h2>How were decisions recorded?</h2>
+    <p>A choice that shapes the product gets its own record, so I do not argue the same point twice and can see what a change would undo. A record states the context, the decision, what was verified and the consequences.</p>
+    <figure>
+      <img src="/assets/roamtrail/vault-md-decision.webp" width="723" height="475" style="max-width: 45.1875rem" alt="The matching decision record in Markdown, with its context and decision about the map credit." loading="lazy" />
+      <figcaption>The decision record that phase note links to.</figcaption>
+    </figure>
+
+    <h2>What can I answer from it?</h2>
+    <div class="scroll panel-table"><table>
+      <thead><tr><th>Question</th><th>Where I look</th></tr></thead>
+      <tbody>{questions.map(([q, a]) => <tr><td data-label="Question">{q}</td><td data-label="Look in">{a}</td></tr>)}</tbody>
+    </table></div>
+
+    <h2>What does this show about how I manage?</h2>
+    <ul>
+      <li><strong>Scope:</strong> work goes in small phases, and what is left out is written down.</li>
+      <li><strong>Dependencies:</strong> I check what a change affects before asking for it.</li>
+      <li><strong>Approval:</strong> nothing is built before I accept the plan.</li>
+      <li><strong>Traceability:</strong> a feature leads back to its phase and its reasons.</li>
+    </ul>
+
+    <p>The code repository stays the source of truth. The vault is the map I read it with.</p>
+  </article>
+
+  <Onward href="/work/roamtrail/working-with-ai/" label="Next: how I used AI" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
+</Base>
