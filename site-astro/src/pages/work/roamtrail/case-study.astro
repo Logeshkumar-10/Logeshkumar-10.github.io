@@ -7,6 +7,11 @@ import { updated } from '../../../data/roamtrail';
 
 // Each case reads the same way: what showed up, what was weighed, what was decided, how it was built.
 const cases = [
+  { id: 'cities', title: 'A city is not always its official border', img: 'city', alt: 'City page with a coverage figure.', chain: [
+    ['What showed up', 'An official boundary did not always match what people think of as their town.'],
+    ['What was weighed', 'A figure that is easy to calculate, against one that means something to the person.'],
+    ['What I decided', 'Let people choose their places and adjust them.'],
+  ] },
   { id: 'trains', title: 'A train ride is not a road covered', img: 'journey-edit', alt: 'Choosing the vehicle and way of travel for a journey.', chain: [
     ['What showed up', 'Train rides were treated as driving, and the figures people trust became wrong.'],
     ['What was weighed', 'Leaving it to a manual fix, or helping automatically and keeping the person in control.'],
@@ -17,11 +22,6 @@ const cases = [
     ['What showed up', 'A review counted about 20 decisions over about 13 screens before the app showed anything.'],
     ['What was weighed', 'What is truly needed to start, against what can be asked later. The moment that matters is seeing the fog lift on your own map.'],
     ['What I decided', 'Ask only what is needed, and ask the rest where it becomes useful.'],
-  ] },
-  { id: 'cities', title: 'A city is not always its official border', img: 'city', alt: 'City page with a coverage figure.', chain: [
-    ['What showed up', 'An official boundary did not always match what people think of as their town.'],
-    ['What was weighed', 'A figure that is easy to calculate, against one that means something to the person.'],
-    ['What I decided', 'Let people choose their places and adjust them.'],
   ] },
   { id: 'history', title: 'Lifetime history without an endless backup', chain: [
     ['What showed up', 'Keeping everything forever would make the backup grow without end.'],
@@ -77,7 +77,7 @@ const rest = [
     <ol class="flow">{habits.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
 
     <h2 id="outcomes">Where is it now?</h2>
-    <p>First public version on 24 November 2026, version 0.1.6 on 1 December, with a website, 28 guides, 17 articles and 21 videos. See <a href="/work/roamtrail/launch/">how I launched it</a>.</p>
+    <p>First public version on 24 November 2026 and version 0.1.7 on 4 December: seven public releases in eleven days, with a website, 28 guides, 17 articles and 21 videos. Next on the path is testing on Google Play. See <a href="/work/roamtrail/launch/">how I launched it</a>.</p>
   </article>
 
   <Onward href="/work/roamtrail/product-management/" label="Next: how I managed it" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
