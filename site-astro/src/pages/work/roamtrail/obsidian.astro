@@ -1,0 +1,46 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Onward from '../../../components/Onward.astro';
+import Series from '../../../components/Series.astro';
+
+const notes = [
+  ['Features', 'One note for each feature: what it needs, what uses it, when it was built and why.'],
+  ['Process', 'One note for each phase, in order, including what was not yet tested.'],
+  ['Decisions', 'The decision records, linked to the features they shaped.'],
+];
+---
+
+<Base title="RoamTrail in Obsidian: features and process | Logeshkumar Sivakumar" description="How an Obsidian vault links RoamTrail features, build phases and decisions.">
+  <PageHead meta="By Logeshkumar Sivakumar. Last updated 9 December 2026." title="How I tracked it" answer="I brought the project's records into an Obsidian vault, so every feature links to the phase that built it and the decisions behind it.">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I tracked it</span></nav>
+  </PageHead>
+  <Series />
+
+  <article class="wrap reading">
+    <h2>What is in the vault?</h2>
+    <div class="lessons">{notes.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
+    <figure>
+      <img src="/assets/roamtrail/vault-graph.webp" width="700" height="819" style="max-width: 32rem" alt="Obsidian graph view of the vault: many linked dots in three colours around a home note." loading="lazy" />
+      <figcaption>The graph view. Blue is features, orange is phases, green is decisions.</figcaption>
+    </figure>
+
+    <h2>How does it help with features?</h2>
+    <p>Before changing a feature, I can see what it depends on and what depends on it, so I know what to test again. The reason it was built that way is one click away.</p>
+    <figure>
+      <img src="/assets/roamtrail/vault-feature.webp" width="440" height="600" style="max-width: 27.5rem" alt="The Fog of war feature note, with links under Needs, Built in and Decisions, and a Used by line." loading="lazy" />
+      <figcaption>A feature note.</figcaption>
+    </figure>
+
+    <h2>How does it help with the process?</h2>
+    <p>The working method sits on one page, with the phases listed in order below it. I can follow how the product grew, and a problem found on a phone or by a tester goes back to the start of the loop.</p>
+    <figure>
+      <img src="/assets/roamtrail/vault-method.webp" width="240" height="620" style="max-width: 15rem" alt="Flow chart: phase prompt, options, approved plan, feature branch, build with tests, pull request, decision record, try on a phone, tagged release. Problems go back to the start." loading="lazy" />
+      <figcaption>The working method note.</figcaption>
+    </figure>
+
+    <p>The code repository stays the source of truth. The vault is the map I read it with.</p>
+  </article>
+
+  <Onward href="/work/roamtrail/working-with-ai/" label="Next: how I used AI" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
+</Base>
