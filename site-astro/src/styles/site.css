@@ -304,9 +304,11 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
   .scroll table { min-width: 0; }
   .scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .scroll tbody, .scroll tr, .scroll td { display: block; }
-  .scroll tr { padding-block: 0.75rem; border-bottom: 1px solid var(--line); }
-  .scroll td { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.2rem 0; border: 0; }
-  .scroll td::before { content: attr(data-label); font-weight: 600; color: var(--text-2); }
+  .scroll tr { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+  .scroll td { display: block; padding: 0.4rem 0; border: 0; }
+  .scroll td::before { content: attr(data-label); display: block; font-size: 0.8125rem; font-weight: 600; color: var(--text-2); }
+  .scroll td:first-child { padding-top: 0; font: 600 1.0625rem/1.35 var(--head); color: var(--text); }
+  .scroll td:first-child::before { content: none; }
 }
 .apphero { margin-top: 0.75rem; margin-bottom: 2.5rem; padding: clamp(2rem, 5vw, 4rem) max(1.25rem, calc((100% - 1160px) / 2 - 0.75rem)); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2.5rem 3rem; align-items: center; }
 .apphero h1 { color: var(--on-ink); font-size: clamp(1.875rem, 3.5vw, 2.75rem); }
