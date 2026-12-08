@@ -9,54 +9,6 @@ const notes = [
   ['Process', 'One note for each phase, in order, with what was asked, approved and checked.'],
   ['Decisions', 'The decision records, linked to the features they shaped.'],
 ];
-const feature = `---
-tags: [feature, app]
----
-Clears the fog along the path travelled.
-
-## Needs
-- [[Map and styles]]
-- [[Background tracking]]
-
-## Used by
-History retention, Flight detection
-
-## Built in
-[[03 Phase 2 - Map, fog, styles, orientation]]
-
-## Decisions
-- [[0005-fog-design]]
-- [[0015-fog-under-water]]`;
-const phase = `---
-tags: [process]
----
-# Phase: name of the work
-
-Previous: [[the phase before]]
-
-Prompt: what I asked for, and the limits.
-Plan: approved by me before any build.
-
-Problems met:
-- what came up, and how it was solved
-
-Skipped on purpose: ideas left for later
-
-## Features
-## Decisions mentioned`;
-const record = `# Decision: a short title
-
-## Context
-Why a choice was needed.
-
-## Decision
-What was chosen.
-
-## Verified
-What was checked, and how.
-
-## Consequences
-What this changes from now on.`;
 const questions = [
   ['What does this change touch?', 'The feature note: Needs and Used by'],
   ['Why was it built this way?', 'The decision records linked from it'],
@@ -86,8 +38,11 @@ const questions = [
 
     <h2>How does it help with features?</h2>
     <p>Every feature has its own short note in the same shape, so I read any of them the same way. Each one answers four things: what it does, what it needs, what uses it, and where its history is.</p>
-    <p>This is a feature note as written, in Markdown. The double square brackets are links to other notes.</p>
-    <pre><code>{feature}</code></pre>
+    <p>This is a real feature note, in Markdown. The double square brackets are links to other notes.</p>
+    <figure>
+      <img src="/assets/roamtrail/vault-md-feature.webp" width="354" height="536" style="max-width: 22.125rem" alt="The Fog of war note in Obsidian, in Markdown: tags, then Needs, Used by, Built in and Decisions with links." loading="lazy" />
+      <figcaption>The Fog of war note, as Markdown in Obsidian.</figcaption>
+    </figure>
     <p>Obsidian turns those links into a view of everything around the feature:</p>
     <figure>
       <img src="/assets/roamtrail/vault-feature.webp" width="703" height="413" alt="Obsidian local graph of the Fog of war feature, linked to the features around it, its build phase and its decisions." loading="lazy" />
@@ -103,12 +58,18 @@ const questions = [
       <figcaption>The working method note.</figcaption>
     </figure>
 
-    <p>Each phase then gets its own note. It records what I asked for, what I approved, what came up and what I chose to leave out. This is its shape:</p>
-    <pre><code>{phase}</code></pre>
+    <p>Each phase then gets its own note, linked to the one before it and to its decisions. It records what was asked, what came up and what was done. Here is a small one, from something I noticed while taking website screenshots:</p>
+    <figure>
+      <img src="/assets/roamtrail/vault-md-phase.webp" width="725" height="475" style="max-width: 45.3125rem" alt="A phase note in Markdown about the map credit on trip maps: the previous phase, the task and the linked decision." loading="lazy" />
+      <figcaption>A phase note.</figcaption>
+    </figure>
 
     <h2>How were decisions recorded?</h2>
-    <p>A choice that shapes the product gets its own record, so I do not argue the same point twice and can see what a change would undo.</p>
-    <pre><code>{record}</code></pre>
+    <p>A choice that shapes the product gets its own record, so I do not argue the same point twice and can see what a change would undo. A record states the context, the decision, what was verified and the consequences.</p>
+    <figure>
+      <img src="/assets/roamtrail/vault-md-decision.webp" width="723" height="475" style="max-width: 45.1875rem" alt="The matching decision record in Markdown, with its context and decision about the map credit." loading="lazy" />
+      <figcaption>The decision record that phase note links to.</figcaption>
+    </figure>
 
     <h2>What can I answer from it?</h2>
     <div class="scroll panel-table"><table>
