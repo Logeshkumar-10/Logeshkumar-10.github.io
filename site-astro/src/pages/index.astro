@@ -6,10 +6,15 @@ import articles from '../content/articles.json';
 import { site } from '../data/site';
 
 const strengths = [
-  ['Analytics and planning', 'Power BI, DAX, SQL, Microsoft Fabric and Fabric Plan.', '/about/#experience', 'See my experience'],
+  ['Analytics and planning', 'Power BI, DAX, SQL, Microsoft Fabric and Fabric Plan.', '/about/#skills', 'See the proof'],
   ['AI and automation', 'Claude skills and n8n workflows that teams actually use.', '/work/#ai', 'See the AI builds'],
   ['Product thinking', 'Requirements, testing, root cause and 300+ product inputs.', '/work/roamtrail/case-study/', 'See how I run a product'],
   ['Customers and enablement', 'Demos, proofs of concept, migration, training and webinars.', '/about/#experience', 'See what I delivered'],
+];
+const stories = [
+  ['A platform move without losing parity', 'A large enterprise customer moving from Cognos needed Power BI reports to match what they relied on.', 'I led the technical coordination: found root causes, then took fixes through with development and QA.', 'The migration supported multi-year retention.'],
+  ['Less manual sales reporting', 'Sales reporting drew on several systems and took manual work.', 'I built it with Microsoft Fabric pipelines and data cleaning.', 'About 70% less manual reporting, and it is still the source of truth for Sales Operations and Marketing.'],
+  ['Products ready for customers', 'New products and features had to hold up before customers saw them.', 'I tested user stories, documented what I found, showed them in demos and proofs of concept, and made videos from script to recording and editing.', '300+ product inputs, 50+ customer demos as sole technical presenter and 10 videos made.'],
 ];
 const journey = [
   ['2026', 'Claude skills, a Fabric article series and RoamTrail, my own app'],
@@ -49,6 +54,16 @@ const posts = [
       </div>
       <img class="portrait" src="/assets/profile.jpg" width="864" height="1047" alt="Portrait of Logeshkumar Sivakumar." fetchpriority="high" />
     </div>
+  </section>
+
+  <section class="wrap section" id="at-work">
+    <h2>Problems I solve at work</h2>
+    <p class="lead">For more than three years my daily work has been Inforiver inside Power BI and Fabric Plan on Microsoft Fabric.</p>
+    <ul class="cards three">
+      {stories.map(([title, problem, approach, result]) => (
+        <li><h3>{title}</h3><p><strong>Problem.</strong> {problem}</p><p><strong>Approach.</strong> {approach}</p><p><strong>Result.</strong> {result}</p></li>
+      ))}
+    </ul>
   </section>
 
   <section class="wrap section" id="projects">

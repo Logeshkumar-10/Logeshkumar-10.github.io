@@ -44,6 +44,10 @@ const builds = [
 ];
 const pick = (name: string) => earlier.find((g) => g.name === name)!.items;
 const preAi = pick('Power BI dashboards')
+// Four lead the section; the rest stay one click away.
+const featured = ['nibrs', 'customer-churn', 'call-centre', 'maven-market'];
+const isFeatured = (i: { href: string }) => featured.some((slug) => i.href.endsWith(`/${slug}/`));
+const reportGroups = [preAi.filter(isFeatured), preAi.filter((i) => !isFeatured(i))];
 const college = [
   ...pick('Where it started: B.E. Mechanical Engineering'),
   { date: 'College', title: 'Department tools in Excel', thumb: 'excel', result: 'Used for my department.', text: 'My first data work: CGPA, attendance and result analysis tools.', href: 'https://github.com/Logeshkumar-10/excel-projects' },
@@ -90,17 +94,22 @@ const thumb = (href: string) => `/assets/thumbs/${href.split('/').filter(Boolean
   <section class="wrap section" id="before-ai">
     <h2>Hand-built Power BI reports</h2>
     <p class="lead">Modelled and designed without AI assistance, from public and job simulation data.</p>
-    <ul class="shots">
-      {preAi.map((i) => (
-        <li>
-          <img src={thumb(i.href)} width="640" height="360" alt="" loading="lazy" />
-          <p class="date">{i.date}</p>
-          <h3>{i.title}</h3>
-          <p>{i.text}</p>
-          <a class="more" href={i.href}>{i.href === '/work/ipl/' ? 'Read the case study' : 'View report'}</a>
-        </li>
-      ))}
-    </ul>
+    {reportGroups.map((group, n) => {
+      const list = (
+        <ul class="shots">
+          {group.map((i) => (
+          <li>
+            <img src={thumb(i.href)} width="640" height="360" alt="" loading="lazy" />
+            <p class="date">{i.date}</p>
+            <h3>{i.title}</h3>
+            <p>{i.text}</p>
+            <a class="more" href={i.href}>{i.href === '/work/ipl/' ? 'Read the case study' : 'View report'}</a>
+          </li>
+          ))}
+        </ul>
+      );
+      return n === 0 ? list : <details class="more-reports"><summary class="btn line">See {group.length} more reports</summary>{list}</details>;
+    })}
   </section>
 
   <section class="wrap section" id="college">
