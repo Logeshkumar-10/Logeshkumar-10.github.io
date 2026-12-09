@@ -19,8 +19,12 @@ const split = [
   ['Release and accounts', 'Decided when, and changed accounts myself', 'Prepared the steps and ran releases when I asked'],
 ];
 const skills = [
-  ['Impeccable', 'A design critique skill. I used it to review the app’s screens, colours and flows. Its review put the first launch first, which became 4 screens instead of about 13, and it checked every colour pair in light and dark themes. I used it again on the Timeline, trip dates and trip replay. I decided which findings to act on.', 'https://github.com/pbakaus/impeccable'],
+  ['Impeccable', 'A design critique skill. I used it to review the app’s screens, colours and flows. Its review put the first launch first, which became 4 screens instead of about 13, and it checked every colour pair in light and dark themes. I used it again on the Timeline, trip dates and trip replay, and its animation guidance on the website. I decided which findings to act on.', 'https://github.com/pbakaus/impeccable'],
+  ['Ponytail', 'Skills that keep code small and review it honestly. Its audits read the whole app: the first reported 11 findings and 10 were fixed at once, and a later audit found four more. Its reviews checked changes before I merged them.', ''],
+  ['Mobile agent testers', 'A public project for testing apps with AI. I adapted it into eight AI testers, each using RoamTrail like a new user on its own Android emulator. Three runs gave 23 reports, and eight confirmed issues were fixed, such as the onboarding location refusal and fuel cost per kilometre.', 'https://github.com/pierridotite/mobile-agent-testers'],
   ['Taste skill', 'A skill for building websites with one consistent design. I used it on the RoamTrail website, to keep every page in one style and to check the pages in a real browser.', ''],
+  ['Frontend design', 'A design skill for Claude Code. I used it for the first design review of the whole app, before the deeper Impeccable reviews.', ''],
+  ['Code review', 'Claude Code’s built-in review. I used it to check changes for mistakes before they were merged.', ''],
 ];
 const habits = [
   ['Wrote the rules once', 'One rules file is read at the start of every session, so I did not repeat standards.'],
@@ -50,7 +54,7 @@ const habits = [
     <p>Claude Sonnet 5.5 for most build phases, where the scope was clear. Claude Opus 5.5 for harder, higher risk steps, and Claude Fable for a smaller share.</p>
 
     <h2 id="skills">Which public skills did I use, and how did they help?</h2>
-    <p>Skills are ready-made instructions that Claude Code follows for one kind of job. These two are public, and I used them for design.</p>
+    <p>Skills are ready-made instructions that Claude Code follows for one kind of job. These are public, and each helped in a different part of the work.</p>
     <div class="lessons">{skills.map(([n, t, href]) => (<div><h3>{href ? <a href={href}>{n}</a> : n}</h3><p>{t}</p></div>))}</div>
 
     <h2>How did I use AI efficiently?</h2>
