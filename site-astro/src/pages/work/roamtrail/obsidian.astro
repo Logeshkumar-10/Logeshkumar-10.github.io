@@ -12,9 +12,9 @@ const shows = [
 ];
 ---
 
-<Base title="RoamTrail: how I tracked features, phases and decisions | Logeshkumar Sivakumar" description="How linked notes tie RoamTrail's features, build phases and decisions together.">
-  <PageHead meta="By Logeshkumar Sivakumar. Last updated 9 December 2026." title="How I tracked it" answer="I ran RoamTrail from one connected map: any feature leads back to what it needs, when it was built and why.">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I tracked it</span></nav>
+<Base title="RoamTrail: how I traced changes, phases and decisions | Logeshkumar Sivakumar" description="How linked notes tie RoamTrail's features, build phases and decisions together.">
+  <PageHead meta="By Logeshkumar Sivakumar. Last updated 9 December 2026." title="How I traced changes" answer="I ran RoamTrail from one connected map: any feature leads back to what it needs, when it was built and why.">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I traced changes</span></nav>
   </PageHead>
   <Series />
 
@@ -47,19 +47,15 @@ const shows = [
       <img src="/assets/roamtrail/vault-method.webp" width="240" height="620" style="max-width: 20rem" alt="Flow chart: phase prompt, options, approved plan, feature branch, build with tests, pull request, decision record, try on a phone, tagged release. Problems go back to the start." loading="lazy" />
       <figcaption>The working loop.</figcaption>
     </figure>
-    <p>Each phase leaves a short note. This one records a small fix: the trip maps had no readable credit for where the map data comes from, which I noticed while taking screenshots for the website.</p>
-    <figure>
-      <img src="/assets/roamtrail/vault-md-phase.webp" width="725" height="475" style="max-width: 45.3125rem" alt="A phase note in Markdown about the map credit on trip maps: the previous phase, the task and the linked decision." loading="lazy" />
-      <figcaption>The phase note: what I noticed and what changed.</figcaption>
-    </figure>
+    <p>Each phase also leaves a short note, linked to the phase before it and to the decisions it led to.</p>
 
     <h2>Where is the reason written down?</h2>
-    <p>Every phase note links to a decision record: the problem, what I chose and why. This is the record for that map credit fix.</p>
+    <p>Every important choice gets a decision record: why a choice was needed, what I chose and what I checked. This is the record for the first launch. It explains why a new user now goes through 4 screens instead of about 13. <a href="/work/roamtrail/case-study/#start">See the result in the story.</a></p>
     <figure>
-      <img src="/assets/roamtrail/vault-md-decision.webp" width="723" height="475" style="max-width: 45.1875rem" alt="The matching decision record in Markdown, with its context and decision about the map credit." loading="lazy" />
-      <figcaption>The decision record behind that phase.</figcaption>
+      <img src="/assets/roamtrail/vault-md-decision.webp" width="743" height="343" style="max-width: 46.4375rem" alt="A decision record in Markdown: first run in three screens, with its context: about 20 decisions over about 13 screens before the app showed anything." loading="lazy" />
+      <figcaption>The record starts with why the change was needed.</figcaption>
     </figure>
   </article>
 
-  <Onward href="/work/roamtrail/working-with-ai/" label="Next: how I used AI" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
+  <Onward href="/work/roamtrail/working-with-ai/" label="Next: how I built it with AI" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
 </Base>
