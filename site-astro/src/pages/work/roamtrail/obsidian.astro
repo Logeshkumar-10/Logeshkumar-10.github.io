@@ -12,9 +12,9 @@ const shows = [
 ];
 ---
 
-<Base title="RoamTrail in Obsidian: features and process | Logeshkumar Sivakumar" description="How an Obsidian vault links RoamTrail features, build phases and decisions.">
-  <PageHead meta="By Logeshkumar Sivakumar. Last updated 9 December 2026." title="How I used Obsidian" answer="I ran RoamTrail from one connected map: any feature leads back to what it needs, when it was built and why.">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I used Obsidian</span></nav>
+<Base title="RoamTrail: how I traced changes, phases and decisions | Logeshkumar Sivakumar" description="How linked notes tie RoamTrail's features, build phases and decisions together.">
+  <PageHead meta="By Logeshkumar Sivakumar. Last updated 9 December 2026." title="How I traced changes" answer="I ran RoamTrail from one connected map: any feature leads back to what it needs, when it was built and why.">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I traced changes</span></nav>
   </PageHead>
   <Series />
 
@@ -22,8 +22,8 @@ const shows = [
     <h2>What does this show?</h2>
     <div class="lessons">{shows.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
 
-    <h2>Why Obsidian?</h2>
-    <p><a href="https://obsidian.md/">Obsidian</a> keeps notes as plain Markdown files on my own computer and links them together. A product is full of connected parts, so I could see the connections instead of holding them in my head.</p>
+    <h2>How did I keep track of it all?</h2>
+    <p>I wrote every feature, phase and decision as a short note and linked the notes together, using a free app called <a href="https://obsidian.md/">Obsidian</a>. A product is full of connected parts, so I could see the connections instead of holding them in my head.</p>
     <figure>
       <img src="/assets/roamtrail/vault-graph.webp" width="1091" height="969" alt="Obsidian graph view of the vault: many linked dots in three colours around a home note." loading="lazy" />
       <figcaption>The whole product at a glance: features in blue, phases in orange, decisions in green.</figcaption>
@@ -47,19 +47,15 @@ const shows = [
       <img src="/assets/roamtrail/vault-method.webp" width="240" height="620" style="max-width: 20rem" alt="Flow chart: phase prompt, options, approved plan, feature branch, build with tests, pull request, decision record, try on a phone, tagged release. Problems go back to the start." loading="lazy" />
       <figcaption>The working loop.</figcaption>
     </figure>
-    <p>Each phase leaves a note. Here, I spotted a missing map credit while taking website screenshots:</p>
-    <figure>
-      <img src="/assets/roamtrail/vault-md-phase.webp" width="725" height="475" style="max-width: 45.3125rem" alt="A phase note in Markdown about the map credit on trip maps: the previous phase, the task and the linked decision." loading="lazy" />
-      <figcaption>The phase note: what I noticed and what changed.</figcaption>
-    </figure>
+    <p>Each phase also leaves a short note, linked to the phase before it and to the decisions it led to.</p>
 
-    <h2>Why was it built that way?</h2>
-    <p>The same fix links to its decision record, so the reason is one click away.</p>
+    <h2>Where is the reason written down?</h2>
+    <p>Every important choice gets a decision record: why a choice was needed, what I chose and what I checked. This is the record for the first launch. It explains why a new user now goes through 4 screens instead of about 13. <a href="/work/roamtrail/case-study/#start">See the result in the story.</a></p>
     <figure>
-      <img src="/assets/roamtrail/vault-md-decision.webp" width="723" height="475" style="max-width: 45.1875rem" alt="The matching decision record in Markdown, with its context and decision about the map credit." loading="lazy" />
-      <figcaption>The decision record behind that phase.</figcaption>
+      <img src="/assets/roamtrail/vault-md-decision.webp" width="743" height="343" style="max-width: 46.4375rem" alt="A decision record in Markdown: first run in three screens, with its context: about 20 decisions over about 13 screens before the app showed anything." loading="lazy" />
+      <figcaption>The record starts with why the change was needed.</figcaption>
     </figure>
   </article>
 
-  <Onward href="/work/roamtrail/working-with-ai/" label="Next: how I used AI" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
+  <Onward href="/work/roamtrail/working-with-ai/" label="Next: how I built it with AI" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
 </Base>
