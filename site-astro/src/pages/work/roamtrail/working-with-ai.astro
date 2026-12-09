@@ -19,12 +19,14 @@ const split = [
   ['Release and accounts', 'Decided when, and changed accounts myself', 'Prepared the steps and ran releases when I asked'],
 ];
 const skills = [
-  ['Impeccable', 'A design critique skill. I used it to review the app’s screens, colours and flows. Its review put the first launch first, which became 4 screens instead of about 13, and it checked every colour pair in light and dark themes. I used it again on the Timeline, trip dates and trip replay, and its animation guidance on the website. I decided which findings to act on.', 'https://github.com/pbakaus/impeccable'],
-  ['Ponytail', 'Skills that keep code small and review it honestly. Its audits read the whole app: the first reported 11 findings and 10 were fixed at once, and a later audit found four more. Its reviews checked changes before I merged them.', ''],
-  ['Mobile agent testers', 'A public project for testing apps with AI. I adapted it into eight AI testers, each using RoamTrail like a new user on its own Android emulator. Three runs gave 23 reports, and eight confirmed issues were fixed, such as the onboarding location refusal and fuel cost per kilometre.', 'https://github.com/pierridotite/mobile-agent-testers'],
-  ['Taste skill', 'A skill for building websites with one consistent design. I used it on the RoamTrail website, to keep every page in one style and to check the pages in a real browser.', ''],
-  ['Frontend design', 'A design skill for Claude Code. I used it for the first design review of the whole app, before the deeper Impeccable reviews.', ''],
-  ['Code review', 'Claude Code’s built-in review. I used it to check changes for mistakes before they were merged.', ''],
+  ['Ponytail', 'https://github.com/DietrichGebert/ponytail', 'Skills that keep code small. One is a way of working, one audits a whole project and one reviews a change.', 'Less unneeded code to read and review. The first audit found 11 problems across data, backup and downloads, and 10 were fixed together. Repeated reviews caught problems and extra code early.'],
+  ['Impeccable', 'https://github.com/pbakaus/impeccable', 'A design critique skill that reviews screens, colours and flows.', 'A structured critique instead of my own guess. Its review put the first launch first: about 13 screens became 4. It checked every colour pair in light and dark themes, and helped on Settings, the Timeline, trip dates and trip replay.'],
+  ['Emil Kowalski’s skills', 'https://github.com/emilkowalski/skills', 'Skills for polished interface details. I used its animate skill.', 'It added motion to the website with a clear reason for each movement.'],
+  ['Taste skill', 'https://github.com/Leonxlnx/taste-skill', 'A skill for planning and building websites with one consistent design.', 'A clear design direction before building, which gave the RoamTrail website a more modern look and one style across its pages.'],
+  ['App Store Compliance', 'https://github.com/mjmirza/app-store-compliance', 'A checklist for store rules, with a scanner that reads a project.', 'It turned Google Play’s rules into a clear list of gaps. I added the privacy policy in the app and the build settings Play asks for.'],
+  ['Mobile Testing agent', 'https://github.com/pierridotite/mobile-agent-testers', 'An MIT licensed template for testing apps with AI.', 'I adapted it into eight AI testers, each using RoamTrail like a new user on its own Android emulator. Three runs gave 23 reports, and eight confirmed issues were fixed.'],
+  ['Claude Frontend design', '', 'Claude’s design skill for interfaces.', 'A planned design pass and a second pair of eyes before I changed screens.'],
+  ['Claude Review', '', 'Claude Code’s built-in review of a change.', 'Changes were checked for mistakes before they were merged.'],
 ];
 const habits = [
   ['Wrote the rules once', 'One rules file is read at the start of every session, so I did not repeat standards.'],
@@ -54,8 +56,9 @@ const habits = [
     <p>Claude Sonnet 5.5 for most build phases, where the scope was clear. Claude Opus 5.5 for harder, higher risk steps, and Claude Fable for a smaller share.</p>
 
     <h2 id="skills">Which public skills did I use, and how did they help?</h2>
-    <p>Skills are ready-made instructions that Claude Code follows for one kind of job. These are public, and each helped in a different part of the work.</p>
-    <div class="lessons">{skills.map(([n, t, href]) => (<div><h3>{href ? <a href={href}>{n}</a> : n}</h3><p>{t}</p></div>))}</div>
+    <p>A skill is a set of ready-made instructions that Claude Code follows for one kind of job, such as reviewing a design or auditing code. I did not write these myself: other people published them. I chose when to use each one and which of its findings to act on.</p>
+    <div class="lessons">{skills.map(([n, href, what, helped]) => (<div><h3>{href ? <a href={href}>{n}</a> : n}</h3><p>{what}</p><p><strong>How it helped.</strong> {helped}</p></div>))}</div>
+    <p>Thank you to DietrichGebert (Ponytail), pbakaus (Impeccable), Emil Kowalski, Leonxlnx (Taste skill), mjmirza (App Store Compliance) and pierridotite (Mobile Testing agent) for building these and sharing them freely, and to the Claude Code team for Frontend design and Review. RoamTrail is better because of your work.</p>
 
     <h2>How did I use AI efficiently?</h2>
     <div class="lessons">{habits.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
