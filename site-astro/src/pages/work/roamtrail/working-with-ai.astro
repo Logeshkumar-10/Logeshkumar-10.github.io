@@ -23,6 +23,7 @@ const skills = [
   ['Impeccable', 'https://github.com/pbakaus/impeccable', 'A design critique skill that reviews screens, colours and flows.', 'A structured critique instead of my own guess. Its review put the first launch first: about 13 screens became 4. It checked every colour pair in light and dark themes, and helped on Settings, the Timeline, trip dates and trip replay.'],
   ['Emil Kowalski’s skills', 'https://github.com/emilkowalski/skills', 'Skills for polished interface details. I used its animate skill.', 'It added motion to the website with a clear reason for each movement.'],
   ['Taste skill', 'https://github.com/Leonxlnx/taste-skill', 'A skill for planning and building websites with one consistent design.', 'A clear design direction before building, which gave the RoamTrail website a more modern look and one style across its pages.'],
+  ['Shannon', 'https://github.com/KeygraphHQ/shannon', 'Keygraph’s open-source AI security tester for web apps and APIs.', 'It prompted a full security check of RoamTrail. Shannon needs a running server to attack and RoamTrail has none, so the code and the built app were reviewed instead, with no critical or high-risk problems found.'],
   ['App Store Compliance', 'https://github.com/mjmirza/app-store-compliance', 'A checklist for store rules, with a scanner that reads a project.', 'It turned Google Play’s rules into a clear list of gaps. I added the privacy policy in the app and the build settings Play asks for.'],
   ['Mobile Testing agent', 'https://github.com/pierridotite/mobile-agent-testers', 'An MIT licensed template for testing apps with AI.', 'I adapted it into eight AI testers, each using RoamTrail like a new user on its own Android emulator. Three runs gave 23 reports, and eight confirmed issues were fixed.'],
   ['Claude Frontend design', '', 'Claude’s design skill for interfaces.', 'A planned design pass and a second pair of eyes before I changed screens.'],
@@ -57,7 +58,7 @@ const habits = [
     <h2 id="skills">Which public skills did I use, and how did they help?</h2>
     <p>A skill is a set of ready-made instructions that Claude Code follows for one kind of job, such as reviewing a design or auditing code. I did not write these myself: other people published them. I chose when to use each one and which of its findings to act on.</p>
     <div class="lessons">{skills.map(([n, href, what, helped]) => (<div><h3>{href ? <a href={href}>{n}</a> : n}</h3><p>{what}</p><p><strong>How it helped.</strong> {helped}</p></div>))}</div>
-    <p>Thank you to DietrichGebert (Ponytail), pbakaus (Impeccable), Emil Kowalski, Leonxlnx (Taste skill), mjmirza (App Store Compliance) and pierridotite (Mobile Testing agent) for building these and sharing them freely, and to the Claude Code team for Frontend design and Review. RoamTrail is better because of your work.</p>
+    <p>Thank you to DietrichGebert (Ponytail), pbakaus (Impeccable), Emil Kowalski, Leonxlnx (Taste skill), KeygraphHQ (Shannon), mjmirza (App Store Compliance) and pierridotite (Mobile Testing agent) for building these and sharing them freely, and to the Claude Code team for Frontend design and Review. RoamTrail is better because of your work.</p>
 
     <h2>How did I use AI efficiently?</h2>
     <div class="lessons">{habits.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
