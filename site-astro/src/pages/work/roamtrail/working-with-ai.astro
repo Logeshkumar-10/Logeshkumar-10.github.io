@@ -29,6 +29,11 @@ const skills = [
   ['Claude Frontend design', '', 'Claude’s design skill for interfaces.', 'A planned design pass and a second pair of eyes before I changed screens.'],
   ['Claude Review', '', 'Claude Code’s built-in review of a change.', 'Changes were checked for mistakes before they were merged.'],
 ];
+const models = [
+  ['Claude Sonnet 5.5', 'The daily builder', 'Most build phases.', 'The scope was already clear, so it did the job well and kept costs low.'],
+  ['Claude Opus 5.5', 'The hard problems', 'Train and metro detection, release readiness, and the first release build and publishing.', 'These steps carried more risk, where a mistake would cost the most.'],
+  ['Claude Fable 5.2', 'The redesign', 'The UI revamp, plus some phases and fixes.', 'Claude gave free Fable usage credits when 5.2 was released, so I put them into the look of the app.'],
+];
 const habits = [
   ['Wrote the rules once', 'One rules file is read at the start of every session, so I did not repeat standards.'],
   ['Gave short inputs', 'One idea per message, then decided on the reply.'],
@@ -53,7 +58,10 @@ const habits = [
     ))}</ul>
 
     <h2 id="models">Which AI models did I use, and why?</h2>
-    <p>Claude Sonnet 5.5 for most build phases, where the scope was clear. Claude Opus 5.5 for harder, higher risk steps. Claude Fable 5.2 for the UI revamp: Claude gave free Fable usage credits when 5.2 was released, so I used it for the redesign.</p>
+    <p>I matched the model to the job: a clear scope did not need the strongest model, and a risky step deserved it.</p>
+    <ul class="picks">{models.map(([name, role, used, why]) => (
+      <li><p class="tag">{role}</p><h3>{name}</h3><dl><dt>Used for</dt><dd>{used}</dd><dt>Why</dt><dd>{why}</dd></dl></li>
+    ))}</ul>
 
     <h2 id="skills">Which public skills did I use, and how did they help?</h2>
     <p>A skill is a set of ready-made instructions that Claude Code follows for one kind of job, such as reviewing a design or auditing code. I did not write these myself: other people published them. I chose when to use each one and which of its findings to act on.</p>
