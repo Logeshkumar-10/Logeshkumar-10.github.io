@@ -742,3 +742,5 @@ video.promo.full { max-width: none; }
 @media (max-width: 760px) { .reading .picks { grid-template-columns: minmax(0, 1fr); } }
 .reading .picks h4 { margin: 0 0 0.25rem; font: 600 0.75rem/1.4 var(--body); letter-spacing: 0.04em; text-transform: uppercase; color: var(--link); }
 .reading .picks li p:not(.tag) { margin: 0; max-width: none; line-height: 1.5; }
+/* Three steps read as one row of equal cards. */
+@media (min-width: 701px) { .reading .flow.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .reading .flow.three li:last-child { grid-column: auto; } }
