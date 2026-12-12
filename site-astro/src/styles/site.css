@@ -734,7 +734,7 @@ video.promo.full { max-width: none; }
 @media (max-width: 760px) { .who li { grid-template-columns: minmax(0, 1fr); } .reading .who h3 { padding: 0.25rem 0.25rem 0; } }
 .reading .who { padding-left: 0; }
 .reading .picks { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
-.picks li { display: flex; flex-direction: column; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--primary); border-radius: var(--radius); box-shadow: var(--lift); }
+.picks li { display: flex; flex-direction: column; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
 .reading .picks .tag { align-self: flex-start; margin: 0; padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--sky); color: var(--text); font-size: 0.75rem; font-weight: 600; }
 .reading .picks li:nth-child(2) .tag { background: var(--apricot); }
 .reading .picks li:nth-child(3) .tag { background: var(--mint); }
