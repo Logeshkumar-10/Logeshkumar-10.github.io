@@ -742,5 +742,5 @@ video.promo.full { max-width: none; }
 @media (max-width: 760px) { .reading .picks { grid-template-columns: minmax(0, 1fr); } }
 .reading .picks h4 { margin: 0 0 0.25rem; font: 600 0.75rem/1.4 var(--body); letter-spacing: 0.04em; text-transform: uppercase; color: var(--link); }
 .reading .picks li p:not(.tag) { margin: 0; max-width: none; line-height: 1.5; }
-/* Sets of 3 or 9 cards sit in threes, with no wide or lonely last card. */
+/* Three short cards sit in one row. Long content keeps wider cards. */
 @media (min-width: 701px) { .in-threes.in-threes { grid-template-columns: repeat(3, minmax(0, 1fr)); } .in-threes.in-threes > :last-child { grid-column: auto !important; } }

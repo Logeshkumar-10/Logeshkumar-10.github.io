@@ -65,7 +65,7 @@ const habits = [
 
     <h2 id="skills">Which public skills did I use, and how did they help?</h2>
     <p>A skill is a set of ready-made instructions that Claude Code follows for one kind of job, such as reviewing a design or auditing code. I did not write these myself: other people published them. I chose when to use each one and which of its findings to act on.</p>
-    <div class="lessons in-threes">{skills.map(([n, href, what, helped]) => (<div><h3>{href ? <a href={href}>{n}</a> : n}</h3><p>{what}</p><p><strong>How it helped.</strong> {helped}</p></div>))}</div>
+    <div class="lessons">{skills.map(([n, href, what, helped]) => (<div><h3>{href ? <a href={href}>{n}</a> : n}</h3><p>{what}</p><p><strong>How it helped.</strong> {helped}</p></div>))}</div>
     <p>Thank you to DietrichGebert (Ponytail), pbakaus (Impeccable), Emil Kowalski, Leonxlnx (Taste skill), KeygraphHQ (Shannon), mjmirza (App Store Compliance) and pierridotite (Mobile Testing agent) for building these and sharing them freely, and to the Claude Code team for Frontend design and Review. RoamTrail is better because of your work.</p>
 
     <h2>How did I use AI efficiently?</h2>
