@@ -107,7 +107,7 @@ const chapters = [
   </section>
   <section class="wrap section" id="certifications">
     <h2>Certifications</h2>
-    <ul class="cards">
+    <ul class="cards in-threes">
       {certs.map(([code, text, href]) => (
         <li><h3>{code}</h3><p>{text}</p><a class="more" href={href}>{code.startsWith('SQL') ? 'View profile' : 'Verify credential'}</a></li>
       ))}
