@@ -29,7 +29,7 @@ const folders = [
     <div class="lessons">{shows.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
 
     <h2>How did I keep track of it all?</h2>
-    <p>I wrote every feature, phase and decision as a short note and linked the notes together, using a free app called <a href="https://obsidian.md/">Obsidian</a>. A product is full of connected parts, so I could see the connections instead of holding them in my head.</p>
+    <p>Think of a notebook where every page links to the pages related to it. I wrote one short page for each feature, phase and decision, using a free app called <a href="https://obsidian.md/">Obsidian</a>.</p>
 
     <h2>How did I find anything quickly?</h2>
     <p>Each kind of question has its own folder, so I know where to look before I search.</p>
@@ -40,37 +40,36 @@ const folders = [
     <div class="lessons">{folders.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
     <p><strong>Home</strong> is the starting page, <strong>Feature map</strong> shows what depends on what, and <strong>Working method</strong> shows how each phase was run.</p>
 
+    <h2>Can you follow one idea from start to finish?</h2>
+    <p>Yes. Here is a real one: what if someone has no vehicle?</p>
+    <h3>1. Why change anything?</h3>
+    <p>The app asked every new user to add a vehicle. Many people travel by bus and train, so I recorded the problem and what I chose to do.</p>
+    <figure class="mid">
+      <img src="/assets/roamtrail/vault-read-why.webp" width="462" height="270" style="max-width: 28.875rem" alt="The decision page Onboarding without a vehicle: many people have no vehicle of their own, so the vehicle step gets an I don't have a vehicle button." loading="lazy" />
+      <figcaption>The decision page: the problem first, then the choice.</figcaption>
+    </figure>
+    <h3>2. What changed for users?</h3>
+    <p>The version page lists what people got, and points back to the decision.</p>
+    <figure class="mid">
+      <img src="/assets/roamtrail/vault-read-change.webp" width="462" height="272" style="max-width: 28.875rem" alt="The version 0.1.2 page: the vehicle step can now be skipped, and the passenger choice names bus and taxi." loading="lazy" />
+      <figcaption>Released the next day, in version 0.1.2.</figcaption>
+    </figure>
+
+    <h2>What else does a change touch?</h2>
+    <p>Every feature has one page: what it does, what it needs, what uses it and when it was built. Before I change something, I can see what to test again.</p>
+    <figure class="mid">
+      <img src="/assets/roamtrail/vault-read-feature.webp" width="412" height="278" style="max-width: 25.75rem" alt="The Fuel log page: what it does, the features it needs, the feature that uses it and the phase it was built in." loading="lazy" />
+      <figcaption>The Fuel log page. Blue words open the related page.</figcaption>
+    </figure>
+
     <h2>How does it all connect?</h2>
     <figure>
-      <img src="/assets/roamtrail/vault-graph.webp" width="1091" height="969" alt="Obsidian graph view of the vault: many linked dots in three colours around a home note." loading="lazy" />
-      <figcaption>The whole product at a glance: features in blue, phases in orange, decisions in green.</figcaption>
-    </figure>
-
-    <h2>What breaks if I change this?</h2>
-    <p>Every feature has one short note: what it needs, what uses it, when it was built and the decisions behind it.</p>
-    <figure class="mid">
-      <img src="/assets/roamtrail/vault-md-feature.webp" width="354" height="536" style="max-width: 22.125rem" alt="The Fog of war note in Obsidian, in Markdown: tags, then Needs, Used by, Built in and Decisions with links." loading="lazy" />
-      <figcaption>One feature note. Double square brackets are links.</figcaption>
-    </figure>
-    <p>Those links answer the question in one view, so I know what to test again.</p>
-    <figure>
       <img src="/assets/roamtrail/vault-feature.webp" width="703" height="413" alt="Obsidian local graph of the Fog of war feature, linked to the features around it, its build phase and its decisions." loading="lazy" />
-      <figcaption>Everything connected to Fog of war.</figcaption>
+      <figcaption>One feature and everything linked to it.</figcaption>
     </figure>
-
-    <h2>How did work move?</h2>
-    <p>Prompt, options, my approval, build with tests, pull request, record, try on a phone. Problems go back to the start.</p>
-    <figure class="mid">
-      <img src="/assets/roamtrail/vault-method.webp" width="240" height="620" style="max-width: 20rem" alt="Flow chart: phase prompt, options, approved plan, feature branch, build with tests, pull request, decision record, try on a phone, tagged release. Problems go back to the start." loading="lazy" />
-      <figcaption>The working loop.</figcaption>
-    </figure>
-    <p>Each phase also leaves a short note, linked to the phase before it and to the decisions it led to.</p>
-
-    <h2>Where is the reason written down?</h2>
-    <p>Every important choice gets a decision record: why a choice was needed, what I chose and what I checked. This is the record for the first launch. It explains why a new user now goes through 4 screens instead of about 13.</p>
     <figure>
-      <img src="/assets/roamtrail/vault-md-decision.webp" width="743" height="343" style="max-width: 46.4375rem" alt="A decision record in Markdown: first run in three screens, with its context: about 20 decisions over about 13 screens before the app showed anything." loading="lazy" />
-      <figcaption>The record starts with why the change was needed.</figcaption>
+      <img src="/assets/roamtrail/vault-graph.webp" width="1091" height="969" alt="Obsidian graph view of the vault: many linked dots in three colours around a home note." loading="lazy" />
+      <figcaption>The whole product: features in blue, phases in orange, decisions in green.</figcaption>
     </figure>
   </article>
 
