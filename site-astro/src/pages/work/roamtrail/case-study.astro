@@ -20,18 +20,19 @@ const cases = [
     ['What I decided', 'Let people choose their places and adjust them.'],
     ['The result', 'People add their own places and can redraw a boundary to match the town they know.'],
   ] },
-  { id: 'trains', title: 'A train ride is not a road covered', img: 'journey-edit', alt: 'Choosing the vehicle and way of travel for a journey.', chain: [
-    ['What showed up', 'Train rides were treated as driving, and the figures people trust became wrong.'],
-    ['What was weighed', 'Leaving it to a manual fix, or helping automatically and keeping the person in control.'],
-    ['What I decided', 'Give rail travel its own type, and always let the person correct it.'],
-    ['What I put first', 'The person stays in control, ahead of a fully automatic guess.'],
-    ['The result', 'Train and Metro is its own travel type, and any journey can be corrected from the Timeline.'],
+  { id: 'fuel', title: 'Fuel log without keeping receipts', img: 'fuel', alt: 'Fuel log with fills, mileage and cost per kilometre.', chain: [
+    ['What showed up', 'Travel history did not show what each vehicle cost to run.'],
+    ['What was weighed', 'Typing every fill by hand, against reading the receipt without keeping a picture of it.'],
+    ['What I decided', 'A fuel log for each vehicle. A receipt photo can fill in the form, and the photo is never stored.'],
+    ['What I put first', 'Privacy, and the person checks the values before anything is saved.'],
+    ['The result', 'Each vehicle shows its mileage and cost per kilometre.'],
   ] },
-  { id: 'start', title: 'The first minute should not feel like a form', img: 'choose', alt: 'Two choices: start new or restore a backup.', chain: [
-    ['What showed up', 'A review counted about 20 decisions over about 13 screens before the app showed anything.'],
-    ['What was weighed', 'What is truly needed to start, against what can be asked later. The moment that matters is seeing the fog lift on your own map.'],
-    ['What I decided', 'Ask only what is needed, and ask the rest where it becomes useful.'],
-    ['The result', 'A new user now goes through 4 screens, down from about 13.'],
+  { id: 'zones', title: 'Home and privacy zones', img: 'zones', alt: 'Home and privacy zones settings with a sample home and a never-record zone.', chain: [
+    ['What showed up', 'A travel map can point straight to the places that matter to someone, such as home.'],
+    ['What was weighed', 'A complete picture of every road, against keeping private places private.'],
+    ['What I decided', 'Two kinds of zone: a home zone that shows no heat, and a never-record zone where nothing is recorded.'],
+    ['What I put first', 'The person chooses the places and how large each zone is.'],
+    ['The result', 'Home roads stay out of the heat layer and the most travelled roads, and a never-record zone records nothing from then on.'],
   ] },
   { id: 'history', title: 'Lifetime history without an endless backup', chain: [
     ['What showed up', 'Keeping everything forever would make the backup grow without end.'],
@@ -87,6 +88,9 @@ const rest = [
 
     <h2 id="approach">How do I think about a product?</h2>
     <ol class="flow">{habits.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
+
+    <h2 id="market">Why did I take it to market?</h2>
+    <p class="statement">With AI, it is easy to vibe code an app and post that you built it. Making it ready for the market is what matters. That is the part I wanted to cover, and to experience as a solopreneur.</p>
 
     <h2 id="outcomes">Where is it now?</h2>
     <p>Version 0.1.7 is public, after seven releases in eleven days. Next on the path is testing on Google Play. See <a href="/work/roamtrail/launch/">how I launched it</a>.</p>
