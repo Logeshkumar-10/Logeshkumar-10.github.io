@@ -10,10 +10,16 @@ const shows = [
   ['Reasons on record', 'Decisions are written down, not remembered.'],
   ['Honest status', 'Shipped work and ideas never look the same.'],
 ];
+const folders = [
+  ['Features', '42 notes. What does this part need, and what uses it?'],
+  ['Process', '52 notes. What happened in each phase, and what was not tested?'],
+  ['Decisions', '64 records. Why was it built this way?'],
+  ['Versions', '8 versions. What changed in each one?'],
+];
 ---
 
 <Base title="RoamTrail: how I traced changes, phases and decisions | Logeshkumar Sivakumar" description="How linked notes tie RoamTrail's features, build phases and decisions together.">
-  <PageHead meta="By Logeshkumar Sivakumar. Last updated 9 December 2026." title="How I traced changes" answer="I ran RoamTrail from one connected map: any feature leads back to what it needs, when it was built and why.">
+  <PageHead meta="By Logeshkumar Sivakumar. Last updated 12 December 2026." title="How I traced changes" answer="I ran RoamTrail from one connected map: any feature leads back to what it needs, when it was built and why.">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I traced changes</span></nav>
   </PageHead>
   <Series />
@@ -24,6 +30,17 @@ const shows = [
 
     <h2>How did I keep track of it all?</h2>
     <p>I wrote every feature, phase and decision as a short note and linked the notes together, using a free app called <a href="https://obsidian.md/">Obsidian</a>. A product is full of connected parts, so I could see the connections instead of holding them in my head.</p>
+
+    <h2>How did I find anything quickly?</h2>
+    <p>Each kind of question has its own folder, so I know where to look before I search.</p>
+    <figure class="mid">
+      <img src="/assets/roamtrail/vault-explorer.webp" width="300" height="194" style="max-width: 18.75rem" alt="Obsidian file list: folders Decisions, Features, Process and Versions, then the notes Feature map, Home and Working method." loading="lazy" />
+      <figcaption>The whole project in seven lines.</figcaption>
+    </figure>
+    <div class="lessons">{folders.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
+    <p><strong>Home</strong> is the starting page, <strong>Feature map</strong> shows what depends on what, and <strong>Working method</strong> shows how each phase was run.</p>
+
+    <h2>How does it all connect?</h2>
     <figure>
       <img src="/assets/roamtrail/vault-graph.webp" width="1091" height="969" alt="Obsidian graph view of the vault: many linked dots in three colours around a home note." loading="lazy" />
       <figcaption>The whole product at a glance: features in blue, phases in orange, decisions in green.</figcaption>
