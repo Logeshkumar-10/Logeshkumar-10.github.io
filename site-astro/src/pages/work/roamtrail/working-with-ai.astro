@@ -60,7 +60,7 @@ const habits = [
     <h2 id="models">Which AI models did I use, and why?</h2>
     <p>I matched the model to the job: a clear scope did not need the strongest model, and a risky step deserved it.</p>
     <ul class="picks">{models.map(([name, role, used, why]) => (
-      <li><p class="tag">{role}</p><h3>{name}</h3><dl><dt>Used for</dt><dd>{used}</dd><dt>Why</dt><dd>{why}</dd></dl></li>
+      <li><p class="tag">{role}</p><h3>{name}</h3><div><h4>Used for</h4><p>{used}</p></div><div><h4>Why</h4><p>{why}</p></div></li>
     ))}</ul>
 
     <h2 id="skills">Which public skills did I use, and how did they help?</h2>
