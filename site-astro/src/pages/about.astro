@@ -31,12 +31,14 @@ const results = [
   ['2', 'Microsoft Fabric certifications: DP-600 and DP-700.'],
 ];
 const skills = [
-  ['AI and automation', 'Claude skills, Claude Code, prompt engineering, n8n workflows'],
+  ['AI and automation', 'Claude skills, Claude Code, Claude chat, prompt engineering, AI model selection, AI code, design and security review, AI app testing, n8n workflows'],
   ['BI and planning', 'Power BI, Microsoft Fabric, Fabric Plan, Inforiver Suite, Tableau, Looker Studio'],
   ['Data and languages', 'DAX, SQL, M (Power Query), MDX, Python, data modelling, ETL pipelines, dataflows, SQL Server, Tabular Editor, advanced Excel, GitHub'],
   ['Pre-sales and consulting', 'Customer demos, proofs of concept, solution design, requirements, migration'],
 ];
 const proof = [
+  ['Power BI', '/work/#before-ai', 'Hand-built Power BI reports'],
+  ['Microsoft Fabric', '/writing/fabric-foundations-1/', 'The mental model behind Fabric'],
   ['DAX', '/writing/highlight-the-past-not-just-the-present-dynamic-6-month/', 'Dynamic 6-month views in Power BI'],
   ['Data modelling', '/writing/building-a-solid-foundation/', 'Best practices for Power BI data modelling'],
   ['Row-level security', '/writing/control-what-each-user-sees-row-level-security-patterns-in/', 'Security patterns in Power BI'],
@@ -45,6 +47,9 @@ const proof = [
   ['Notebooks and PySpark', '/writing/fabric-foundations-3/', 'Know the PySpark engine first'],
   ['Report building by hand', '/work/ipl/', 'IPL Performance Analysis: Match to All-Time'],
   ['AI with Power BI', '/work/report-suite/', 'The report suite'],
+  ['Building an app with AI', '/work/roamtrail/working-with-ai/', 'How I built RoamTrail with AI'],
+  ['Choosing AI models', '/work/roamtrail/working-with-ai/#models', 'Which models I used, and why'],
+  ['AI review and testing', '/work/roamtrail/working-with-ai/#skills', 'Public AI skills I used on RoamTrail'],
   ['Automation', '/writing/turning-company-domains-into-ready-to-use-b2b-data-using-n8n/', 'Lead data with n8n'],
 ];
 const certs = [
@@ -101,8 +106,8 @@ const chapters = [
     <h2>Skills</h2>
     <ul class="info">{skills.map(([name, list]) => <li><h3>{name}</h3><p>{list}</p></li>)}</ul>
     <div class="scroll panel-table proof-table"><table>
-      <thead><tr><th>Skill</th><th>See it in practice</th></tr></thead>
-      <tbody>{proof.map(([skill, href, name]) => <tr><td data-label="Skill">{skill}</td><td data-label="See it"><a href={href}>{name}</a></td></tr>)}</tbody>
+      <thead><tr><th>Skill</th><th>Proof</th></tr></thead>
+      <tbody>{proof.map(([skill, href, name]) => <tr><td data-label="Skill">{skill}</td><td data-label="Proof"><a href={href}>{href.startsWith('/writing/') ? 'Article' : 'Project'}: {name}</a></td></tr>)}</tbody>
     </table></div>
   </section>
   <section class="wrap section" id="certifications">
