@@ -3,14 +3,14 @@ import Base from '../layouts/Base.astro';
 import Email from '../components/Email.astro';
 
 const topics = [
-  ['Power BI and Microsoft Fabric', 'Reports, data models, pipelines and enterprise planning.', '/work/report-suite/', 'See the report suite'],
+  ['Power BI and Microsoft Fabric', 'Reports, data models, pipelines and enterprise planning.', '/work/report-suite/', 'See reports'],
   ['AI skills and automation', 'Claude skills and n8n workflows that take work off people’s hands.', '/work/skills/', 'See my skills'],
   ['Building a product', 'How RoamTrail went from one sentence to a public Android app.', '/work/roamtrail/', 'See RoamTrail'],
 ];
 ---
 
 <Base title="Contact Logeshkumar Sivakumar" description="LinkedIn, email and CV for Logeshkumar Sivakumar, based in Chennai.">
-  <section class="panel hero">
+  <section class="panel hero reach">
     <div class="intro">
       <div>
         <p class="role">Contact</p>
@@ -23,7 +23,7 @@ const topics = [
     </div>
   </section>
 
-  <section class="wrap section">
+  <section class="wrap section topics">
     <h2>What would you like to talk about?</h2>
     <ul class="cards in-threes">
       {topics.map(([name, text, href, cta]) => (<li><h3>{name}</h3><p>{text}</p><a class="more" href={href}>{cta}</a></li>))}

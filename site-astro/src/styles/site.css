@@ -745,3 +745,6 @@ video.promo.full { max-width: none; }
 .reading .picks li p:not(.tag) { margin: 0; max-width: none; line-height: 1.5; }
 /* Three short cards sit in one row. Long content keeps wider cards. */
 @media (min-width: 701px) { .in-threes.in-threes { grid-template-columns: repeat(3, minmax(0, 1fr)); } .in-threes.in-threes > :last-child { grid-column: auto !important; } }
+/* Contact: the empty "copied" line adds no space, and the cards keep clear of the footer. */
+.reach .copied { margin: 0.5rem 0 -2.15rem; }
+.topics { padding-bottom: clamp(3.5rem, 6vw, 4.75rem); }
