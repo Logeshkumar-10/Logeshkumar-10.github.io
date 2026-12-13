@@ -7,7 +7,7 @@ import articles from '../../content/articles.json';
 const ai = ['you-drive-ai-executes', 'are-you-using-ai-like-a-search-bar', 'enterprise-power-bi-demo-automation', 'an-al-assisted-workflow', 'a-ten-minute-measure-change'];
 const isAi = (slug: string) => ai.some((x) => slug.startsWith(x));
 const groups = [
-  ['Fabric Foundations', 'A newsletter that builds Microsoft Fabric understanding one edition at a time.', articles.filter((a) => a.slug.startsWith('fabric-foundations'))],
+  ['Fabric Foundations', 'A newsletter that builds Microsoft Fabric understanding one edition at a time.', articles.filter((a) => a.slug.startsWith('fabric-foundations')).sort((a, b) => a.date.localeCompare(b.date))],
   ['AI in Practice', 'What AI changed in real reporting work, and where I stayed in charge.', articles.filter((a) => isAi(a.slug))],
   ['Power BI and automation notes', 'Modelling, security, performance and automation.', articles.filter((a) => !a.slug.startsWith('fabric-foundations') && !isAi(a.slug))],
 ] as const;
