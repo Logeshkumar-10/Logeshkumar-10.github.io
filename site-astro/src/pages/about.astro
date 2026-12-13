@@ -101,8 +101,8 @@ const chapters = [
     <h2>Skills</h2>
     <ul class="info">{skills.map(([name, list]) => <li><h3>{name}</h3><p>{list}</p></li>)}</ul>
     <div class="scroll panel-table proof-table"><table>
-      <thead><tr><th>Skill</th><th>See it in practice</th></tr></thead>
-      <tbody>{proof.map(([skill, href, name]) => <tr><td data-label="Skill">{skill}</td><td data-label="See it"><a href={href}>{name}</a></td></tr>)}</tbody>
+      <thead><tr><th>Skill</th><th>Proof</th></tr></thead>
+      <tbody>{proof.map(([skill, href, name]) => <tr><td data-label="Skill">{skill}</td><td data-label="Proof"><a href={href}>{href.startsWith('/writing/') ? 'Article' : 'Project'}: {name}</a></td></tr>)}</tbody>
     </table></div>
   </section>
   <section class="wrap section" id="certifications">
