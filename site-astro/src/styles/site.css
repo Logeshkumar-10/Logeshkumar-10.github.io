@@ -747,4 +747,6 @@ video.promo.full { max-width: none; }
 @media (min-width: 701px) { .in-threes.in-threes { grid-template-columns: repeat(3, minmax(0, 1fr)); } .in-threes.in-threes > :last-child { grid-column: auto !important; } }
 /* Contact: the empty "copied" line adds no space, and the cards keep clear of the footer. */
 .reach .copied { margin: 0.5rem 0 -2.15rem; }
-.topics { padding-bottom: clamp(3.5rem, 6vw, 4.75rem); }
+.panel.hero.reach { padding-block: clamp(1.5rem, 3vw, 2.5rem); }
+@media (min-width: 821px) { .reach .portrait { max-width: 300px; } }
+.section.topics { padding-block: clamp(2rem, 3.5vw, 2.75rem); }
