@@ -701,15 +701,10 @@ main p, main li, main dd { text-wrap: pretty; }
 .copy { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: 0.25rem; vertical-align: middle; background: none; border: 0; border-radius: 50%; color: inherit; cursor: pointer; }
 .copy[hidden] { display: none; }
 .copy:hover { background: var(--veil); }
-.panel.pagehead:has(.address) { padding-bottom: 1rem; }
-.panel.pagehead:has(.address) .copied { margin: 0.5rem 0 0; }
 
-/* Short pages: footer stays at the bottom; on Contact the panel takes the spare height */
+/* Short pages: footer stays at the bottom */
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
 main { flex: 1 0 auto; }
-main:has(.pagehead .address) { display: flex; flex-direction: column; }
-.panel.pagehead:has(.address) { margin-bottom: 0; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
-main:has(.pagehead .address) .onward { margin-block: 2rem 1.5rem; }
 @media (max-width: 600px) { .delivered:has(li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .delivered:has(li:nth-child(4):last-child) li:nth-child(3) { border-left: 0; } }
 /* RoamTrail has five parts: keep them on one row where there is room. */
 @media (min-width: 901px) {
@@ -750,3 +745,8 @@ video.promo.full { max-width: none; }
 .reading .picks li p:not(.tag) { margin: 0; max-width: none; line-height: 1.5; }
 /* Three short cards sit in one row. Long content keeps wider cards. */
 @media (min-width: 701px) { .in-threes.in-threes { grid-template-columns: repeat(3, minmax(0, 1fr)); } .in-threes.in-threes > :last-child { grid-column: auto !important; } }
+/* Contact: the empty "copied" line adds no space, and the cards keep clear of the footer. */
+.reach .copied { margin: 0.5rem 0 -2.15rem; }
+.panel.hero.reach { padding-block: clamp(1.5rem, 3vw, 2.5rem); }
+@media (min-width: 821px) { .reach .portrait { max-width: 300px; } }
+.section.topics { padding-block: clamp(2rem, 3.5vw, 2.75rem); }

@@ -1,13 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
 import Email from '../components/Email.astro';
-import Onward from '../components/Onward.astro';
+
+const topics = [
+  ['Power BI and Microsoft Fabric', 'Reports, data models, pipelines and enterprise planning.', '/work/report-suite/', 'See reports'],
+  ['AI skills and automation', 'Claude skills and n8n workflows that take work off people’s hands.', '/work/skills/', 'See my skills'],
+  ['Building a product', 'How RoamTrail went from one sentence to a public Android app.', '/work/roamtrail/', 'See RoamTrail'],
+];
 ---
 
 <Base title="Contact Logeshkumar Sivakumar" description="LinkedIn, email and CV for Logeshkumar Sivakumar, based in Chennai.">
-  <PageHead title="Contact" answer="Message me on LinkedIn or send an email. I am based in Chennai (IST, UTC+5:30).">
-    <Email slot="after" />
-  </PageHead>
-  <Onward href="/work/" label="View my projects" pills={[['/about/', 'About'], ['/writing/', 'Articles']]} />
+  <section class="panel hero reach">
+    <div class="intro">
+      <div>
+        <p class="role">Contact</p>
+        <h1>Let’s talk about data, AI or apps.</h1>
+        <p class="now">Chennai, India · IST (UTC+5:30)<span id="clock"></span></p>
+        <p class="lead">Message me on LinkedIn or send an email.</p>
+        <Email />
+      </div>
+      <img class="portrait" src="/assets/profile.jpg" width="864" height="1047" alt="Portrait of Logeshkumar Sivakumar." fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="wrap section topics">
+    <h2>What would you like to talk about?</h2>
+    <ul class="cards in-threes">
+      {topics.map(([name, text, href, cta]) => (<li><h3>{name}</h3><p>{text}</p><a class="more" href={href}>{cta}</a></li>))}
+    </ul>
+  </section>
 </Base>
+
+<script>
+  const clock = document.getElementById('clock')!;
+  const time = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' });
+  const tick = () => (clock.textContent = ` · ${time.format(new Date())} here now`);
+  tick();
+  setInterval(tick, 30000);
+</script>
