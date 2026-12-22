@@ -16,7 +16,7 @@ const near = (n: number) => articles.find((x) => x.slug === `${run}-${n}`);
 const series = part ? ([['Previous', near(part - 1)], ['Next', near(part + 1)]] as const).filter(([, x]) => x) : [];
 ---
 
-<Base title={`${a.title} | Logeshkumar Sivakumar`} description={a.summary}>
+<Base title={`${a.title} | Logeshkumar Sivakumar`} description={'description' in a ? a.description : a.summary} cover={a.cover} published={a.date}>
   <PageHead title={a.title} answer={`${a.series}. ${a.label}. ${a.minutes} min read.`}>
     <a class="btn ghost back" href="/writing/">Back</a>
   </PageHead>

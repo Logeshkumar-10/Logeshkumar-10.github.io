@@ -10,10 +10,24 @@ import jakartaBold from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-l
 import { site, nav, footer } from '../data/site';
 import Icon from '../components/Icon.astro';
 
-const { title, description } = Astro.props;
+const { title: fullTitle, description, cover, published } = Astro.props;
+// Search results cut long titles, so long ones drop the name suffix.
+const title = fullTitle.length > 65 ? fullTitle.replace(` | ${site.name}`, '') : fullTitle;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const image = new URL('/assets/social.png', site.url).href;
+const image = new URL(cover ?? '/assets/social.png', site.url).href;
 const here = Astro.url.pathname;
+// Structured data tells search and answer engines who wrote each page.
+const person = { '@type': 'Person', name: site.name, url: `${site.url}/`, jobTitle: 'BI engineer and AI solution architect', sameAs: [site.linkedin, site.github] };
+const data = {
+  '@context': 'https://schema.org',
+  ...(published
+    ? { '@type': 'BlogPosting', headline: title, datePublished: published, image, author: person }
+    : here === '/' || here === '/about/'
+      ? { '@type': 'ProfilePage', name: title, mainEntity: person }
+      : { '@type': 'WebPage', name: title, author: person }),
+  url: canonical,
+  description,
+};
 ---
 
 <!doctype html>
@@ -35,12 +49,13 @@ const here = Astro.url.pathname;
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231d3159'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffd43b'/%3E%3C/svg%3E" />
     <meta name="theme-color" content="#f4f1ea" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
