@@ -23,6 +23,7 @@
  },
  {
   "slug": "you-drive-ai-executes-part-3",
+  "description": "Six habits for checking AI work before you trust it: verify output, limit permissions, inspect public skills and measure speed.",
   "title": "Let AI do the work. Then verify it.",
   "series": "AI in Practice, Part 3",
   "date": "2026-12-13",
@@ -67,6 +68,7 @@
  },
  {
   "slug": "a-ten-minute-measure-change-a-day-of-checking-see-every",
+  "description": "How to see every Power BI report a measure change touches before you make it, using a linked map of the model in Obsidian.",
   "title": "A Ten-Minute Measure Change, a Day of Checking: See Every Report It Touches with Obsidian and Power BI",
   "series": "Article",
   "date": "2026-10-28",
