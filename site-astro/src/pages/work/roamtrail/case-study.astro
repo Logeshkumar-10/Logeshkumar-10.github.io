@@ -46,6 +46,13 @@ const cases = [
     ['What I decided', 'A clear “I don’t have a vehicle” choice.'],
     ['The result', 'One button skips the vehicle, and those road journeys count as passenger travel.'],
   ] },
+  { id: 'honest', title: 'Never say it is recording when it cannot', chain: [
+    ['What showed up', 'A phone could allow only approximate location, and the app could look as if it was recording a trip it could not use.'],
+    ['What was weighed', 'Accepting whatever the person allowed without comment, against saying plainly that it is not enough.'],
+    ['What I decided', 'Treat approximate location as not allowed, say what to change and offer a button to the phone’s settings.'],
+    ['What I put first', 'Trust: what the screen says matches what the app does.'],
+    ['The result', 'Version 0.1.10 explains what is missing on Home and in Settings.'],
+  ] },
 ];
 
 const habits = [
@@ -90,7 +97,7 @@ const rest = [
     <ol class="flow in-threes">{habits.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
 
     <h2 id="outcomes">Where is it now?</h2>
-    <p>Version 0.1.7 is public, after seven releases in eleven days. Next on the path is testing on Google Play. See <a href="/work/roamtrail/launch/">how I launched it</a>.</p>
+    <p>Version 0.1.10 is public, after nine releases in four weeks and a final round of testing with Claude Opus 5.6. Next on the path is testing on Google Play. See <a href="/work/roamtrail/launch/">how I launched it</a>.</p>
   </article>
 
   <Onward href="/work/roamtrail/product-management/" label="Next: how I managed it" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
