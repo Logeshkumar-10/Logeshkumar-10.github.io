@@ -25,10 +25,11 @@ const journey = [
   ['2019', 'Started mechanical engineering'],
 ];
 const fabric = articles.find((a) => a.slug.startsWith('fabric-foundations'))!;
+const cover = (slug: string) => articles.find((a) => a.slug === slug)!.cover;
 const posts = [
   { href: `/writing/${fabric.slug}/`, title: fabric.title, img: fabric.cover },
-  { href: '/writing/an-al-assisted-workflow-for-real-business-reporting-beyond/', title: 'An AI assisted workflow for business reporting', img: '/assets/post-workflow.jpg' },
-  { href: '/writing/enterprise-power-bi-demo-automation-with-claude-dataset/', title: 'Demo automation with Claude', img: '/assets/post-demo.jpg' },
+  { href: '/writing/an-al-assisted-workflow-for-real-business-reporting-beyond/', title: 'An AI assisted workflow for business reporting', img: cover('an-al-assisted-workflow-for-real-business-reporting-beyond') },
+  { href: '/writing/enterprise-power-bi-demo-automation-with-claude-dataset/', title: 'Demo automation with Claude', img: cover('enterprise-power-bi-demo-automation-with-claude-dataset') },
 ];
 ---
 
