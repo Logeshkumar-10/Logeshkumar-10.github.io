@@ -172,7 +172,7 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
 .onward li { max-width: 100%; }
 .btn.line { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--primary); }
 .sheet { width: min(52rem, 100% - 1.5rem); margin-inline: auto; padding: clamp(1.25rem, 4vw, 3rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); line-height: 1.75; overflow-wrap: anywhere; }
-.sheet > * { max-width: min(66ch, 100%); margin-inline: auto; }
+.sheet > * { max-width: min(44.25rem, 100%); margin-inline: auto; }
 .sheet h2 { font-size: 1.25rem; margin-top: 2.5rem; }
 .sheet h3 { font-size: 1.0625rem; margin-top: 1.75rem; }
 .sheet p, .sheet ul, .sheet ol, .sheet pre, .sheet figure { margin-block: 1rem; }
@@ -199,7 +199,7 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
 .foot { margin: 0.75rem; padding-block: 3rem 1rem; border-radius: var(--radius); background: radial-gradient(60% 70% at 0% 0%, var(--glow-blue), transparent 70%), radial-gradient(70% 60% at 100% 110%, var(--glow-mint), transparent 70%), var(--ink); color: var(--on-ink-2); font-size: 0.875rem; overflow-wrap: anywhere; }
 .foot .brand, .foot-name { color: var(--on-ink); }
 .foot-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2.5rem; }
-.foot nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); gap: 1.5rem; }
+.foot nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); gap: 1.5rem; }
 .foot-name { margin: 0 0 0.35rem; font: 600 1rem var(--head); }
 .foot ul { list-style: none; padding: 0; margin: 0; }
 .foot li a { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-ink-2); text-decoration: none; }
@@ -234,6 +234,7 @@ dd { margin: 0.1rem 0 0.75rem; max-width: 60ch; }
 /* RoamTrail pages */
 .crumbs { margin-bottom: 1.5rem; font-size: 0.875rem; }
 .crumbs a { color: inherit; display: inline-block; padding-block: 0.6rem; }
+.crumbs [aria-current] { display: inline-block; }
 .app-lead { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 .fan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; align-items: center; }
 .fan img { border-radius: var(--radius-s); width: 100%; }
@@ -672,8 +673,12 @@ main p, main li, main dd { text-wrap: pretty; }
 .company span { font: 400 0.9375rem/1.4 var(--body); color: var(--text-2); }
 /* Roles line up with the name; experience groups read top to bottom. */
 .stack .titles, .stack .titles li { padding-left: 0; margin-left: 0; list-style: none; }
-.stack .themes { display: block; }
-.stack .themes > div + div { margin-top: 1.5rem; }
+/* Experience: groups flow into two columns by length, so the card has no empty half. */
+.stack .themes { columns: 2 24rem; column-gap: 2.5rem; }
+.stack .themes > div { break-inside: avoid; }
+.stack .themes li { break-inside: avoid; }
+.stack .themes > div:only-child { column-span: all; }
+.stack .themes > div:only-child ul { columns: 2 24rem; column-gap: 2.5rem; max-width: none; }
 /* Articles: equal cards, equal cover shape, buttons on one line. */
 .cards.posts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cards.posts img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; margin-bottom: 1rem; border-radius: var(--radius-s); border: 1px solid var(--line); }
@@ -734,7 +739,8 @@ video.promo.full { max-width: none; }
 .reading .who p { margin: 0; max-width: none; line-height: 1.45; }
 @media (max-width: 760px) { .who li { grid-template-columns: minmax(0, 1fr); } .reading .who h3 { padding: 0.25rem 0.25rem 0; } }
 .reading .who { padding-left: 0; }
-.reading .picks { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.reading .who li { max-width: none; }
+.reading .picks { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 .picks li { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0.9rem; justify-items: start; align-content: start; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
 .reading .picks .tag { align-self: flex-start; margin: 0; padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--sky); color: var(--text); font-size: 0.75rem; font-weight: 600; }
 .reading .picks li:nth-child(2) .tag { background: var(--apricot); }
@@ -746,7 +752,7 @@ video.promo.full { max-width: none; }
 /* Three short cards sit in one row. Long content keeps wider cards. */
 @media (min-width: 701px) { .in-threes.in-threes { grid-template-columns: repeat(3, minmax(0, 1fr)); } .in-threes.in-threes > :last-child { grid-column: auto !important; } }
 /* Contact: the empty "copied" line adds no space, and the cards keep clear of the footer. */
-.reach .copied { margin: 0.5rem 0 -2.15rem; }
+.reach .copied, .contact .copied { margin: 0.5rem 0 -2.15rem; }
 .panel.hero.reach { padding-block: clamp(1.5rem, 3vw, 2.5rem); }
 @media (min-width: 821px) { .reach .portrait { max-width: 300px; } }
 .section.topics { padding-block: clamp(2rem, 3.5vw, 2.75rem); }
