@@ -1,0 +1,90 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Onward from '../../../components/Onward.astro';
+import Series from '../../../components/Series.astro';
+
+const art = '/assets/blog/a-ten-minute-measure-change-a-day-of-checking-see-every/';
+const shows = [
+  ['Impact first', 'Before a measure changes, I see which reports to test again.'],
+  ['One map, two views', 'What the data feeds, and how the project itself is put together.'],
+  ['Readable by people', 'Plain pages and links, so nobody has to search through code.'],
+  ['Back to the real report', 'The map ends at the live page a reader will see.'],
+];
+const levels = [
+  ['Model', '1 page. The front door: every table, grouped by type.'],
+  ['Tables', '90 pages. Which reports and measures rely on this table?'],
+  ['Columns and measures', '822 pages. Where is this figure used?'],
+  ['Reports', '39 pages, one each. What does this report depend on?'],
+];
+const questions = [
+  ['I am changing a measure. What must I test?', 'Open the measure. Its page lists every report that uses it.'],
+  ['A table is changing. Who feels it?', 'Open the table. It names the reports and measures that rely on it.'],
+  ['What is behind this report?', 'Open the report. Its tables, columns and measures link back to it.'],
+  ['Where do I find a part of the project?', 'Open the project map and click its card.'],
+];
+---
+
+<Base title="Report suite: how I traced changes across 39 reports with Obsidian | Logeshkumar Sivakumar" description="How linked notes in Obsidian connect one Power BI model, its measures and 39 reports, so the reach of a change is visible before it is made.">
+  <PageHead meta="By Logeshkumar Sivakumar. Last updated 25 December 2026. All data and the company shown are fictional." title="How I traced it" answer="I turned the whole suite into one connected map, so any table, measure or report shows what it feeds and what feeds it.">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <a href="/work/report-suite/">Report suite</a> / <span aria-current="page">How I traced it</span></nav>
+  </PageHead>
+  <Series />
+
+  <article class="wrap reading">
+    <h2>What does this show?</h2>
+    <div class="lessons">{shows.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
+
+    <h2>Why did I need a map?</h2>
+    <p>39 reports share one model. One measure can appear in several of them, and Power BI Desktop shows one report at a time. Nobody can hold those links in memory.</p>
+    <p>So after the build I wrote the project out as linked pages in a free app called <a href="https://obsidian.md/">Obsidian</a>. Think of a notebook where every page links to the pages related to it.</p>
+    <figure>
+      <img src={art + 'image1.jpg'} width="1304" height="1000" alt="Obsidian graph view: many linked coloured dots covering the model, its tables, columns, measures and reports." loading="lazy" />
+      <figcaption>The whole suite as one map, about 950 pages.</figcaption>
+    </figure>
+
+    <h2>How is the map organised?</h2>
+    <p>In four levels, each one click from the next.</p>
+    <div class="lessons">{levels.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
+    <figure>
+      <img src={art + 'image3.jpg'} width="1400" height="788" alt="Four levels, one click apart: semantic model, tables, columns and measures, reports." loading="lazy" />
+      <figcaption>Each type has its own colour, and each business area too.</figcaption>
+    </figure>
+
+    <h2>What questions does it answer?</h2>
+    <div class="lessons">{questions.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
+
+    <h2>Can you follow one change from start to finish?</h2>
+    <p>Yes. A request arrives: change how a figure is calculated.</p>
+    <h3>1. What does it reach?</h3>
+    <p>I open the measure. Here, Revenue draws on three tables and appears in four reports.</p>
+    <figure>
+      <img src={art + 'image5.gif'} width="1100" height="578" alt="The Revenue measure page beside its local graph, linked to three tables and four reports." loading="lazy" />
+      <figcaption>The list on the left, the same links as a picture on the right.</figcaption>
+    </figure>
+    <h3>2. Which page do I check?</h3>
+    <p>Each report page opens the real report, so I can look at the visual that will move. Then I test only what is affected.</p>
+    <figure>
+      <img src={art + 'image9.gif'} width="1000" height="563" alt="The Escrow Position note in Obsidian, then the live Escrow Position report opened from it." loading="lazy" />
+      <figcaption>From the note to the live report, here Escrow Position.</figcaption>
+    </figure>
+
+    <h2>Did I map the project too?</h2>
+    <p>Yes. A second map has a short page for each part of the project: the brief and rules, the model changes, the 39 report plans and the checks. It answers "where does this live?" in one click.</p>
+    <figure>
+      <img src={art + 'image4.jpg'} width="1400" height="779" alt="Obsidian canvas with coloured groups for the brief and rules, the model, the report plans and the checks, joined by arrows." loading="lazy" />
+      <figcaption>The project laid out left to right, from the rules to the finished checks.</figcaption>
+    </figure>
+
+    <h2>What came out of it?</h2>
+    <div class="lessons">
+      <div><h3>Faster checks</h3><p>The list of reports to test is on one page.</p></div>
+      <div><h3>Easier handover</h3><p>A new developer can explore the model by clicking.</p></div>
+      <div><h3>A cleaner model</h3><p>The map pointed to 12 tables that no report uses, ready to be reviewed.</p></div>
+      <div><h3>Reused at work</h3><p>The network view was reused by my product team to find gaps.</p></div>
+    </div>
+    <p><a class="more" href="/writing/a-ten-minute-measure-change-a-day-of-checking-see-every/">Read the article</a></p>
+  </article>
+
+  <Onward href="/work/report-suite/working-with-ai/" label="Next: how I used AI" pills={[['/work/report-suite/', 'Report suite'], ['/contact/', 'Contact']]} />
+</Base>
