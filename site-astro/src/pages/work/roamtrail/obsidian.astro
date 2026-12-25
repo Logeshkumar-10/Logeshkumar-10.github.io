@@ -4,11 +4,17 @@ import PageHead from '../../../components/PageHead.astro';
 import Onward from '../../../components/Onward.astro';
 import Series from '../../../components/Series.astro';
 
-const shows = [
-  ['Impact first', 'I see what a change touches before I ask for it.'],
-  ['Small, approved steps', 'Nothing is built before I accept the plan.'],
-  ['Reasons on record', 'Decisions are written down, not remembered.'],
-  ['Honest status', 'Shipped work and ideas never look the same.'],
+const answers = [
+  ['If I change this, what else moves?', 'The feature page names what it needs and what uses it.'],
+  ['Why is it built this way?', 'The decision page gives the problem first, then the choice.'],
+  ['What did users actually get?', 'The version page lists it, release by release.'],
+  ['What was checked, and what is left?', 'The phase page says so. Shipped work and ideas never look the same.'],
+];
+const proves = [
+  ['I think in connections', 'A change is never one screen. I look at everything it reaches before I ask for it.'],
+  ['I decide, then record', 'Choices are written down with their reasons, so they survive memory.'],
+  ['I manage in small steps', 'Nothing is built before I accept the plan.'],
+  ['I finish and publish', 'The same trail runs from first idea to release notes, website and videos.'],
 ];
 const folders = [
   ['Features', '42 notes. What does this part need, and what uses it?'],
@@ -19,17 +25,49 @@ const folders = [
 ---
 
 <Base title="RoamTrail: how I traced changes, phases and decisions | Logeshkumar Sivakumar" description="How linked notes tie RoamTrail's features, build phases and decisions together.">
-  <PageHead meta="By Logeshkumar Sivakumar. Last updated 22 December 2026." title="How I traced changes" answer="I ran RoamTrail from one connected map: any feature leads back to what it needs, when it was built and why.">
+  <PageHead meta="By Logeshkumar Sivakumar. Last updated 25 December 2026." title="How I traced changes" answer="“If we change this, what else moves?” I answered that from one connected map of the whole product, in a few clicks.">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I traced changes</span></nav>
   </PageHead>
   <Series />
 
   <article class="wrap reading">
-    <h2>What does this show?</h2>
-    <div class="lessons">{shows.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
+    <h2>What does the whole product look like?</h2>
+    <figure>
+      <img src="/assets/roamtrail/vault-graph.webp" width="1091" height="969" alt="Obsidian graph view of the RoamTrail vault: many linked dots in three colours around a home note." loading="lazy" />
+      <figcaption>Features in blue, phases in orange, decisions in green.</figcaption>
+    </figure>
+    <p>Every dot is a page about a feature, a build phase or a decision, and every line is a real connection between two of them. It works like a notebook where every page links to the pages related to it, built in a free app called <a href="https://obsidian.md/">Obsidian</a>.</p>
 
-    <h2>How did I keep track of it all?</h2>
-    <p>Think of a notebook where every page links to the pages related to it. I wrote one short page for each feature, phase and decision, using a free app called <a href="https://obsidian.md/">Obsidian</a>.</p>
+    <h2>What could I answer in seconds?</h2>
+    <div class="lessons">{answers.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
+
+    <h2>What did one release touch?</h2>
+    <p>Open a release and its connections appear around it. Before the update went out, I could see every part of the app that needed another look.</p>
+    <figure class="mid">
+      <img src="/assets/roamtrail/vault-release.webp" width="762" height="601" style="max-width: 47.625rem" alt="Obsidian graph around Version 0.1.10, linked to the features it changed, such as fog of war, backup and restore, trips and road coverage, and to the version before it." loading="lazy" />
+      <figcaption>One release, and everything it reached.</figcaption>
+    </figure>
+
+    <h2>Can you follow one idea from start to finish?</h2>
+    <p>Yes. Here is a real one: what if someone has no vehicle?</p>
+    <h3>1. Why change anything?</h3>
+    <p>The app asked every new user to add a vehicle. Many people travel by bus and train, so I recorded the problem and what I chose to do.</p>
+    <figure class="mid">
+      <img src="/assets/roamtrail/vault-read-why.webp" width="462" height="270" style="max-width: 28.875rem" alt="The decision page Onboarding without a vehicle: many people have no vehicle of their own, so the vehicle step gets an I don't have a vehicle button." loading="lazy" />
+      <figcaption>The problem first, then the choice.</figcaption>
+    </figure>
+    <h3>2. What changed for users?</h3>
+    <p>The version page lists what people got, and points back to the decision.</p>
+    <figure class="mid">
+      <img src="/assets/roamtrail/vault-read-change.webp" width="462" height="272" style="max-width: 28.875rem" alt="The version 0.1.2 page: the vehicle step can now be skipped, and the passenger choice names bus and taxi." loading="lazy" />
+      <figcaption>Released the next day, in version 0.1.2.</figcaption>
+    </figure>
+    <h3>3. What should be checked next time?</h3>
+    <p>Every feature has one page: what it does, what it needs, what uses it and when it was built.</p>
+    <figure class="mid">
+      <img src="/assets/roamtrail/vault-read-feature.webp" width="412" height="278" style="max-width: 25.75rem" alt="The Fuel log page: what it does, the features it needs, the feature that uses it and the phase it was built in." loading="lazy" />
+      <figcaption>The Fuel log page. Blue words open the related page.</figcaption>
+    </figure>
 
     <h2>How did I find anything quickly?</h2>
     <p>Each kind of question has its own folder, so I know where to look before I search.</p>
@@ -40,37 +78,8 @@ const folders = [
     <div class="lessons">{folders.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
     <p><strong>Home</strong> is the starting page, <strong>Feature map</strong> shows what depends on what, and <strong>Working method</strong> shows how each phase was run.</p>
 
-    <h2>Can you follow one idea from start to finish?</h2>
-    <p>Yes. Here is a real one: what if someone has no vehicle?</p>
-    <h3>1. Why change anything?</h3>
-    <p>The app asked every new user to add a vehicle. Many people travel by bus and train, so I recorded the problem and what I chose to do.</p>
-    <figure class="mid">
-      <img src="/assets/roamtrail/vault-read-why.webp" width="462" height="270" style="max-width: 28.875rem" alt="The decision page Onboarding without a vehicle: many people have no vehicle of their own, so the vehicle step gets an I don't have a vehicle button." loading="lazy" />
-      <figcaption>The decision page: the problem first, then the choice.</figcaption>
-    </figure>
-    <h3>2. What changed for users?</h3>
-    <p>The version page lists what people got, and points back to the decision.</p>
-    <figure class="mid">
-      <img src="/assets/roamtrail/vault-read-change.webp" width="462" height="272" style="max-width: 28.875rem" alt="The version 0.1.2 page: the vehicle step can now be skipped, and the passenger choice names bus and taxi." loading="lazy" />
-      <figcaption>Released the next day, in version 0.1.2.</figcaption>
-    </figure>
-
-    <h2>What else does a change touch?</h2>
-    <p>Every feature has one page: what it does, what it needs, what uses it and when it was built. Before I change something, I can see what to test again.</p>
-    <figure class="mid">
-      <img src="/assets/roamtrail/vault-read-feature.webp" width="412" height="278" style="max-width: 25.75rem" alt="The Fuel log page: what it does, the features it needs, the feature that uses it and the phase it was built in." loading="lazy" />
-      <figcaption>The Fuel log page. Blue words open the related page.</figcaption>
-    </figure>
-
-    <h2>How does it all connect?</h2>
-    <figure>
-      <img src="/assets/roamtrail/vault-feature.webp" width="703" height="413" alt="Obsidian local graph of the Fog of war feature, linked to the features around it, its build phase and its decisions." loading="lazy" />
-      <figcaption>One feature and everything linked to it.</figcaption>
-    </figure>
-    <figure>
-      <img src="/assets/roamtrail/vault-graph.webp" width="1091" height="969" alt="Obsidian graph view of the vault: many linked dots in three colours around a home note." loading="lazy" />
-      <figcaption>The whole product: features in blue, phases in orange, decisions in green.</figcaption>
-    </figure>
+    <h2>What does this show about how I work?</h2>
+    <div class="lessons">{proves.map(([n, t]) => (<div><h3>{n}</h3><p>{t}</p></div>))}</div>
   </article>
 
   <Onward href="/work/roamtrail/working-with-ai/" label="Next: how I built it with AI" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />
