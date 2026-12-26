@@ -21,11 +21,20 @@ const content = [
 
   <article class="wrap reading">
     <h2 id="website">What is on the website?</h2>
-    <p>A product site on its own domain, with its own navigation, light and dark themes and a <a href={'https://play.google.com/store/apps/details?id=com.logesh.roamtrail'}>Google Play</a> link for installing.</p>
     <a class="frame" href={app}><img src="/assets/roamtrail/website.webp" width="1200" height="750" alt="The RoamTrail home page, headed See everywhere you have been." /><span class="more">Visit roamtrail.in</span></a>
+    <p>A product site on its own domain, with its own navigation, light and dark themes and a <a href={'https://play.google.com/store/apps/details?id=com.logesh.roamtrail'}>Google Play</a> link for installing.</p>
     <div class="lessons in-threes">{content.map(([name, count, text, path]) => (<div><h3><a href={app + path}>{name}</a>: {count}</h3><p>{text}</p></div>))}</div>
 
     <p>AI testers also try the app as new users on Android emulators. <a href="https://github.com/Logeshkumar-10/roamtrail-releases">Release notes</a> and the <a href="https://github.com/Logeshkumar-10/roamtrail-site">website code</a> are public on GitHub.</p>
+
+    <h2 id="seo">How did I make it easy to find?</h2>
+    <p>A website helps only if people can find it. I checked its pages with an SEO and AI visibility audit skill of my own, then chose which findings to fix.</p>
+    <div class="lessons in-threes">
+      <div><h3>Search results</h3><p>Clearer titles and descriptions, the site name and an icon Google can show.</p></div>
+      <div><h3>Page data and links</h3><p>Structured data, links between related pages and a sitemap that says when each page changed.</p></div>
+      <div><h3>Staying that way</h3><p>The website build now stops on a title or description that is too short or would be cut off.</p></div>
+    </div>
+    <p class="after"><a class="more" href="/work/roamtrail/working-with-ai/#skills">See the skills I used</a></p>
 
     <h2 id="videos">What videos did I make?</h2>
     <p>RoamTrail is free on <a href="https://play.google.com/store/apps/details?id=com.logesh.roamtrail">Google Play</a>. 21 videos: 12 widescreen ones, including a five minute walkthrough with a computer generated voice, and 9 vertical shorts. Seven short animations explain single ideas.</p>

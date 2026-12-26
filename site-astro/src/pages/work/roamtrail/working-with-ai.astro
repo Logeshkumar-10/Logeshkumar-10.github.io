@@ -28,6 +28,7 @@ const skills = [
   ['Mobile Testing agent', 'https://github.com/pierridotite/mobile-agent-testers', 'An MIT licensed template for testing apps with AI.', 'I adapted it into eight AI testers, each using RoamTrail like a new user on its own Android emulator. Three runs gave 23 reports, and eight confirmed issues were fixed. A later round on version 0.1.9 confirmed nine more, fixed in 0.1.10.'],
   ['Claude Frontend design', '', 'Claude’s design skill for interfaces.', 'A planned design pass and a second pair of eyes before I changed screens.'],
   ['Claude Review', '', 'Claude Code’s built-in review of a change.', 'Changes were checked for mistakes before they were merged.'],
+  ['SEO and AI visibility audit (my own skill)', '', 'A Claude skill that checks a page for search and AI answer visibility and gives ready-to-use fixes.', 'It showed what to fix on the RoamTrail website: search titles, descriptions, page data and links.'],
 ];
 const models = [
   ['Claude Sonnet 5.5', 'The daily builder', 'Most build phases.', 'The scope was already clear, so it did the job well and kept costs low.'],
@@ -64,8 +65,8 @@ const habits = [
       <li><p class="tag">{role}</p><h3>{name}</h3><div><h4>Used for</h4><p>{used}</p></div><div><h4>Why</h4><p>{why}</p></div></li>
     ))}</ul>
 
-    <h2 id="skills">Which public skills did I use, and how did they help?</h2>
-    <p>A skill is a set of ready-made instructions that Claude Code follows for one kind of job, such as reviewing a design or auditing code. I did not write these myself: other people published them. I chose when to use each one and which of its findings to act on.</p>
+    <h2 id="skills">Which skills did I use, and how did they help?</h2>
+    <p>A skill is a set of ready-made instructions that Claude Code follows for one kind of job, such as reviewing a design or auditing code. Other people published all but the last one, which is my own. I chose when to use each one and which of its findings to act on.</p>
     <div class="lessons">{skills.map(([n, href, what, helped]) => (<div><h3>{href ? <a href={href}>{n}</a> : n}</h3><p>{what}</p><p><strong>How it helped.</strong> {helped}</p></div>))}</div>
     <p>Thank you to DietrichGebert (Ponytail), pbakaus (Impeccable), Emil Kowalski, Leonxlnx (Taste skill), KeygraphHQ (Shannon), mjmirza (App Store Compliance) and pierridotite (Mobile Testing agent) for building these and sharing them freely, and to the Claude Code team for Frontend design and Review. RoamTrail is better because of your work.</p>
 
