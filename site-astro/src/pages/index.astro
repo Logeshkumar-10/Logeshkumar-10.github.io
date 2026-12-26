@@ -28,12 +28,12 @@ const fabric = articles.find((a) => a.slug.startsWith('fabric-foundations'))!;
 const cover = (slug: string) => articles.find((a) => a.slug === slug)!.cover;
 const posts = [
   { href: `/writing/${fabric.slug}/`, title: fabric.title, img: fabric.cover },
-  { href: '/writing/an-al-assisted-workflow-for-real-business-reporting-beyond/', title: 'An AI assisted workflow for business reporting', img: cover('an-al-assisted-workflow-for-real-business-reporting-beyond') },
+  { href: '/writing/an-ai-assisted-workflow-for-real-business-reporting-beyond/', title: 'An AI assisted workflow for business reporting', img: cover('an-ai-assisted-workflow-for-real-business-reporting-beyond') },
   { href: '/writing/enterprise-power-bi-demo-automation-with-claude-dataset/', title: 'Demo automation with Claude', img: cover('enterprise-power-bi-demo-automation-with-claude-dataset') },
 ];
 ---
 
-<Base title="Logeshkumar Sivakumar: BI engineer and AI solution architect" description="Mechanical engineer turned BI engineer and AI solution architect: customer demos, proofs of concept, migrations and training on Power BI and Microsoft Fabric.">
+<Base schema={[{ '@type': 'WebSite', name: 'Logeshkumar Sivakumar', url: 'https://logeshkumar.roamtrail.in/' }]} title="Logeshkumar Sivakumar | Power BI and Microsoft Fabric" description="Mechanical engineer turned BI engineer and AI solution architect: customer demos, proofs of concept, migrations and training on Power BI and Microsoft Fabric.">
   <section class="panel hero">
     <div class="intro">
       <div>

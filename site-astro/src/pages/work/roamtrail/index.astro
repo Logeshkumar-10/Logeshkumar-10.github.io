@@ -20,7 +20,10 @@ const delivered = [
 ];
 ---
 
-<Base title="RoamTrail: an Android travel tracker | Logeshkumar Sivakumar" description="RoamTrail is a free Android travel tracker on Google Play that I own and built with AI assistance. The problem, my role, key screens and the case study.">
+<Base schema={[
+  { '@type': 'SoftwareApplication', name: 'RoamTrail', applicationCategory: 'TravelApplication', operatingSystem: 'Android', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, installUrl: 'https://play.google.com/store/apps/details?id=com.logesh.roamtrail', author: { '@type': 'Person', name: 'Logeshkumar Sivakumar' } },
+  { '@type': 'VideoObject', name: 'RoamTrail product video', description: 'A 30 second look at RoamTrail, the Android travel tracker on Google Play.', thumbnailUrl: 'https://logeshkumar.roamtrail.in/assets/roamtrail/promo-poster.jpg', contentUrl: 'https://logeshkumar.roamtrail.in/assets/roamtrail/promo.mp4', uploadDate: '2026-12-26' },
+]} title="RoamTrail: an Android travel tracker | Logeshkumar Sivakumar" description="RoamTrail is a free Android travel tracker on Google Play that I own and built with AI assistance. The problem, my role, key screens and the case study.">
   <section class="panel apphero">
     <div>
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <span aria-current="page">RoamTrail</span></nav>

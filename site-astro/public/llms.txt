@@ -1,0 +1,8 @@
+# Logeshkumar Sivakumar
+
+> Business Intelligence Engineer and AI solution architect in Chennai, India. Power BI, Microsoft Fabric (DP-600, DP-700) and enterprise planning.
+
+- [About](https://logeshkumar.roamtrail.in/about/): experience, skills and certifications
+- [Projects](https://logeshkumar.roamtrail.in/work/): a Power BI report suite, an IPL analysis, dashboards and an Android app
+- [Articles](https://logeshkumar.roamtrail.in/writing/): Microsoft Fabric, Power BI and working with AI
+- [Contact](https://logeshkumar.roamtrail.in/contact/)
