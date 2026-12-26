@@ -11,7 +11,7 @@ const { d, next } = Astro.props;
 const repo = 'https://github.com/Logeshkumar-10/Power-BI-Dashboards/blob/main';
 ---
 
-<Base title={`${d.title}: Power BI report | Logeshkumar Sivakumar`} description={d.summary}>
+<Base title={`${d.title}: Power BI report | Logeshkumar Sivakumar`} description={d.meta}>
   <PageHead meta={`Power BI, ${d.date}. Designed by Logeshkumar Sivakumar without AI.`} title={d.title} answer={d.summary}>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <span aria-current="page">{d.title}</span></nav>
   </PageHead>
