@@ -19,6 +19,7 @@ const split = [
   ['Release and accounts', 'Decided when, and changed accounts myself', 'Prepared the steps and ran releases when I asked'],
 ];
 const skills = [
+  ['SEO and AI visibility audit (my own skill)', '', 'A Claude skill that checks a page for search and AI answer visibility and gives ready-to-use fixes.', 'It showed what to fix on the RoamTrail website: search titles, descriptions, page data and links.'],
   ['Ponytail', 'https://github.com/DietrichGebert/ponytail', 'Skills that keep code small. One is a way of working, one audits a whole project and one reviews a change.', 'Less unneeded code to read and review. The first audit found 11 problems across data, backup and downloads, and 10 were fixed together. Repeated reviews caught problems and extra code early.'],
   ['Impeccable', 'https://github.com/pbakaus/impeccable', 'A design critique skill that reviews screens, colours and flows.', 'A structured critique instead of my own guess. Its review put the first launch first: about 13 screens became 4. It checked every colour pair in light and dark themes, and helped on Settings, the Timeline, trip dates and trip replay.'],
   ['Emil Kowalski’s skills', 'https://github.com/emilkowalski/skills', 'Skills for polished interface details. I used its animate skill.', 'It added motion to the website with a clear reason for each movement.'],
@@ -64,8 +65,8 @@ const habits = [
       <li><p class="tag">{role}</p><h3>{name}</h3><div><h4>Used for</h4><p>{used}</p></div><div><h4>Why</h4><p>{why}</p></div></li>
     ))}</ul>
 
-    <h2 id="skills">Which public skills did I use, and how did they help?</h2>
-    <p>A skill is a set of ready-made instructions that Claude Code follows for one kind of job, such as reviewing a design or auditing code. I did not write these myself: other people published them. I chose when to use each one and which of its findings to act on.</p>
+    <h2 id="skills">Which skills did I use, and how did they help?</h2>
+    <p>A skill is a set of ready-made instructions that Claude Code follows for one kind of job, such as reviewing a design or auditing code. The first is my own; other people published the rest. I chose when to use each one and which of its findings to act on.</p>
     <div class="lessons">{skills.map(([n, href, what, helped]) => (<div><h3>{href ? <a href={href}>{n}</a> : n}</h3><p>{what}</p><p><strong>How it helped.</strong> {helped}</p></div>))}</div>
     <p>Thank you to DietrichGebert (Ponytail), pbakaus (Impeccable), Emil Kowalski, Leonxlnx (Taste skill), KeygraphHQ (Shannon), mjmirza (App Store Compliance) and pierridotite (Mobile Testing agent) for building these and sharing them freely, and to the Claude Code team for Frontend design and Review. RoamTrail is better because of your work.</p>
 
