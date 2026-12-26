@@ -5,6 +5,7 @@ const view = (key) => `https://app.powerbi.com/view?r=${key}`;
 export const dashboards = [
   {
     slug: 'bangladesh-property', title: 'Bangladesh property finder', date: 'February 2023', file: 'Bangladesh-Rental-Property-Finder', pdf: 'Bangladesh-rental-property-finder-report-PPTX',
+    meta: 'A Power BI search tool for property listings in Bangladesh, so a house hunter can filter by city, budget and size and narrow thousands to a short list.',
     live: view('eyJrIjoiMmRjMmRhMDMtMDQ4YS00MjVjLWE0M2MtYjY3OThlNDRmN2ViIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9'),
     summary: 'A search tool for property listings in Bangladesh, built so a house hunter can narrow thousands of options to a short list.',
     question: 'Which listings match my city, budget and size, and what are their details?',
@@ -16,6 +17,7 @@ export const dashboards = [
   },
   {
     slug: 'fifa-world-cup', title: 'FIFA World Cup stats', date: 'October 2022', file: 'FIFA-World-Cup-1930-to-2018-Stats', pdf: 'FIFA-World-Cup-1930-to-2018-Stats-PPTX',
+    meta: 'A Power BI report on World Cup history from 1930 to 2022: winners, hosts, goals and attendance, readable one tournament or one country at a time.',
     live: view('eyJrIjoiOTI0YWNmNWMtMmM1ZS00YjE2LWFiNDQtZmJmYWJhODRkNTUyIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9'),
     summary: 'World Cup history from 1930 to 2022, readable one tournament or one country at a time.',
     question: 'Who won each tournament, how did it unfold, and how has a country performed over the years?',
@@ -27,6 +29,7 @@ export const dashboards = [
   },
   {
     slug: 'customer-churn', title: 'PwC customer churn analysis', date: 'September 2022', file: 'Forage-PWC-Customer-Churn-Analysis', pdf: 'Forage-PWC-Customer-Churn-Analysis-PPTX',
+    meta: 'A Power BI retention view of a telecom customer base: who is leaving and what they have in common, built for the PwC job simulation on Forage.',
     live: view('eyJrIjoiOTFhOTQwYjQtZWY2Ni00MzAxLWI1NDItYjI5ZTUyMzQyYzNjIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9'),
     summary: 'A retention view of a telecom customer base, built for the PwC Power BI job simulation on Forage.',
     question: 'Who is leaving, and what do those customers have in common?',
@@ -38,6 +41,7 @@ export const dashboards = [
   },
   {
     slug: 'call-centre', title: 'PwC call centre analysis', date: 'August 2022', file: 'Forage-PWC-Call-Center-Case-Study', pdf: 'Forage-PWC-Call-Center-Case-Study-PPTX',
+    meta: 'A single screen Power BI view for a call centre manager: calls answered and resolved by agent and topic, built for the PwC job simulation on Forage.',
     live: view('eyJrIjoiMGRmNjBlMTMtYzE2Zi00NmM5LWE2YTAtNTBiMTMyMTVkYWYxIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9'),
     summary: 'A single screen performance view for a call centre manager, from the PwC job simulation on Forage.',
     question: 'How many calls are answered and resolved, and how do agents and topics compare?',
@@ -49,6 +53,7 @@ export const dashboards = [
   },
   {
     slug: 'space-missions', title: 'Maven space mission dashboard', date: 'August 2022', file: 'Maven-Space-Mission-Dashboard', pdf: 'Maven-Space-Mission-Dashboard-Maven-Analytics-Data-Challenge-PPTX',
+    meta: 'A Power BI dashboard on the history of the space race: who launches most, which rockets do the work and how often they succeed. Maven challenge.',
     live: view('eyJrIjoiMWE4YmY2ZDItNDZiNS00NzlhLWJjZjYtYTgxZjE4YWM3YTE0IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9'),
     summary: 'The history of the space race in one view, made for a Maven Analytics data challenge.',
     question: 'Who launches the most, which rockets do the work and how often do missions succeed?',
@@ -60,6 +65,7 @@ export const dashboards = [
   },
   {
     slug: 'space-missions-report', title: 'Maven space mission report', date: 'August 2022', file: 'Maven-Space-Mission-Report', pdf: 'Maven-Space-Mission-Report-Maven-Analytics-Data-Challenge-PPTX',
+    meta: 'The Maven space mission analysis redesigned as a one page, print style Power BI report that tells the whole story top to bottom without a click.',
     live: '', shots: [['space-report', 1400, 1829, 'Space mission report on one dark page with counts, rankings, mission status and insights.']],
     summary: 'The space mission analysis redesigned as a one page, print style report.',
     question: 'Can the whole story be read top to bottom without a single click?',
@@ -71,6 +77,7 @@ export const dashboards = [
   },
   {
     slug: 'billionaires', title: 'World billionaires 2022', date: 'July 2022', file: 'World-Billionaires-2022', pdf: 'World-Billionaires-2022-Onyx-Data-Challenge-PPTX',
+    meta: 'A Power BI profile of the people on the 2022 Forbes list: where billionaires come from, how old they are and what made their money. Onyx challenge.',
     live: view('eyJrIjoiNGI3NmZkMjYtYjdiYS00MWFhLWJiM2EtMDRiZWZlNmY4NWRjIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9'),
     summary: 'A profile of the people on the 2022 Forbes list, made for an Onyx Data challenge.',
     question: 'Where do billionaires come from, how old are they and what made their money?',
@@ -82,6 +89,7 @@ export const dashboards = [
   },
   {
     slug: 'airline-satisfaction', title: 'Airline customer satisfaction', date: 'June 2022', file: 'Airlines-Customer-Satisfaction', pdf: 'Airlines-Customer-Satisfaction-Maven-Analytics-Data-Challeng-PPTX',
+    meta: 'A one page Power BI infographic on why airline passengers are dissatisfied, ending in recommendations on what to fix first. Built on Maven data.',
     live: '', shots: [['airlines', 1400, 1994, 'Airline satisfaction infographic with delays, ratings, bubble chart and recommendations.']],
     summary: 'A one page infographic that ends in recommendations, built on Maven Analytics data.',
     question: 'Why are passengers dissatisfied, and what should the airline fix first?',
@@ -93,6 +101,7 @@ export const dashboards = [
   },
   {
     slug: 'us-ecommerce', title: 'US e-commerce dashboard', date: 'April 2022', file: 'US-Ecommerce-Dashboard', pdf: 'US-Ecommerce-Dashboard-PPTX',
+    meta: 'A Power BI dashboard on one year of United States online sales: where, when and from whom the money comes, seen by place, month and customer.',
     live: view('eyJrIjoiNzAxNGM1Y2MtMGRiNC00NWU3LWI4YTYtOGQ1NGI2NDQ5YzcyIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9'),
     summary: 'One year of United States online sales, seen by place, month and customer.',
     question: 'Where, when and from whom does the money come?',
@@ -104,6 +113,7 @@ export const dashboards = [
   },
   {
     slug: 'maven-market', title: 'Maven Market sales dashboard', date: 'April 2022', file: 'Maven-Market-Sales-Dashboard', pdf: 'Maven-Market-Sales-Dashboard-PPTX',
+    meta: 'A Power BI retail dashboard for a grocery chain in Canada, Mexico and the USA: transactions, profit and returns against goals, by brand and city.',
     live: '', shots: [['maven-market', 1400, 798, 'Maven Market dashboard with monthly figures, brand table, map, treemap and revenue gauge.']],
     summary: 'A retail performance dashboard for a grocery chain in Canada, Mexico and the USA.',
     question: 'Are this month’s transactions, profit and returns on track, and which brands and cities drive them?',
@@ -115,6 +125,7 @@ export const dashboards = [
   },
   {
     slug: 'nibrs', title: 'NIBRS crime incident analysis', date: 'August 2024', file: 'NIBRS-Analysis', pdf: '',
+    meta: 'A multi page Power BI analysis of incident based crime reporting data from United States agencies: incidents, arrests, people and agency comparisons.',
     live: '',
     summary: 'A multi page analysis of incident based crime reporting data from United States agencies.',
     question: 'How many incidents and arrests are there, who is involved and how do agencies compare?',

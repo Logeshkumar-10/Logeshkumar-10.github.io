@@ -14,8 +14,10 @@ const { title: fullTitle, description, cover, published, modified, headline, sch
 // Search results cut long titles, so long ones drop the name suffix.
 const title = fullTitle.length > 60 ? fullTitle.replace(` | ${site.name}`, '') : fullTitle;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const image = new URL(cover ?? '/assets/social.png', site.url).href;
 const here = Astro.url.pathname;
+// Each project has its own preview image; other pages share the default.
+const project = here.match(/^\/work\/(?:dashboards\/)?(report-suite|roamtrail|ipl|(?<=dashboards\/)[^/]+)\//)?.[1];
+const image = new URL(cover ?? (project ? `/assets/social/${project}.jpg` : '/assets/social.png'), site.url).href;
 // Structured data tells search and answer engines who wrote each page.
 const person = { '@type': 'Person', name: site.name, url: `${site.url}/`, jobTitle: 'BI engineer and AI solution architect', sameAs: [site.linkedin, site.github] };
 const data = {
