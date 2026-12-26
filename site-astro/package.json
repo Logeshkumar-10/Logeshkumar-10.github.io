@@ -14,5 +14,9 @@
   },
   "devDependencies": {
     "@tabler/icons": "^3.53.0"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.0.0"
   }
 }
