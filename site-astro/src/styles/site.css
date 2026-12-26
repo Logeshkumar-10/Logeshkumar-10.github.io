@@ -523,7 +523,7 @@ video.promo { width: 100%; max-width: 56rem; height: auto; aspect-ratio: 16 / 9;
 @media (hover: hover) and (pointer: fine) { .series.tabs ul a:hover { transform: translateY(-3px); border-color: var(--link); } .series.tabs ul a:not([aria-current]):hover { background: var(--surface); } }
 @media (max-width: 800px) { .series.tabs ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .series.tabs ul a { transition: none; transform: none !important; } }
-.promo-gif img { width: min(100%, 22rem); aspect-ratio: 1; }
+.promo-gif img { width: min(100%, 30rem); aspect-ratio: 16 / 9; }
 /* Headline numbers: equal columns, figure above its label. */
 .delivered { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0; margin-top: 2rem; padding: 0; border-block: 1px solid var(--line); }
 .delivered li { padding: 1.25rem 1rem; text-align: center; color: var(--text-2); }
