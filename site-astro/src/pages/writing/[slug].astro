@@ -16,12 +16,12 @@ const near = (n: number) => articles.find((x) => x.slug === `${run}-${n}`);
 const series = part ? ([['Previous', near(part - 1)], ['Next', near(part + 1)]] as const).filter(([, x]) => x) : [];
 ---
 
-<Base title={`${a.title} | Logeshkumar Sivakumar`} description={'description' in a ? a.description : a.summary} cover={a.cover} published={a.date}>
+<Base title={`${'seoTitle' in a ? a.seoTitle : a.title} | Logeshkumar Sivakumar`} headline={a.title} modified={'modified' in a ? a.modified : undefined} description={'description' in a ? a.description : a.summary} cover={a.cover} published={a.date}>
   <PageHead title={a.title} answer={`${a.series}. ${a.label}. ${a.minutes} min read.`}>
     <a class="btn ghost back" href="/writing/">Back</a>
   </PageHead>
   <article class="sheet">
-    {a.cover && <img class="cover" src={a.cover} width="1200" height="675" alt="" />}
+    {a.cover && <img class="cover" src={a.cover} width="1200" height="675" alt={a.title} />}
     <Fragment set:html={body} />
     {series.map(([way, x]) => <p>{way} in this series: <a href={`/writing/${x!.slug}/`}>{x!.title}</a></p>)}
   </article>

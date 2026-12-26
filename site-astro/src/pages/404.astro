@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Onward from '../components/Onward.astro';
+---
+
+<Base title="Page not found | Logeshkumar Sivakumar" description="This address does not match a page on the site." noindex>
+  <PageHead title="Page not found" answer="This address does not match a page here. It may have moved or been typed wrong." />
+  <Onward href="/" label="Go to the home page" pills={[['/work/', 'Projects'], ['/writing/', 'Articles'], ['/contact/', 'Contact']]} />
+</Base>

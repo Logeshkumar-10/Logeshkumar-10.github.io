@@ -7,11 +7,13 @@ const dist = new URL('../dist/', import.meta.url).pathname.replace(/^\/([A-Za-z]
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : join(dir, e.name)));
 const pages = walk(dist).filter((f) => f.endsWith('.html'));
 const route = (f) => '/' + relative(dist, f).replaceAll('\\', '/').replace(/index\.html$/, '');
-const linked = new Set(['/']);
+const linked = new Set(['/', '/404.html']);
 const errors = [];
 
 for (const page of pages) {
   const html = readFileSync(page, 'utf8');
+  // Redirect stubs for old addresses and the 404 page are reached from outside, not from links.
+  if (html.includes('http-equiv="refresh"')) { linked.add(route(page)); continue; }
   for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const [path, hash] = url.split('#');
     let file = join(dist, decodeURIComponent(path));
