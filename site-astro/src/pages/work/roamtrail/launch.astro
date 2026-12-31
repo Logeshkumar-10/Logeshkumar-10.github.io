@@ -14,7 +14,7 @@ const content = [
 ---
 
 <Base title="RoamTrail launch: website, content and videos | Logeshkumar Sivakumar" description="How RoamTrail, a free Android travel tracker now on Google Play, was presented to people through its own website, guides, articles and videos.">
-  <PageHead meta={`By Logeshkumar Sivakumar. Last updated ${updated}.`} title="How I launched it" answer="An app people cannot understand or trust does not get used. So I gave RoamTrail a website, guides, articles and videos.">
+  <PageHead meta={`By Logeshkumar Sivakumar. Last updated ${updated}.`} title="How I launched it" answer="An app people cannot understand or trust does not get used. So I gave RoamTrail a website, guides, articles and videos, then labelled every link so I can see which ones work.">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I launched it</span></nav>
   </PageHead>
   <Series />
@@ -40,6 +40,15 @@ const content = [
     <p>RoamTrail is free on <a href={play('launch_play_videos')}>Google Play</a>. 21 videos: 12 widescreen ones, including a five minute walkthrough with a computer generated voice, and 9 vertical shorts. Seven short animations explain single ideas.</p>
     <Videos />
     <p><a class="more" href={tagged('videos/', 'launch_all_videos')}>See all videos</a></p>
+
+    <h2 id="measure">How do I share it and see what works?</h2>
+    <p>A launch needs more than content. It needs places to share it, and a way to tell which of them bring people. RoamTrail has its own <a href="https://www.youtube.com/@roamtrailapp">YouTube channel</a>, <a href="https://www.linkedin.com/company/roamtrailapp">LinkedIn page</a> and <a href="https://www.instagram.com/roamtrailapp">Instagram account</a>, all linked from the website footer.</p>
+    <div class="lessons in-threes">
+      <div><h3>One naming rule for links</h3><p>Every link I control carries the same four labels: where it sits, how it was reached, which push it belongs to, and which button or video it is.</p></div>
+      <div><h3>Every door is labelled</h3><p>On the website, the Google Play button is labelled by position: header, top of the home page, end of the home page and footer. The social links in the footer are labelled too. This portfolio labels each link to the website, one for every button and video.</p></div>
+      <div><h3>Counting only with consent</h3><p>The website counts visits with Google Analytics only after a visitor chooses Allow, and always tells Google that advertising consent is denied. The app itself does not use Google Analytics. <a href={tagged('website-privacy/', 'launch_website_analytics')}>Read the website analytics page</a>.</p></div>
+    </div>
+    <p>The aim is to answer one question without guessing: which link, video or page sent this visit? Keeping the labels consistent lets me compare numbers from different places.</p>
   </article>
 
   <Onward href="/work/roamtrail/" label="Back to RoamTrail" pills={[['/contact/', 'Contact']]} />
