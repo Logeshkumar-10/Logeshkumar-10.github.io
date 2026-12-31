@@ -1,5 +1,5 @@
 ---
-import { app } from '../data/roamtrail';
+import { tagged } from '../data/roamtrail';
 const videos = [
   ['roamtrail-full-walkthrough', 'Full walkthrough', 'wide'],
   ['getting-started', 'Getting started', 'wide'],
@@ -14,7 +14,7 @@ const videos = [
 {['wide', 'tall'].map((shape) => (
   <ul class:list={['thumbs', shape]}>
     {videos.filter((v) => v[2] === shape).map(([slug, name]) => (
-      <li><a href={`${app}videos/${slug}/`}>
+      <li><a href={tagged(`videos/${slug}/`, `video_${slug}`)}>
         <img src={`/assets/roamtrail/${slug}.jpg`} width={shape === 'wide' ? 1280 : 1080} height={shape === 'wide' ? 720 : 1920} alt="" loading="lazy" />
         <span>Watch: {name}</span>
       </a></li>
