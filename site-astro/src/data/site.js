@@ -8,6 +8,10 @@ export const site = {
   cv: '/assets/Logeshkumar_Sivakumar_CV.pdf',
 };
 
+// Google Analytics 4 Measurement ID (looks like G-XXXXXXXXXX) of the portfolio's own property.
+// Leave empty to load no analytics at all.
+export const gaId = 'G-D4FQQWX3BN';
+
 export const nav = [['/', 'Home'], ['/work/', 'Projects'], ['/about/', 'About'], ['/writing/', 'Articles'], ['/contact/', 'Contact']];
 
 export const footer = [

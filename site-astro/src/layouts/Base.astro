@@ -7,7 +7,7 @@ import '../styles/site.css';
 import interRegular from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import interMedium from '@fontsource/inter/files/inter-latin-500-normal.woff2?url';
 import jakartaBold from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2?url';
-import { site, nav, footer } from '../data/site';
+import { site, nav, footer, gaId } from '../data/site';
 import Icon from '../components/Icon.astro';
 
 const { title: fullTitle, description, cover, published, modified, headline, schema = [], noindex } = Astro.props;
@@ -72,6 +72,8 @@ const json = (o: object) => JSON.stringify(o).replaceAll('<', '\\u003c');
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
+    {gaId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>}
+    {gaId && <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${gaId}');`} />}
     <script is:inline type="application/ld+json" set:html={json(data)} />
     {extra.map((s) => <script is:inline type="application/ld+json" set:html={json(s)} />)}
   </head>
