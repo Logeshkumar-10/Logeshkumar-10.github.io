@@ -6,24 +6,36 @@ import { site, gaId } from '../data/site';
 ---
 
 <Base title="Privacy | Logeshkumar Sivakumar" description="What this portfolio site collects about visitors: no cookies, no accounts, no forms, and only anonymous visit counts if analytics is switched on.">
-  <PageHead title="Privacy" answer="This is a personal portfolio. It does not ask for your details or show ads. It uses Google Analytics to count visits, which sets cookies. Last updated 31 December 2026." />
+  <PageHead title="Privacy" answer="This is a personal portfolio. It does not ask for your details or show ads. Google Analytics counts visits only if you choose Allow. Last updated 31 December 2026." />
   <article class="sheet">
     <h2>What this site does not do</h2>
     <ul>
       <li>It has no accounts, forms or comments, so it never asks for your name or any other details.</li>
-      <li>The site itself sets no cookies. The visit counter described below does.</li>
+      <li>It sets no cookies unless you choose Allow for Google Analytics, described below.</li>
       <li>It shows no ads and does not sell or share data about visitors.</li>
       <li>Its fonts, images and videos are served from the site itself, not from other companies.</li>
     </ul>
 
     <h2>What stays in your browser</h2>
-    <p>The light or dark theme button saves your choice under the name <code>theme</code> in your browser's local storage, so the site remembers it next time. It stays on your device and is never sent to me or anyone else. You can clear it in your browser settings.</p>
+    <p>Your light or dark theme choice is saved under the name <code>theme</code> in your browser's local storage, so the site remembers it next time.{gaId && <> Your answer to the analytics question is saved the same way, under the name <code>analytics</code>.</>} Both stay on your device and are never sent to me or anyone else. You can clear them in your browser settings.</p>
 
-    <h2>Visit counts</h2>
+    <h2>Website analytics</h2>
     {gaId ? (
       <>
-        <p>I count visits with <a href="https://marketingplatform.google.com/about/analytics/">Google Analytics</a>, provided by Google. It sets cookies in your browser, named <code>_ga</code> and a second one starting with <code>_ga_</code>, which let it tell one visit from another. It records which pages were opened, how long, where the visitor came from, the type of device and browser, and a rough location such as the country or city. It does not store your full IP address. I use the counts only to see which pages are read, and I do not use them for advertising.</p>
-        <p>Google's handling of this data is described in the <a href="https://policies.google.com/technologies/partner-sites">Google privacy policy</a>. To stop being counted, install the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on</a>, block cookies for this site in your browser, or use a content blocker.</p>
+        <p>This site uses <a href="https://marketingplatform.google.com/about/analytics/">Google Analytics</a> to count visits and to see which pages and links bring people here, only if you choose Allow. If you choose No thanks, nothing is loaded from Google Analytics. The site works the same either way.</p>
+        <h3>What Google receives if you allow it</h3>
+        <ul>
+          <li>The pages you open and what you do on them, such as scrolling or following a link to another site.</li>
+          <li>The site or link that brought you here.</li>
+          <li>Your browser, device type and approximate location.</li>
+          <li>Your IP address, which is part of every request. Google says it does not store full IP addresses for Google Analytics.</li>
+        </ul>
+        <p>Google explains how it uses information from sites that use its services in its <a href="https://policies.google.com/technologies/partner-sites">privacy policy</a>.</p>
+        <h3>Cookies</h3>
+        <p>Google Analytics sets two cookies, with names that start with <code>_ga</code>. They tell visitors and visits apart, and last up to 2 years. This site always tells Google that consent for advertising is denied.</p>
+        <h3>Change your choice</h3>
+        <p>Your choice is kept in this browser. The button below forgets it, removes this site's Google Analytics cookies and asks you again.</p>
+        <p><button type="button" class="btn line" data-analytics-reset hidden>Change my choice</button> <span class="reset-note" role="status"></span></p>
       </>
     ) : (
       <p>This site does not use any analytics. I do not count visits.</p>

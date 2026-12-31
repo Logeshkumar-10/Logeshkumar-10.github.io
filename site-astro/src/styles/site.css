@@ -757,3 +757,10 @@ video.promo.full { max-width: none; }
 .panel.hero.reach { padding-block: clamp(1.5rem, 3vw, 2.5rem); }
 @media (min-width: 821px) { .reach .portrait { max-width: 300px; } }
 .section.topics { padding-block: clamp(2rem, 3.5vw, 2.75rem); }
+
+/* Analytics choice banner */
+.consent { position: fixed; z-index: 40; inset: auto 0.75rem 0.75rem; max-width: 40rem; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding: 1rem 1.25rem; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius-s); box-shadow: var(--lift), 0 0 0 1px var(--line); }
+.consent[hidden] { display: none; }
+.consent p { flex: 1 1 18rem; margin: 0; font-size: 0.9375rem; line-height: 1.5; }
+.consent .choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.consent .btn { min-height: 42px; }
