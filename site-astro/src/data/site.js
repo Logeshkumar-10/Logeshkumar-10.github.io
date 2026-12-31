@@ -9,7 +9,7 @@ export const site = {
 };
 
 // Google Analytics 4 Measurement ID (looks like G-XXXXXXXXXX) of the portfolio's own property.
-// Leave empty to load no analytics at all.
+// Leave empty to load no analytics at all. The privacy page and the Content-Security-Policy follow this setting.
 export const gaId = 'G-D4FQQWX3BN';
 
 export const nav = [['/', 'Home'], ['/work/', 'Projects'], ['/about/', 'About'], ['/writing/', 'Articles'], ['/contact/', 'Contact']];
@@ -17,5 +17,5 @@ export const nav = [['/', 'Home'], ['/work/', 'Projects'], ['/about/', 'About'],
 export const footer = [
   ['Site', nav],
   ['Projects', [['/work/roamtrail/', 'RoamTrail'], ['/work/report-suite/', 'Report suite'], ['/work/skills/#dataset', 'Demo Dataset Creator'], ['/work/skills/#model', 'Semantic Model Builder'], ['/work/#leads', 'Lead enrichment'], ['/work/', 'All projects', 'button']]],
-  ['Elsewhere', [[site.linkedin, 'LinkedIn'], [site.github, 'GitHub'], ['https://www.kaggle.com/logeshkumar04', 'Kaggle'], [site.cv, 'CV (PDF)']]],
+  ['Elsewhere', [[site.linkedin, 'LinkedIn'], [site.github, 'GitHub'], ['https://www.kaggle.com/logeshkumar04', 'Kaggle'], [site.cv, 'CV (PDF)'], ['/privacy/', 'Privacy']]],
 ];

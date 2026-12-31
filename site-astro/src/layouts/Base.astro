@@ -39,6 +39,23 @@ const crumbs = parts.length && !noindex && {
   itemListElement: [['Home', '/'], ...trail, [names[here] ?? headline ?? title.replace(` | ${site.name}`, ''), here]].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(path, site.url).href })),
 };
 const extra = [...schema, ...(crumbs ? [crumbs] : [])].map((s) => ({ '@context': 'https://schema.org', ...s }));
+// Content Security Policy. GitHub Pages cannot set headers, so it ships as a meta tag.
+// script-src keeps 'unsafe-inline' because Astro inlines its own scripts; everything else is locked to what the site uses:
+// itself, Google Analytics (only when gaId is set) and Microsoft's Power BI embeds.
+const ga = gaId ? ' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com' : '';
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${gaId ? ' https://www.googletagmanager.com' : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data:${ga}`,
+  "font-src 'self'",
+  "media-src 'self'",
+  `connect-src 'self'${ga}`,
+  'frame-src https://app.powerbi.com',
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
 const json = (o: object) => JSON.stringify(o).replaceAll('<', '\\u003c');
 ---
 
@@ -46,6 +63,7 @@ const json = (o: object) => JSON.stringify(o).replaceAll('<', '\\u003c');
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
     <script is:inline>
       // The theme button holds its place from the first paint; the saved choice applies before paint.
       document.documentElement.classList.add('js');
@@ -72,12 +90,10 @@ const json = (o: object) => JSON.stringify(o).replaceAll('<', '\\u003c');
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
-    {gaId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>}
-    {gaId && <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${gaId}');`} />}
     <script is:inline type="application/ld+json" set:html={json(data)} />
     {extra.map((s) => <script is:inline type="application/ld+json" set:html={json(s)} />)}
   </head>
-  <body>
+  <body data-ga={gaId || undefined}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <div class="wrap bar">
@@ -129,6 +145,16 @@ const json = (o: object) => JSON.stringify(o).replaceAll('<', '\\u003c');
       </div>
     </footer>
 
+    {gaId && (
+      <section class="consent" aria-label="Analytics choice" hidden>
+        <p>Allow Google Analytics cookies? <a href="/privacy/">Details</a></p>
+        <div class="choices">
+          <button type="button" class="btn" data-choice="allow">Allow</button>
+          <button type="button" class="btn line" data-choice="deny">No thanks</button>
+        </div>
+      </section>
+    )}
+
     <script>
       const root = document.documentElement;
       const toggle = document.querySelector<HTMLButtonElement>('.theme')!;
@@ -151,6 +177,55 @@ const json = (o: object) => JSON.stringify(o).replaceAll('<', '\\u003c');
         menu.open = false;
         menu.querySelector('summary')!.focus();
       });
+
+      // Google Analytics loads only after a visitor chooses Allow. The choice is kept in this browser.
+      const ga = document.body.dataset.ga;
+      const banner = document.querySelector<HTMLElement>('.consent');
+      if (ga && banner) {
+        const w = window as any;
+        const read = () => { try { return localStorage.getItem('analytics'); } catch { return null; } };
+        const save = (v: string | null) => { try { v ? localStorage.setItem('analytics', v) : localStorage.removeItem('analytics'); } catch {} };
+        let loaded = false;
+        const load = () => {
+          w[`ga-disable-${ga}`] = false;
+          if (loaded) return;
+          loaded = true;
+          w.dataLayer = w.dataLayer || [];
+          w.gtag = function () { w.dataLayer.push(arguments); };
+          // Advertising consent is always denied; only the visit counting is allowed.
+          w.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+          w.gtag('js', new Date());
+          // Cookies stay on this host, so they are not shared with other roamtrail.in sites.
+          w.gtag('config', ga, { cookie_domain: location.hostname, allow_google_signals: false, allow_ad_personalization_signals: false });
+          const tag = document.createElement('script');
+          tag.async = true;
+          tag.src = `https://www.googletagmanager.com/gtag/js?id=${ga}`;
+          document.head.append(tag);
+        };
+        banner.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach((b) => b.addEventListener('click', () => {
+          const allow = b.dataset.choice === 'allow';
+          save(allow ? 'allow' : 'deny');
+          banner.hidden = true;
+          if (allow) load();
+        }));
+        document.querySelectorAll<HTMLButtonElement>('[data-analytics-reset]').forEach((b) => {
+          b.hidden = false;
+          b.addEventListener('click', () => {
+            w[`ga-disable-${ga}`] = true;
+            for (const name of ['_ga', `_ga_${ga.replace('G-', '')}`]) {
+              document.cookie = `${name}=; Max-Age=0; path=/`;
+              document.cookie = `${name}=; Max-Age=0; path=/; domain=${location.hostname}`;
+            }
+            save(null);
+            banner.hidden = false;
+            const note = b.parentElement?.querySelector('.reset-note');
+            if (note) note.textContent = 'Choice forgotten. You are asked again at the bottom of the page.';
+          });
+        });
+        const choice = read();
+        if (choice === 'allow') load();
+        else if (choice !== 'deny') banner.hidden = false;
+      }
 
       document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
         b.hidden = false;

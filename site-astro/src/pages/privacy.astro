@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Onward from '../components/Onward.astro';
+import { site, gaId } from '../data/site';
+---
+
+<Base title="Privacy | Logeshkumar Sivakumar" description="What this portfolio site collects about visitors: no cookies, no accounts, no forms, and only anonymous visit counts if analytics is switched on.">
+  <PageHead title="Privacy" answer="This is a personal portfolio. It does not ask for your details or show ads. Google Analytics counts visits only if you choose Allow. Last updated 31 December 2026." />
+  <article class="sheet">
+    <h2>What this site does not do</h2>
+    <ul>
+      <li>It has no accounts, forms or comments, so it never asks for your name or any other details.</li>
+      <li>It sets no cookies unless you choose Allow for Google Analytics, described below.</li>
+      <li>It shows no ads and does not sell or share data about visitors.</li>
+      <li>Its fonts, images and videos are served from the site itself, not from other companies.</li>
+    </ul>
+
+    <h2>What stays in your browser</h2>
+    <p>Your light or dark theme choice is saved under the name <code>theme</code> in your browser's local storage, so the site remembers it next time.{gaId && <> Your answer to the analytics question is saved the same way, under the name <code>analytics</code>.</>} Both stay on your device and are never sent to me or anyone else. You can clear them in your browser settings.</p>
+
+    <h2>Website analytics</h2>
+    {gaId ? (
+      <>
+        <p>This site uses <a href="https://marketingplatform.google.com/about/analytics/">Google Analytics</a> to count visits and to see which pages and links bring people here, only if you choose Allow. If you choose No thanks, nothing is loaded from Google Analytics. The site works the same either way.</p>
+        <h3>What Google receives if you allow it</h3>
+        <ul>
+          <li>The pages you open and what you do on them, such as scrolling or following a link to another site.</li>
+          <li>The site or link that brought you here.</li>
+          <li>Your browser, device type and approximate location.</li>
+          <li>Your IP address, which is part of every request. Google says it does not store full IP addresses for Google Analytics.</li>
+        </ul>
+        <p>Google explains how it uses information from sites that use its services in its <a href="https://policies.google.com/technologies/partner-sites">privacy policy</a>.</p>
+        <h3>Cookies</h3>
+        <p>Google Analytics sets two cookies, with names that start with <code>_ga</code>. They tell visitors and visits apart, and last up to 2 years. This site always tells Google that consent for advertising is denied.</p>
+        <h3>Change your choice</h3>
+        <p>Your choice is kept in this browser. The button below forgets it, removes this site's Google Analytics cookies and asks you again.</p>
+        <p><button type="button" class="btn line" data-analytics-reset hidden>Change my choice</button> <span class="reset-note" role="status"></span></p>
+      </>
+    ) : (
+      <p>This site does not use any analytics. I do not count visits.</p>
+    )}
+
+    <h2>Services that load on some pages</h2>
+    <ul>
+      <li><strong>Microsoft Power BI.</strong> A few project pages embed live reports from <code>app.powerbi.com</code>. When one of those frames loads, Microsoft receives your IP address and browser details and may set its own cookies. See the <a href="https://privacy.microsoft.com/privacystatement">Microsoft privacy statement</a>. You can skip the embed and use the screenshots on the same page.</li>
+      <li><strong>GitHub Pages.</strong> The site is hosted by GitHub, which keeps ordinary server logs of requests. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</li>
+      <li><strong>Links out.</strong> Links to LinkedIn, GitHub, Kaggle and other sites take you to places with their own privacy rules.</li>
+    </ul>
+
+    <h2>If you contact me</h2>
+    <p>If you email or message me, I read what you send and keep it as I would any email. I use it only to reply to you. To ask me to delete a message or to ask what I hold about you, write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+    <h2>Changes</h2>
+    <p>If this changes, for example if I add a tool that works differently, I will update this page and its date.</p>
+  </article>
+  <Onward href="/" label="Back to the home page" pills={[['/work/', 'Projects'], ['/writing/', 'Articles'], ['/contact/', 'Contact']]} />
+</Base>

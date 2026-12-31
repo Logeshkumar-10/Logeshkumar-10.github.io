@@ -2,7 +2,7 @@
 import Series from '../../../components/Series.astro';
 import Base from '../../../layouts/Base.astro';
 import Onward from '../../../components/Onward.astro';
-import { tagged, updated } from '../../../data/roamtrail';
+import { tagged, play, updated } from '../../../data/roamtrail';
 
 const features = [
   ['map-mint-breeze-light', 'Fog map', 'Your map clears along the paths you really travel, in 11 styles or your own.'],
@@ -33,7 +33,7 @@ const delivered = [
       <div class="actions">
         <a class="btn sun" href="/work/roamtrail/case-study/">Read the case study</a>
         <a class="btn ghost" href={tagged('', 'case_study_button')}>Visit the app website</a>
-        <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.logesh.roamtrail">Get it on Google Play</a>
+        <a class="btn ghost" href={play('case_study_play_button')}>Get it on Google Play</a>
       </div>
     </div>
     <picture class="promo-gif">
@@ -86,7 +86,7 @@ const delivered = [
   <section class="wrap section">
     <h2>30 second product video</h2>
     <video class="promo full" controls controlslist="nodownload" disablepictureinpicture disableremoteplayback oncontextmenu="return false" preload="none" playsinline poster="/assets/roamtrail/promo-poster.jpg" width="1280" height="720" aria-label="RoamTrail product video, 30 seconds. RoamTrail is available on Google Play."><source src="/assets/roamtrail/promo.mp4" type="video/mp4" /></video>
-    <p class="after">RoamTrail is free on <a href="https://play.google.com/store/apps/details?id=com.logesh.roamtrail">Google Play</a>. <a class="more" href={tagged('videos/', 'case_study_all_videos')}>Watch all videos</a></p>
+    <p class="after">RoamTrail is free on <a href={play('case_study_play_text')}>Google Play</a>. <a class="more" href={tagged('videos/', 'case_study_all_videos')}>Watch all videos</a></p>
   </section>
 
   <Onward href="/work/roamtrail/case-study/" label="Read the case study" pills={[['/work/', 'All projects'], ['/contact/', 'Contact']]} />
