@@ -39,6 +39,23 @@ const crumbs = parts.length && !noindex && {
   itemListElement: [['Home', '/'], ...trail, [names[here] ?? headline ?? title.replace(` | ${site.name}`, ''), here]].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(path, site.url).href })),
 };
 const extra = [...schema, ...(crumbs ? [crumbs] : [])].map((s) => ({ '@context': 'https://schema.org', ...s }));
+// Content Security Policy. GitHub Pages cannot set headers, so it ships as a meta tag.
+// script-src keeps 'unsafe-inline' because Astro inlines its own scripts; everything else is locked to what the site uses:
+// itself, Google Analytics (only when gaId is set) and Microsoft's Power BI embeds.
+const ga = gaId ? ' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com' : '';
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${gaId ? ' https://www.googletagmanager.com' : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data:${ga}`,
+  "font-src 'self'",
+  "media-src 'self'",
+  `connect-src 'self'${ga}`,
+  'frame-src https://app.powerbi.com',
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
 const json = (o: object) => JSON.stringify(o).replaceAll('<', '\\u003c');
 ---
 
@@ -46,6 +63,7 @@ const json = (o: object) => JSON.stringify(o).replaceAll('<', '\\u003c');
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
     <script is:inline>
       // The theme button holds its place from the first paint; the saved choice applies before paint.
       document.documentElement.classList.add('js');

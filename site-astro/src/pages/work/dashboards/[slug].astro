@@ -21,7 +21,7 @@ const repo = 'https://github.com/Logeshkumar-10/Power-BI-Dashboards/blob/main';
     {d.live && (
       <>
         <h2 id="live">Live report</h2>
-        <iframe class="report" src={d.live} title={`${d.title}, live Power BI report`} loading="lazy" allowfullscreen></iframe>
+        <iframe class="report" src={d.live} title={`${d.title}, live Power BI report`} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allowfullscreen></iframe>
         <p><a class="more" href={d.live}>Open it full screen</a></p>
       </>
     )}
