@@ -10,7 +10,7 @@ export const site = {
 
 // Google Analytics 4 Measurement ID (looks like G-XXXXXXXXXX) of the portfolio's own property.
 // Leave empty to load no analytics at all.
-export const gaId = '';
+export const gaId = 'G-D4FQQWX3BN';
 
 export const nav = [['/', 'Home'], ['/work/', 'Projects'], ['/about/', 'About'], ['/writing/', 'Articles'], ['/contact/', 'Contact']];
 
