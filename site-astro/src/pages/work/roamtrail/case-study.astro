@@ -25,7 +25,7 @@ const cases = [
     ['What was weighed', 'Typing every fill by hand, against reading the receipt without keeping a picture of it.'],
     ['What I decided', 'A fuel log for each vehicle. A receipt photo can fill in the form, and the photo is never stored.'],
     ['What I put first', 'Privacy, and the person checks the values before anything is saved.'],
-    ['The result', 'Each vehicle shows its mileage and cost per kilometre.'],
+    ['The result', 'Each vehicle shows its mileage and cost per kilometre, and since 0.1.11 a fill can be marked as a full tank.'],
   ] },
   { id: 'zones', title: 'Home and privacy zones', img: 'zones', alt: 'Home and privacy zones settings with a sample home and a never-record zone.', chain: [
     ['What showed up', 'A travel map can point straight to the places that matter to someone, such as home.'],
@@ -97,7 +97,7 @@ const rest = [
     <ol class="flow in-threes">{habits.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
 
     <h2 id="outcomes">Where is it now?</h2>
-    <p>RoamTrail has been live on Google Play since 25 December 2026. Version 0.1.10 followed nine releases in four weeks and a final round of testing with Claude Opus 5.6. See <a href="/work/roamtrail/launch/">how I launched it</a>.</p>
+    <p>RoamTrail has been live on Google Play since 25 December 2026. Version 0.1.11, the tenth public release, followed on 2 January 2027 with full tank fills, note editing and backup fixes. See <a href="/work/roamtrail/launch/">how I launched it</a>.</p>
   </article>
 
   <Onward href="/work/roamtrail/product-management/" label="Next: how I managed it" pills={[['/work/roamtrail/', 'RoamTrail'], ['/contact/', 'Contact']]} />

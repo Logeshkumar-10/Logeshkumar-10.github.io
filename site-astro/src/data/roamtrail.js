@@ -13,4 +13,4 @@ export const links = [
   [`${app}docs/`, 'Guides'],
   [`${app}videos/`, 'Videos'],
 ];
-export const updated = '26 December 2026';
+export const updated = '2 January 2027';
