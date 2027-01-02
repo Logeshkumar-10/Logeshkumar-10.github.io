@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Onward from '../../../components/Onward.astro';
 import Series from '../../../components/Series.astro';
-import { updated } from '../../../data/roamtrail';
+import { tagged, updated } from '../../../data/roamtrail';
 
 const dates = [
   ['23 October 2026', 'Planning starts from one sentence: clear the fog where I travel. The scope is set before phase 1: the features I missed most, kept small.'],
@@ -38,7 +38,7 @@ const gates = [
 ];
 ---
 
-<Base title="RoamTrail product management: phases, gates and scope | Logeshkumar Sivakumar" description="How I ran RoamTrail as a product: the timeline, the loop for each phase, the approval gates before every build and how changes in scope were handled.">
+<Base title="RoamTrail product management: phases, gates and scope | Logeshkumar Sivakumar" description="How I ran RoamTrail as a product: timeline, phase loop, approval gates and changes in scope, and how I handled security, store rules, privacy and cookies.">
   <PageHead meta={`By Logeshkumar Sivakumar. Last updated ${updated}.`} title="How I managed it" answer="I planned the documents before the app, then ran it as a product: small phases, an approval gate before every build, and a written reason for each decision.">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Projects</a> / <a href="/work/roamtrail/">RoamTrail</a> / <span aria-current="page">How I managed it</span></nav>
   </PageHead>
@@ -62,6 +62,24 @@ const gates = [
       <div><h3>A trail</h3><p>Reasons were written down while they were fresh, so changes could be traced.</p></div>
       <div><h3>Release readiness</h3><p>Privacy, testing and publishing were thought about from the start.</p></div>
     </div>
+
+    <h2 id="security">How did I manage security and compliance?</h2>
+    <p>RoamTrail records where people go, so I treated their trust as part of the product, not as a last step.</p>
+    <div class="lessons">
+      <div><h3>Data stays with the person</h3><p>RoamTrail has no server of its own. History stays on the phone, and goes to the person’s own cloud drive only if they turn on backup.</p></div>
+      <div><h3>Store rules</h3><p>I had the app reviewed against Google Play’s rules, then added a privacy policy inside the app, the data safety answers and a plain explanation of location use before Android asks.</p></div>
+      <div><h3>Security checks</h3><p>The code and the built app had a security review, with no critical or high-risk problems found. Automated tests run on every change, and alerts about outside packages are fixed.</p></div>
+      <div><h3>Open source duties</h3><p>The app lists the open source libraries it uses, each with its licence.</p></div>
+    </div>
+
+    <h2 id="cookies">What data and cookies are collected?</h2>
+    <p>The app and the website are treated separately. The app does not use Google Analytics or carry advertising. The website counts visits, and only with permission.</p>
+    <div class="lessons in-threes">
+      <div><h3>Ask first</h3><p>Nothing is loaded from Google Analytics until a visitor chooses Allow. The website works the same after No thanks.</p></div>
+      <div><h3>Say what is set</h3><p>Two Google Analytics cookies tell visitors and visits apart, for up to two years. Consent for advertising is always denied.</p></div>
+      <div><h3>Let people change it</h3><p>One button forgets the choice, removes those cookies and asks again.</p></div>
+    </div>
+    <p>The public pages: <a href={tagged('privacy/', 'management_privacy')}>Privacy Policy</a>, <a href={tagged('website-privacy/', 'management_website_analytics')}>website analytics</a>, <a href={tagged('terms/', 'management_terms')}>terms</a> and <a href={tagged('delete-data/', 'management_delete_data')}>how to delete your data</a>.</p>
 
     <h2>What was the timeline?</h2>
     <dl class="timeline">{dates.map(([when, what]) => (<><dt>{when}</dt><dd>{what}</dd></>))}</dl>
